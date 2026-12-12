@@ -89,6 +89,8 @@
   "trust_3_t": "Updated Verification Standards",
   "q1": "How secure is my password when typed into this checker?",
   "a1": "Kul shaxsiinta oo aan u samey uu uu qaado kartaa waxaa uu sheeg tahay oo aan uu qaado kartaa JavaScript oo client-side oo ah oo sheegta 0 network requests oo haddii kale oo aan uu sheeg tahay breach check oo hash kartaa SHA-1 oo Web Crypto oo aan uu sheeg tahay transmission oo 5-character prefix.",
+  "a2": "Meterka basic oo loo sameeyo waxa loo sameeyo lamada iyo jinsiga xoolaha waxa loo sameeyo entropiya teoretical E = L * log2(R). Meterka entropiya xoolka xisaabka loo sameeyo waxa loo sameeyo entropiya log2(guesses), sameeyo firaaqada, l33t swaps, data, iyo walki keyboard-ka.",
+  "a3": "Waqtiga loo qaado xoolaha oo loo sameeyo waxa loo sameeyo jiraan jidka site loo sameeyo hash-ka. Xoolka 11-koor ah oo loo sameeya qwerty2024! loo qaado 1 sida loo sameeya MD5 oo SHA-1 oo loo sameeya GPU oo loo sameeya Argon2id, oo taas oo 4 sida loo sameeya Argon2id, oo taas oo xoolka 4-word Diceware loo qaado waxa loo sameeya waqtiga loo sameeya qorrax ah.",
   "a4": "NIST SP 800-63B oo 8 afgudud (15 ama kale oo uu ula soo saaray) afgudud, 64 afgudud iyo Unicode ka soo baxay, shaqooyin haddii uu uu soo dhaweynayo oo uu soo dhaweyno, iyo uu uu soo qaado ama horumarka shirkaad uu uu qaado.",
   "a5": "Fadlan uu uu soo dhaweyno Have I Been Pwned k-anonymity. Browser-ka uu SHA-1 digest ka soo qaado, uu 5 hexadecimal oo kale ka soo gaadayo Pwned Passwords range API-ka, iyo uu hash suffixes-ka uu soo qaado oo kale oo memory-ka uu soo dhaweyno.",
   "q6": "Miyaadka lagu xiran yahay, random password generator munaasab ah ayaa uu yahay passphrase generator?",
