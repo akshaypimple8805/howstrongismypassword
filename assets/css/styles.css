@@ -142,15 +142,15 @@ svg {
 }
 
 .topbar-inner {
-  max-width: 1120px;
+  max-width: 1180px;
   margin: 0 auto;
   min-height: 58px;
-  padding: 6px 16px;
+  padding: 6px 14px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
+  gap: 8px;
+  flex-wrap: nowrap;
 }
 
 .brand {
@@ -183,8 +183,8 @@ svg {
 .main-nav {
   display: flex;
   align-items: center;
-  gap: 12px;
-  font-size: 0.88rem;
+  gap: 6px;
+  font-size: 0.84rem;
   font-weight: 600;
   white-space: nowrap;
 }
@@ -233,7 +233,7 @@ svg {
 
 .lang-select,
 #lang-switcher {
-  max-width: 152px;
+  max-width: 132px;
 }
 
 .text-input:focus,
@@ -1364,7 +1364,16 @@ tr:last-child td {
   }
 }
 
+@media (max-width: 1040px) {
+  .topbar-inner {
+    flex-wrap: wrap;
+  }
+}
+
 @media (max-width: 720px) {
+  .topbar-inner {
+    flex-wrap: wrap;
+  }
   .nav-toggle {
     display: inline-flex;
   }
