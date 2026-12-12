@@ -19,6 +19,7 @@
   "tab_generator": "Random Generator",
   "tab_bulk": "Bulk Auditor",
   "net_zero": "0 Network Requests Sent",
+  "kpi_theo_sub": "L * log2(R)",
   "kpi_guesses_sub": "DP search space",
   "forensics_h3": "Pattern Forensics & Findings",
   "nist_h3": "NIST SP 800-63B Compliance",

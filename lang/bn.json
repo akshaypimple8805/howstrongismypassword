@@ -34,6 +34,7 @@
   "kpi_eff_lbl": "ইফেক্টিভ প্যাটার্ন এনট্রপি",
   "kpi_eff_sub": "log2(DP অনুমান)",
   "kpi_theo_lbl": "সিদ্ধান্তিক পুল এনট্রপি",
+  "kpi_theo_sub": "L * log2(R)",
   "kpi_pool_lbl": "ক্যারেক্টার পুল (R)",
   "kpi_len_lbl": "পাসওয়ার্ড দৈর্ঘ্য",
   "kpi_len_sub": "NIST ৮-ক্যারেক্টর ন্যূনতম সীমা",

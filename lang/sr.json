@@ -34,6 +34,7 @@
   "kpi_eff_lbl": "Ефективна ентропија узорака",
   "kpi_eff_sub": "log2(ДП покушаја)",
   "kpi_theo_lbl": "Теоретично ентропије",
+  "kpi_theo_sub": "L * log2(R)",
   "kpi_pool_lbl": "Карактерни пул (R)",
   "kpi_len_lbl": "Дужина лозинке",
   "kpi_len_sub": "NIST подни minimum 8 карактера",

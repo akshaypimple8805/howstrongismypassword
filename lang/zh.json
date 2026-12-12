@@ -34,6 +34,7 @@
   "kpi_eff_lbl": "有效模式熵",
   "kpi_eff_sub": "log2(DP 猜测数)",
   "kpi_theo_lbl": "理论池熵",
+  "kpi_theo_sub": "L * log2(R)",
   "kpi_pool_lbl": "字符池（R）",
   "kpi_len_lbl": "密码长度",
   "kpi_len_sub": "NIST 8 字符最小下限",

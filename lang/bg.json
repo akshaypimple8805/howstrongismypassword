@@ -34,6 +34,7 @@
   "kpi_eff_lbl": "Ефективна паттерентна ентропия",
   "kpi_eff_sub": "log2(DP опити)",
   "kpi_theo_lbl": "Теоретична пул ентропия",
+  "kpi_theo_sub": "L * log2(R)",
   "kpi_pool_lbl": "Характерен пул (R)",
   "kpi_len_lbl": "Дължина на паролата",
   "kpi_len_sub": "NIST 8-символен минимум",

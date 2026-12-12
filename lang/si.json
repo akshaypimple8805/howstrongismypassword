@@ -34,6 +34,7 @@
   "kpi_eff_lbl": "ප්‍රභේද පැටි අන්තර්ගතය",
   "kpi_eff_sub": "log2(DP අනුමාන)",
   "kpi_theo_lbl": "සිද්ධාන්තික කොටස් අන්තර්ගතය",
+  "kpi_theo_sub": "L * log2(R)",
   "kpi_pool_lbl": "අකුරු පූරණය (R)",
   "kpi_len_lbl": "මුරපද දිග",
   "kpi_len_sub": "NIST 8-අකුරු අවම ප්‍රමාණය",

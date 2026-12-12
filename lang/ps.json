@@ -34,6 +34,7 @@
   "kpi_eff_lbl": "مؤثر نمونہ انتروپی",
   "kpi_eff_sub": "log2(DP تخمینونه)",
   "kpi_theo_lbl": "نظری پول انتروپی",
+  "kpi_theo_sub": "L * log2(R)",
   "kpi_pool_lbl": "کارakter پول (R)",
   "kpi_len_lbl": "پاسورډ لېږدې",
   "kpi_len_sub": "NIST 8 کارakters minimum floor",
