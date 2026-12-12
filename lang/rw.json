@@ -84,6 +84,8 @@
   "trust_2_t": "Transparent Pattern Forensics",
   "trust_3_t": "Updated Verification Standards",
   "q1": "How secure is my password when typed into this checker?",
+  "a2": "Meter y’ibikoresho byinshi yishobora gukora ubuzima bw’icyo gukorera n’ibyo byaba byose by’icyo gukorera E = L * log2(R). Calculator y’icyo gukorera y’icyo gukorera ishobora kugirango ikomeza ubuzima bw’icyo gukorera log2(guesses), kugirango ikomeza ibyo byaba byose by’icyo gukorera, l33t swaps, dates, n’icyo gukorera.",
+  "a3": "Ubuzima bw’icyo gukorera bwa password byaba byose by’icyo gukorera byaba byose by’icyo gukorera. 11-character weak pattern like qwerty2024! takes under 1 second against unsalted MD5 or SHA-1 GPUs and about 4 seconds against Argon2id, whereas a 4-word Diceware passphrase pushes Argon2id crack time into centuries.",
   "a4": "NIST SP 800-63B yashobora gukora imyaka 8 y’inkuru (15 cyangwa indi gukorera ku bisanamu by’icyemezo), kugirango ikore 64 cyangwa indi n’Unicode, gutanga ibyishimo ku bisanamu byashize ku mibereho myiza, n’ikwigira gutanga ibyo byagize n’ibyo byagize ku bisanamu by’icyemezo n’ibyo byagize ku bisanamu by’icyemezo.",
   "a5": "Tumvise Have I Been Pwned k-anonymity audit. Webu yanu yashobora SHA-1 digest locally, yashobora first 5 hexadecimal characters to the Pwned Passwords range API, n’iyandikisha hash suffixes offline in memory.",
   "q6": "Generator ya password y’icyo gicurajwe cyangwa generator ya passphrase, ni byiza he?",
