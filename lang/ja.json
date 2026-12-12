@@ -34,6 +34,7 @@
   "kpi_eff_lbl": "有効パターン エンタルピー",
   "kpi_eff_sub": "log2(DP 推測)",
   "kpi_theo_lbl": "理論的プール エンタルピー",
+  "kpi_theo_sub": "L * ログ2(R)",
   "kpi_pool_lbl": "文字プール (R)",
   "kpi_len_lbl": "パスワード長",
   "kpi_len_sub": "NIST 8文字最小値フロア",

@@ -34,6 +34,7 @@
   "kpi_eff_lbl": "유효 패턴 엔트로피",
   "kpi_eff_sub": "log2(DP 추측 횟수)",
   "kpi_theo_lbl": "이론적 풀 엔트로피",
+  "kpi_theo_sub": "L * 로그2(R)",
   "kpi_pool_lbl": "문자 풀 (R)",
   "kpi_len_lbl": "비밀번호 길이",
   "kpi_len_sub": "NIST 8자 최소 기준",

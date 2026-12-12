@@ -34,6 +34,7 @@
   "kpi_eff_lbl": "Entropی الگو موثر",
   "kpi_eff_sub": "log2(آزمون‌های حدس)",
   "kpi_theo_lbl": "حجم_pool_تئوری",
+  "kpi_theo_sub": "L * لگ‌در R",
   "kpi_pool_lbl": "حباب کاراکتر (R)",
   "kpi_len_lbl": "طول رمز عبور",
   "kpi_len_sub": "حداقل ۸ کاراکتر NIST",

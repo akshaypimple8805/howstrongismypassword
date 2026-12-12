@@ -106,6 +106,7 @@
   "q5": "Cé conas a ndéanamh comhairle má shláinteoidh mo phroinséas gan a chur i ngnóthacht",
   "a5": "Déantar comhairle le h-oibríocht a thaghas le Have I Been Pwned. Tógann an bhrosesoir SHA-1 i gcruinneán an bhfoirm le chéile, cuiríonn sé an dara 5 teanga seochaí ar an API comhairle Pwned Passwords, agus tagann sé na suimh hash i ndiaidh i measc i dtráth.",
   "q6": "An bhfuil genraitheoir pasfhocail randamach ná genraitheoir frása pasfhocail níos fearr?",
+  "a6": "Do chuntais a shábháiltear i bhfostaíocht pasfhocail, tugann string ríomhphráin randamach 16-20 charachtar éantóir dense i réimse gearr. Do phasfhocal stiúir nó logáil gluaiseacht a chiallaíonn tú a scriosnú ó cuimhne, tugann ríomhphráin passphrase Diceware 4-6 focal cuimhne níos láidre agus réachtáil ard ar chruthú.",
   "q7": "Cén fáth a bhfuil scór níos ísle ná a bhíodh le tarchur mar P@ssw0rd1! níos ísle ná a bhíodh le tarchur?",
   "q8": "Cén fad a bheidh pasfhocal láidir ag teastáil i 2026?",
   "a8": "Is féidir leat 15 go 16 charachtaí randa (faoi 95+ bit eacailta) a úsáid do chomhionannais logainmfhoclacha beag, nó 4 go 6 focal randa Dhiceware a chur le chéile le haghaidh secretacha a thagann le rá. Bainfidh le do thoil an leas agus an randa fíor-thaithníocht a bheith níos mó níos fearr ná comhairle fhoirmeacha a thagann le rá.",
