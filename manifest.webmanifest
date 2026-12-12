@@ -1,0 +1,29 @@
+{
+  "name": "HowStrongIsMyPassword | Strength Checker & Entropy Calculator",
+  "short_name": "PwdStrength",
+  "description": "Free client-side password strength checker, entropy calculator, cryptographic password generator, and opt-in SHA-1 k-anonymity breach check.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f6f8fb",
+  "theme_color": "#2563eb",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+# HowStrongIsMyPassword
+> Free 100% browser-based password strength checker, effective entropy calculator, cryptographic password and Diceware passphrase generator, bulk local auditor, and opt-in SHA-1 k-anonymity breach checker.
+
+## Core Security Tools
+- [Password Strength Checker & 4-in-1 Workbench](https://howstrongismypassword.maharashtraboardsolutions.net/): Evaluates effective pattern entropy, theoretical pool entropy, NIST SP 800-63B compliance, and 7x4 hash crack-time estimates locally with 0 network requests by default.
+- [Cryptographic Password, Passphrase & PIN Generator](https://howstrongismypassword.maharashtraboardsolutions.net/password-generator/): Web Crypto random password generator, 420+ word Diceware passphrase studio, and anti-sequential PIN generator with 15s clipboard auto-wipe.
+- [Password Entropy Calculator & Argon2id Estimator](https://howstrongismypassword.maharashtraboardsolutions.net/password-entropy-calculator/): Compares Shannon pool entropy L * log2(R) with dynamic-programming pattern bits and custom Argon2id memory/iteration rates.
+- [Opt-In SHA-1 K-Anonymity Password Leak Check](https://howstrongismypassword.maharashtraboardsolutions.net/password-leak-check/): Previews the local 5-character SHA-1 prefix offline before querying Have I Been Pwned range API on opt-in.
+
+## Architecture & Policies
+- Static HTML5, CSS3, and Vanilla JavaScript executing locally in the user's browser.
+- Contact: marathijosh143@gmail.com
+- Legal pages: /about/, /contact/, /privacy-policy/, /disclaimer/, /terms/

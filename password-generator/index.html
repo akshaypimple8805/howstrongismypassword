@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="day">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Cryptographic Random Password, Passphrase & PIN Generator</title>
+  <meta name="description" content="Free client-side random password generator, Diceware passphrase generator, and anti-sequential PIN studio powered by Web Crypto with 15-second clipboard auto-wipe.">
+  <meta name="theme-color" content="#f6f8fb">
+  <link rel="canonical" href="https://howstrongismypassword.maharashtraboardsolutions.net/password-generator/">
+  <link rel="alternate" hreflang="en" href="https://howstrongismypassword.maharashtraboardsolutions.net/password-generator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Cryptographic Random Password, Passphrase & PIN Generator">
+  <meta property="og:description" content="Free client-side random password generator, Diceware passphrase generator, and anti-sequential PIN studio powered by Web Crypto with 15-second clipboard auto-wipe.">
+  <meta property="og:url" content="https://howstrongismypassword.maharashtraboardsolutions.net/password-generator/">
+  <meta property="og:image" content="https://howstrongismypassword.maharashtraboardsolutions.net/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cryptographic Random Password, Passphrase & PIN Generator">
+  <meta name="twitter:description" content="Free client-side random password generator, Diceware passphrase generator, and anti-sequential PIN studio powered by Web Crypto with 15-second clipboard auto-wipe.">
+  <meta name="twitter:image" content="https://howstrongismypassword.maharashtraboardsolutions.net/og-image.png">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://howstrongismypassword.maharashtraboardsolutions.net/#website", "name": "HowStrongIsMyPassword", "url": "https://howstrongismypassword.maharashtraboardsolutions.net/", "inLanguage": "en"}, {"@type": "ImageObject", "@id": "https://howstrongismypassword.maharashtraboardsolutions.net/#ogimage", "url": "https://howstrongismypassword.maharashtraboardsolutions.net/og-image.png", "width": 1200, "height": 630}, {"@type": "WebPage", "@id": "https://howstrongismypassword.maharashtraboardsolutions.net/password-generator/#webpage", "url": "https://howstrongismypassword.maharashtraboardsolutions.net/password-generator/", "name": "Cryptographic Random Password, Passphrase & PIN Generator", "isPartOf": {"@id": "https://howstrongismypassword.maharashtraboardsolutions.net/#website"}, "primaryImageOfPage": {"@id": "https://howstrongismypassword.maharashtraboardsolutions.net/#ogimage"}, "datePublished": "2026-12-12", "dateModified": "2026-12-12", "description": "Free client-side random password generator, Diceware passphrase generator, and anti-sequential PIN studio powered by Web Crypto with 15-second clipboard auto-wipe."}, {"@type": "WebApplication", "@id": "https://howstrongismypassword.maharashtraboardsolutions.net/password-generator/#app", "name": "HowStrongIsMyPassword Cryptographic Generator Studio", "url": "https://howstrongismypassword.maharashtraboardsolutions.net/password-generator/", "applicationCategory": "SecurityApplication", "operatingSystem": "All", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free client-side random password generator, Diceware passphrase generator, and anti-sequential PIN studio powered by Web Crypto with 15-second clipboard auto-wipe."}, {"@type": "BreadcrumbList", "@id": "https://howstrongismypassword.maharashtraboardsolutions.net/password-generator/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://howstrongismypassword.maharashtraboardsolutions.net/"}, {"@type": "ListItem", "position": 2, "name": "Password Generator", "item": "https://howstrongismypassword.maharashtraboardsolutions.net/password-generator/"}]}, {"@type": "FAQPage", "@id": "https://howstrongismypassword.maharashtraboardsolutions.net/password-generator/#faq", "mainEntity": [{"@type": "Question", "name": "Does this random password generator send generated passwords over the internet?", "acceptedAnswer": {"@type": "Answer", "text": "No. Password, passphrase, and PIN generation executes locally inside your browser using crypto.getRandomValues() with zero network transmission."}}, {"@type": "Question", "name": "Why should I exclude ambiguous characters like l, 1, O, and 0?", "acceptedAnswer": {"@type": "Answer", "text": "Excluding lookalike characters prevents transcription errors when manually typing a generated Wi-Fi key or recovery code on a mobile screen or remote terminal."}}, {"@type": "Question", "name": "How many words should I pick in the passphrase generator?", "acceptedAnswer": {"@type": "Answer", "text": "Choose at least 4 random words for everyday memorized logins, or 5 to 6 words for a password manager master passphrase or full-disk encryption key."}}, {"@type": "Question", "name": "What does the anti-sequential PIN guard block?", "acceptedAnswer": {"@type": "Answer", "text": "The PIN studio rejects generated digits containing repeated triples like 777 or ascending and descending runs like 123 or 654."}}]}]}</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="/" class="brand" aria-label="HowStrongIsMyPassword Home">
+        <svg class="brand-icon" viewBox="0 0 32 32" width="28" height="28" fill="none" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#2563eb"/><path d="M16 5l8 3.5v6.8c0 5.3-3.4 9.9-8 11.7-4.6-1.8-8-6.4-8-11.7V8.5L16 5z" fill="#ffffff" fill-opacity="0.18" stroke="#ffffff" stroke-width="1.8"/><rect x="12" y="14.5" width="8" height="6" rx="1.4" fill="#ffffff"/><path d="M13.5 14.5v-1.8a2.5 2.5 0 0 1 5 0v1.8" stroke="#ffffff" stroke-width="1.7"/></svg>
+        <span>HowStrongIsMyPassword</span>
+      </a>
+      <nav id="mainNav" class="nav-links" aria-label="Primary navigation">
+        <a href="/">Strength Checker</a>
+        <a href="/password-generator/" aria-current="page">Password Generator</a>
+        <a href="/password-entropy-calculator/">Entropy Calculator</a>
+        <a href="/password-leak-check/">Leak Check</a>
+        <a href="/#guide">Security Guide</a>
+        <a href="/contact/">Contact</a>
+      </nav>
+      <div class="topbar-controls">
+        <select id="lang-switcher" class="lang-select" aria-label="Choose language">
+          <option value="en" selected>English</option><option value="es">Español</option><option value="pt">Português</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="nl">Nederlands</option><option value="pl">Polski</option><option value="ro">Română</option><option value="cs">Čeština</option><option value="hu">Magyar</option><option value="el">Ελληνικά</option><option value="sv">Svenska</option><option value="da">Dansk</option><option value="fi">Suomi</option><option value="no">Norsk</option><option value="sk">Slovenčina</option><option value="bg">Български</option><option value="hr">Hrvatski</option><option value="sr">Српски</option><option value="uk">Українська</option><option value="ru">Русский</option><option value="zh">中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="vi">Tiếng Việt</option><option value="th">ภาษาไทย</option><option value="id">Bahasa Indonesia</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="ar">العربية</option><option value="fa">فارسی</option><option value="tr">Türkçe</option><option value="he">עברית</option><option value="ku">Kurdî</option><option value="sw">Kiswahili</option><option value="af">Afrikaans</option><option value="am">አማርኛ</option><option value="az">Azərbaycanca</option><option value="sl">Slovenščina</option><option value="lt">Lietuvių</option><option value="lv">Latviešu</option><option value="et">Eesti</option><option value="ur">اردو</option><option value="bn">বাংলা</option><option value="my">မြန်မာ</option><option value="km">ខ្មែរ</option><option value="lo">ລາວ</option><option value="kk">Қазақша</option><option value="uz">Oʻzbekcha</option><option value="ps">پښتو</option><option value="si">සිංහල</option><option value="zu">isiZulu</option><option value="yo">Yorùbá</option><option value="ha">Hausa</option><option value="ig">Igbo</option><option value="so">Soomaali</option><option value="is">Íslenska</option><option value="ca">Català</option><option value="eu">Euskara</option><option value="gl">Galego</option><option value="cy">Cymraeg</option><option value="ga">Gaeilge</option><option value="ka">ქართული</option><option value="hy">Հայերեն</option><option value="mn">Монгол</option><option value="bs">Bosanski</option><option value="mk">Македонски</option><option value="sq">Shqip</option><option value="be">Беларуская</option><option value="xh">isiXhosa</option><option value="rw">Kinyarwanda</option>
+        </select>
+        <button id="theme-toggle" type="button" class="icon-btn" aria-label="Switch to dark mode">
+          <svg id="icon-sun" hidden viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+          <svg id="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button id="navToggle" type="button" class="icon-btn nav-toggle" aria-label="Open menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <section class="hero-compact">
+      <div class="hero-head-row">
+        <h1>Cryptographic Password, Passphrase &amp; PIN Generator</h1>
+      </div>
+      <p class="hero-sub">Generate unbiased random passwords, memorable Diceware passphrases, and anti-sequential PINs strictly in browser memory using crypto.getRandomValues().</p>
+    </section>
+
+    <nav class="mode-pills" aria-label="Password security tools">
+      <a href="/" class="pill-link">Password Checker</a>
+      <a href="/password-generator/" class="pill-link active" aria-current="page">Generator Studio</a>
+      <a href="/password-entropy-calculator/" class="pill-link">Entropy Calculator</a>
+      <a href="/password-leak-check/" class="pill-link">Breach Check</a>
+    </nav>
+
+    <section class="vault-card workbench">
+      <div id="mount-password-generator"></div>
+    </section>
+
+    <div class="ad-reserve" aria-label="Advertisement slot reserve">Advertisement / Sponsor Reserve (Below Workbench, Zero Layout Shift)</div>
+
+    <article class="eeat-card">
+      <h2>Cryptographic Random Password, Passphrase &amp; PIN Generation Guide</h2>
+      <p>Weak human-chosen passwords fail because our brains reuse favorite words, keyboard patterns, and calendar years. Using a <strong>random password generator</strong> or <strong>passphrase generator</strong> backed by the browser Web Crypto API eliminates human predictability completely.</p>
+      <h3>1. Rejection Sampling via Web Crypto (Zero Modulo Bias)</h3>
+      <p>Naive generators using <code>Math.random()</code> are unsuitable for security because JavaScript PRNGs are not cryptographically unpredictable. Our generator uses <code>crypto.getRandomValues()</code> paired with rejection sampling so every character in your selected pool has an identical selection probability with zero modulo bias.</p>
+      <h3>2. Choosing Between Random Passwords, Passphrases &amp; PINs</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Secret Format</th>
+              <th>Recommended Target</th>
+              <th>Entropy Rate</th>
+              <th>Best Use Case</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Random Password (16 to 24 chars)</strong></td><td>94-character full ASCII pool</td><td>~6.55 bits per character</td><td>Websites and apps stored inside a password manager</td></tr>
+            <tr><td><strong>Diceware Passphrase (4 to 6 words)</strong></td><td>Random wordlist + separator</td><td>~12.9 bits per word (7,776 list)</td><td>Master vault passwords, disk encryption, OS logins</td></tr>
+            <tr><td><strong>Anti-Sequential PIN (6 to 8 digits)</strong></td><td>0-9 excluding 123 / 111 runs</td><td>~3.32 bits per digit</td><td>Banking apps, device unlock, hardware security keys</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>3. Optional 15-Second Clipboard Auto-Wipe</h3>
+      <p>Enabling the <strong>15s Clipboard Wipe</strong> toggle starts an automatic countdown right after you copy a newly generated password or passphrase, overwriting your system clipboard after 15 seconds so background clipboard history tools retain less exposure. Click <strong>Check Strength</strong> next to any output to verify its effective entropy in the main analyzer.</p>
+      <div class="author-box">
+        <div class="author-meta">
+          <strong>Akshay Pimple</strong> &bull; Updated December 12, 2026<br>
+          Built and maintained by Akshay Pimple, independent security-focused web developer. All client-side entropy formulas, Web Crypto generators, and SHA-1 prefix checks are verifiable in browser DevTools. <a href="/">Open Full Strength Checker</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="faq-card">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-item"><h3>Does this random password generator send generated passwords over the internet?</h3><p>No. Password, passphrase, and PIN generation executes locally inside your browser using crypto.getRandomValues() with zero network transmission.</p></div>
+      <div class="faq-item"><h3>Why should I exclude ambiguous characters like l, 1, O, and 0?</h3><p>Excluding lookalike characters prevents transcription errors when manually typing a generated Wi-Fi key or recovery code on a mobile screen or remote terminal.</p></div>
+      <div class="faq-item"><h3>How many words should I pick in the passphrase generator?</h3><p>Choose at least 4 random words for everyday memorized logins, or 5 to 6 words for a password manager master passphrase or full-disk encryption key.</p></div>
+      <div class="faq-item"><h3>What does the anti-sequential PIN guard block?</h3><p>The PIN studio rejects generated digits containing repeated triples like 777 or ascending and descending runs like 123 or 654.</p></div>
+    </article>
+  </main>
+  <footer class="footer site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>HowStrongIsMyPassword</strong> &bull; Developed by <a href="https://akshaypimple8805.github.io/" target="_blank" rel="noopener"><strong>Akshay Pimple</strong></a> &bull; &copy; 2026
+      </div>
+      <div class="footer-links">
+        <a href="/password-generator/">Password Generator</a>
+        <a href="/password-entropy-calculator/">Entropy Calculator</a>
+        <a href="/password-leak-check/">Breach Check</a>
+        <a href="/about/">About Us</a>
+        <a href="/contact/">Contact Us</a>
+        <a href="/privacy-policy/">Privacy Policy</a>
+        <a href="/disclaimer/">Disclaimer</a>
+        <a href="/terms/">Terms &amp; Conditions</a>
+      </div>
+      <div class="privacy-sla">Client-Side Password Strength Checker, Entropy Calculator & Web Crypto Generator | Zero Server Logging</div>
+    </div>
+  </footer>
+  <script>window.PWD_UI = {"themeLight": "Switch to day mode", "themeDark": "Switch to dark mode", "netZero": "0 Network Requests Sent", "copied": "Copied!", "clipboardWiped": "Clipboard Cleared", "readyTitle": "Type or Generate a Password", "readyDetail": "All strength math runs 100% locally in your browser.", "hide": "Hide", "show": "Show", "contactSent": "Thank you. Your message has been recorded locally for review."};</script>
+  <script src="/assets/js/pwd-engine.js" defer></script>
+  <script src="/assets/js/pwd-ui.js" defer></script>
+</body>
+</html>
