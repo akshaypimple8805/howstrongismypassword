@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="hr" dir="ltr" data-theme="day">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Kako je moj lozinka sigurna? Besplatni provjeravatelj snage i entropije lozinke</title>
+  <meta name="description" content="Provjerite kako je vaša lozinka snažna i sigurna lokalno u pregledniku. Provjeravatelj snage lozinke u realnom vremenu, izračun entropije, procjene vremena za razbijanje, smjernice NIST i provjera breacha.">
+  <meta name="theme-color" content="#f6f8fb">
+  <meta name="google-site-verification" content="oMStCj0zk7dWoqtt4HiTJuTRxqi1zZ3og45bGlebfhA">
+  <link rel="canonical" href="https://howstrongismypassword.maharashtraboardsolutions.net/hr/">
+  <link rel="alternate" hreflang="en" href="https://howstrongismypassword.maharashtraboardsolutions.net/">
+  <link rel="alternate" hreflang="es" href="https://howstrongismypassword.maharashtraboardsolutions.net/es/">
+  <link rel="alternate" hreflang="pt" href="https://howstrongismypassword.maharashtraboardsolutions.net/pt/">
+  <link rel="alternate" hreflang="fr" href="https://howstrongismypassword.maharashtraboardsolutions.net/fr/">
+  <link rel="alternate" hreflang="de" href="https://howstrongismypassword.maharashtraboardsolutions.net/de/">
+  <link rel="alternate" hreflang="it" href="https://howstrongismypassword.maharashtraboardsolutions.net/it/">
+  <link rel="alternate" hreflang="nl" href="https://howstrongismypassword.maharashtraboardsolutions.net/nl/">
+  <link rel="alternate" hreflang="pl" href="https://howstrongismypassword.maharashtraboardsolutions.net/pl/">
+  <link rel="alternate" hreflang="ro" href="https://howstrongismypassword.maharashtraboardsolutions.net/ro/">
+  <link rel="alternate" hreflang="cs" href="https://howstrongismypassword.maharashtraboardsolutions.net/cs/">
+  <link rel="alternate" hreflang="hu" href="https://howstrongismypassword.maharashtraboardsolutions.net/hu/">
+  <link rel="alternate" hreflang="el" href="https://howstrongismypassword.maharashtraboardsolutions.net/el/">
+  <link rel="alternate" hreflang="sv" href="https://howstrongismypassword.maharashtraboardsolutions.net/sv/">
+  <link rel="alternate" hreflang="da" href="https://howstrongismypassword.maharashtraboardsolutions.net/da/">
+  <link rel="alternate" hreflang="fi" href="https://howstrongismypassword.maharashtraboardsolutions.net/fi/">
+  <link rel="alternate" hreflang="no" href="https://howstrongismypassword.maharashtraboardsolutions.net/no/">
+  <link rel="alternate" hreflang="sk" href="https://howstrongismypassword.maharashtraboardsolutions.net/sk/">
+  <link rel="alternate" hreflang="bg" href="https://howstrongismypassword.maharashtraboardsolutions.net/bg/">
+  <link rel="alternate" hreflang="hr" href="https://howstrongismypassword.maharashtraboardsolutions.net/hr/">
+  <link rel="alternate" hreflang="sr" href="https://howstrongismypassword.maharashtraboardsolutions.net/sr/">
+  <link rel="alternate" hreflang="uk" href="https://howstrongismypassword.maharashtraboardsolutions.net/uk/">
+  <link rel="alternate" hreflang="ru" href="https://howstrongismypassword.maharashtraboardsolutions.net/ru/">
+  <link rel="alternate" hreflang="zh" href="https://howstrongismypassword.maharashtraboardsolutions.net/zh/">
+  <link rel="alternate" hreflang="ja" href="https://howstrongismypassword.maharashtraboardsolutions.net/ja/">
+  <link rel="alternate" hreflang="ko" href="https://howstrongismypassword.maharashtraboardsolutions.net/ko/">
+  <link rel="alternate" hreflang="vi" href="https://howstrongismypassword.maharashtraboardsolutions.net/vi/">
+  <link rel="alternate" hreflang="th" href="https://howstrongismypassword.maharashtraboardsolutions.net/th/">
+  <link rel="alternate" hreflang="id" href="https://howstrongismypassword.maharashtraboardsolutions.net/id/">
+  <link rel="alternate" hreflang="ms" href="https://howstrongismypassword.maharashtraboardsolutions.net/ms/">
+  <link rel="alternate" hreflang="tl" href="https://howstrongismypassword.maharashtraboardsolutions.net/tl/">
+  <link rel="alternate" hreflang="ar" href="https://howstrongismypassword.maharashtraboardsolutions.net/ar/">
+  <link rel="alternate" hreflang="fa" href="https://howstrongismypassword.maharashtraboardsolutions.net/fa/">
+  <link rel="alternate" hreflang="tr" href="https://howstrongismypassword.maharashtraboardsolutions.net/tr/">
+  <link rel="alternate" hreflang="he" href="https://howstrongismypassword.maharashtraboardsolutions.net/he/">
+  <link rel="alternate" hreflang="ku" href="https://howstrongismypassword.maharashtraboardsolutions.net/ku/">
+  <link rel="alternate" hreflang="sw" href="https://howstrongismypassword.maharashtraboardsolutions.net/sw/">
+  <link rel="alternate" hreflang="af" href="https://howstrongismypassword.maharashtraboardsolutions.net/af/">
+  <link rel="alternate" hreflang="am" href="https://howstrongismypassword.maharashtraboardsolutions.net/am/">
+  <link rel="alternate" hreflang="az" href="https://howstrongismypassword.maharashtraboardsolutions.net/az/">
+  <link rel="alternate" hreflang="sl" href="https://howstrongismypassword.maharashtraboardsolutions.net/sl/">
+  <link rel="alternate" hreflang="lt" href="https://howstrongismypassword.maharashtraboardsolutions.net/lt/">
+  <link rel="alternate" hreflang="lv" href="https://howstrongismypassword.maharashtraboardsolutions.net/lv/">
+  <link rel="alternate" hreflang="et" href="https://howstrongismypassword.maharashtraboardsolutions.net/et/">
+  <link rel="alternate" hreflang="ur" href="https://howstrongismypassword.maharashtraboardsolutions.net/ur/">
+  <link rel="alternate" hreflang="bn" href="https://howstrongismypassword.maharashtraboardsolutions.net/bn/">
+  <link rel="alternate" hreflang="my" href="https://howstrongismypassword.maharashtraboardsolutions.net/my/">
+  <link rel="alternate" hreflang="km" href="https://howstrongismypassword.maharashtraboardsolutions.net/km/">
+  <link rel="alternate" hreflang="lo" href="https://howstrongismypassword.maharashtraboardsolutions.net/lo/">
+  <link rel="alternate" hreflang="kk" href="https://howstrongismypassword.maharashtraboardsolutions.net/kk/">
+  <link rel="alternate" hreflang="uz" href="https://howstrongismypassword.maharashtraboardsolutions.net/uz/">
+  <link rel="alternate" hreflang="ps" href="https://howstrongismypassword.maharashtraboardsolutions.net/ps/">
+  <link rel="alternate" hreflang="si" href="https://howstrongismypassword.maharashtraboardsolutions.net/si/">
+  <link rel="alternate" hreflang="zu" href="https://howstrongismypassword.maharashtraboardsolutions.net/zu/">
+  <link rel="alternate" hreflang="yo" href="https://howstrongismypassword.maharashtraboardsolutions.net/yo/">
+  <link rel="alternate" hreflang="ha" href="https://howstrongismypassword.maharashtraboardsolutions.net/ha/">
+  <link rel="alternate" hreflang="ig" href="https://howstrongismypassword.maharashtraboardsolutions.net/ig/">
+  <link rel="alternate" hreflang="so" href="https://howstrongismypassword.maharashtraboardsolutions.net/so/">
+  <link rel="alternate" hreflang="is" href="https://howstrongismypassword.maharashtraboardsolutions.net/is/">
+  <link rel="alternate" hreflang="ca" href="https://howstrongismypassword.maharashtraboardsolutions.net/ca/">
+  <link rel="alternate" hreflang="eu" href="https://howstrongismypassword.maharashtraboardsolutions.net/eu/">
+  <link rel="alternate" hreflang="gl" href="https://howstrongismypassword.maharashtraboardsolutions.net/gl/">
+  <link rel="alternate" hreflang="cy" href="https://howstrongismypassword.maharashtraboardsolutions.net/cy/">
+  <link rel="alternate" hreflang="ga" href="https://howstrongismypassword.maharashtraboardsolutions.net/ga/">
+  <link rel="alternate" hreflang="ka" href="https://howstrongismypassword.maharashtraboardsolutions.net/ka/">
+  <link rel="alternate" hreflang="hy" href="https://howstrongismypassword.maharashtraboardsolutions.net/hy/">
+  <link rel="alternate" hreflang="mn" href="https://howstrongismypassword.maharashtraboardsolutions.net/mn/">
+  <link rel="alternate" hreflang="bs" href="https://howstrongismypassword.maharashtraboardsolutions.net/bs/">
+  <link rel="alternate" hreflang="mk" href="https://howstrongismypassword.maharashtraboardsolutions.net/mk/">
+  <link rel="alternate" hreflang="sq" href="https://howstrongismypassword.maharashtraboardsolutions.net/sq/">
+  <link rel="alternate" hreflang="be" href="https://howstrongismypassword.maharashtraboardsolutions.net/be/">
+  <link rel="alternate" hreflang="xh" href="https://howstrongismypassword.maharashtraboardsolutions.net/xh/">
+  <link rel="alternate" hreflang="rw" href="https://howstrongismypassword.maharashtraboardsolutions.net/rw/">
+  <link rel="alternate" hreflang="x-default" href="https://howstrongismypassword.maharashtraboardsolutions.net/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Kako je moj lozinka sigurna? Besplatni provjeravatelj snage i entropije lozinke">
+  <meta property="og:description" content="Provjerite kako je vaša lozinka snažna i sigurna lokalno u pregledniku. Provjeravatelj snage lozinke u realnom vremenu, izračun entropije, procjene vremena za razbijanje, smjernice NIST i provjera breacha.">
+  <meta property="og:url" content="https://howstrongismypassword.maharashtraboardsolutions.net/hr/">
+  <meta property="og:image" content="https://howstrongismypassword.maharashtraboardsolutions.net/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kako je moj lozinka sigurna? Besplatni provjeravatelj snage i entropije lozinke">
+  <meta name="twitter:description" content="Provjerite kako je vaša lozinka snažna i sigurna lokalno u pregledniku. Provjeravatelj snage lozinke u realnom vremenu, izračun entropije, procjene vremena za razbijanje, smjernice NIST i provjera breacha.">
+  <meta name="twitter:image" content="https://howstrongismypassword.maharashtraboardsolutions.net/og-image.png">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://howstrongismypassword.maharashtraboardsolutions.net/#website", "name": "HowStrongIsMyPassword", "url": "https://howstrongismypassword.maharashtraboardsolutions.net/", "inLanguage": "hr"}, {"@type": "ImageObject", "@id": "https://howstrongismypassword.maharashtraboardsolutions.net/#ogimage", "url": "https://howstrongismypassword.maharashtraboardsolutions.net/og-image.png", "width": 1200, "height": 630}, {"@type": "WebPage", "@id": "https://howstrongismypassword.maharashtraboardsolutions.net/hr/#webpage", "url": "https://howstrongismypassword.maharashtraboardsolutions.net/hr/", "name": "Kako je moj lozinka sigurna? Besplatni provjeravatelj snage i entropije lozinke", "inLanguage": "hr", "isPartOf": {"@id": "https://howstrongismypassword.maharashtraboardsolutions.net/#website"}, "primaryImageOfPage": {"@id": "https://howstrongismypassword.maharashtraboardsolutions.net/#ogimage"}, "datePublished": "2026-12-12", "dateModified": "2026-12-12", "description": "Provjerite kako je vaša lozinka snažna i sigurna lokalno u pregledniku. Provjeravatelj snage lozinke u realnom vremenu, izračun entropije, procjene vremena za razbijanje, smjernice NIST i provjera breacha."}, {"@type": "WebApplication", "@id": "https://howstrongismypassword.maharashtraboardsolutions.net/hr/#app", "name": "HowStrongIsMyPassword Password Strength Checker & Entropy Calculator", "url": "https://howstrongismypassword.maharashtraboardsolutions.net/hr/", "applicationCategory": "SecurityApplication", "operatingSystem": "All", "featureList": ["Client-side dynamic programming password strength checker with zero network requests", "Effective pattern entropy and theoretical pool entropy calculator", "7x4 hardware and hash algorithm crack-time matrix including Argon2id and RTX 5090", "NIST SP 800-63B memorized secret compliance audit", "Web Crypto random password, Diceware passphrase, and anti-sequential PIN generators", "Opt-in Have I Been Pwned SHA-1 k-anonymity breach check"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Provjerite kako je vaša lozinka snažna i sigurna lokalno u pregledniku. Provjeravatelj snage lozinke u realnom vremenu, izračun entropije, procjene vremena za razbijanje, smjernice NIST i provjera breacha."}, {"@type": "HowTo", "@id": "https://howstrongismypassword.maharashtraboardsolutions.net/hr/#howto", "name": "How to Check Your Password Strength and Breach Safety Locally", "step": [{"@type": "HowToStep", "position": 1, "name": "Test Password Locally", "text": "Type or paste a password into the strength checker while watching the 0 Network Requests Sent indicator."}, {"@type": "HowToStep", "position": 2, "name": "Review Effective Entropy & Crack Matrix", "text": "Inspect effective pattern bits, NIST SP 800-63B rules, and crack times across MD5, bcrypt, and Argon2id."}, {"@type": "HowToStep", "position": 3, "name": "Run Opt-In Breach Audit or Generate Stronger Secret", "text": "Click the opt-in SHA-1 k-anonymity check or switch to the Passphrase or Random Generator tab."}]}, {"@type": "BreadcrumbList", "@id": "https://howstrongismypassword.maharashtraboardsolutions.net/hr/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://howstrongismypassword.maharashtraboardsolutions.net/hr/"}]}, {"@type": "FAQPage", "@id": "https://howstrongismypassword.maharashtraboardsolutions.net/hr/#faq", "mainEntity": [{"@type": "Question", "name": "Kolika je sigurnost moje lozinke kada je tipkovnice u ovaj checker?", "acceptedAnswer": {"@type": "Answer", "text": "Svaki znak koji unesete analizira lokalno unutar tablice pregledača korištenjem klijentskog JavaScripta, slanjem 0 mrežnih zahtjeva po zadanim postavkama. I opcionalna provjera oštećene lozinke hashira lozinku lokalno s Web Crypto SHA-1 i šalje samo 5-carakterni prefiks."}}, {"@type": "Question", "name": "Kako se entropijski kalkulator lozinke razlikuje od osnovnog kontrole snaze lozinke?", "acceptedAnswer": {"@type": "Answer", "text": "Osnovni mjerač provjerava samo duljinu i tipove znakova pomoću teorijske entropije E = L * log2(R). Pravi kalkulator entropije lozinke koristi pretraživanje obrazaca za mjerenje efikasne entropije log2(guesses), otkrivajući rječničke riječi, l33t zamjene, datume i kretanje po tipkovnici."}}, {"@type": "Question", "name": "Koliko traje realno razbijanje lozinke na modernim hardveru?", "acceptedAnswer": {"@type": "Answer", "text": "Vrijeme potrebno za prolazak lozinke ovisi o tome kako stranica pohranjuje hashove. Slab obrazac od 11 znakova poput qwerty2024! prolazi za manje od 1 sekunde protiv nesoljenih MD5 ili SHA-1 GPU-ova i oko 4 sekunde protiv Argon2ida, dok 4-riječna Diceware fraza gura vrijeme prolaska protiv Argon2ida u stotine godina."}}, {"@type": "Question", "name": "Što NIST smjernice SP 800-63B preporučuju za pravila lozinki?", "acceptedAnswer": {"@type": "Answer", "text": "NIST SP 800-63B preporučuje minimalnu osnovnu duljinu od 8 znakova (preporučuje se 15 ili više za sjećane tajne), podršku za barem 64 znakova i Unicode, provjeru protiv poznatih otkrivenih lozinki i uklanjanje proizvoljne intervalne rotacije ili forced symbol rules."}}, {"@type": "Question", "name": "Kako mogu provjeriti da li moja lozinka izložena bez nje izlaganje?", "acceptedAnswer": {"@type": "Answer", "text": "Koristite naše voluntaryno Have I Been Pwned k-anonimnost audiciju. Vaš preglednik lokalno izračunava SHA-1 digest, šalje samo prvih 5 heksadecimalnih znakova na API-ju Pwned Passwords range i provjerava vraćene hashove offline u memoriji."}}, {"@type": "Question", "name": "Je li bolji generator nasumičnih lozinki ili generator fraza?", "acceptedAnswer": {"@type": "Answer", "text": "Za račune spremljene u upravitelju lozinki, generator slučajnih lozinki od 16 do 20 znakova daje visoku entropiju u kratkom polju. Za glavnu lozinku ili prijavu na uređaj koju morate kucati iz pamćenja, generator fraza od 4 do 6 riječi po Dicewareu nudi bolje zapamćivanje i otpornost."}}, {"@type": "Question", "name": "Zašto zamjene poput P@ssw0rd1! imaju niži rezultat nego što se očekuje?", "acceptedAnswer": {"@type": "Answer", "text": "Programi za krađanje lozinki automatiziraju uobičajene l33t zamjene kao što je @ za a, 0 za o, 3 za e, 1 za i i $ za s, uz završne znamenke i interpunkciju. Zamjena predvidljivih riječi s nepredviđenom slučajnošću ili četiri nesrodna Diceware riječi sprječava ranu lomljenje zasnovano na pravilima."}}, {"@type": "Question", "name": "Kolika bi trebala biti jaka lozinka u 2026.?", "acceptedAnswer": {"@type": "Answer", "text": "Koristite barem 15 do 16 slučajnih znakova (oko 95+ učinkovih bita) za važne prijavne prozore, ili 4 do 6 nasumično odabranih riječi Diceware za sjećanje. Duljina u kombinaciji s istinitom nepredvidljivosti mnogo je važnija od tipa simbola koji se sjećaju."}}]}]}</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="/hr/" class="brand" aria-label="HowStrongIsMyPassword Home">
+        <svg class="brand-icon" viewBox="0 0 32 32" width="28" height="28" fill="none" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#2563eb"/><path d="M16 5l8 3.5v6.8c0 5.3-3.4 9.9-8 11.7-4.6-1.8-8-6.4-8-11.7V8.5L16 5z" fill="#ffffff" fill-opacity="0.18" stroke="#ffffff" stroke-width="1.8"/><rect x="12" y="14.5" width="8" height="6" rx="1.4" fill="#ffffff"/><path d="M13.5 14.5v-1.8a2.5 2.5 0 0 1 5 0v1.8" stroke="#ffffff" stroke-width="1.7"/></svg>
+        <span>HowStrongIsMyPassword</span>
+      </a>
+      <nav id="mainNav" class="nav-links" aria-label="Primary navigation">
+        <a href="/hr/" aria-current="page">Provjeravatelj snage</a>
+        <a href="/password-generator/">Generatorski studio</a>
+        <a href="/password-entropy-calculator/">Izračunvalac entropije</a>
+        <a href="/password-leak-check/">Provjera breacha</a>
+        <a href="#guide">Vodič sigurnosti</a>
+        <a href="/contact/">Kontakt</a>
+      </nav>
+      <div class="topbar-controls">
+        <select id="lang-switcher" class="lang-select" aria-label="Choose language">
+          <option value="en">English</option><option value="es">Español</option><option value="pt">Português</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="nl">Nederlands</option><option value="pl">Polski</option><option value="ro">Română</option><option value="cs">Čeština</option><option value="hu">Magyar</option><option value="el">Ελληνικά</option><option value="sv">Svenska</option><option value="da">Dansk</option><option value="fi">Suomi</option><option value="no">Norsk</option><option value="sk">Slovenčina</option><option value="bg">Български</option><option value="hr" selected>Hrvatski</option><option value="sr">Српски</option><option value="uk">Українська</option><option value="ru">Русский</option><option value="zh">中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="vi">Tiếng Việt</option><option value="th">ภาษาไทย</option><option value="id">Bahasa Indonesia</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="ar">العربية</option><option value="fa">فارسی</option><option value="tr">Türkçe</option><option value="he">עברית</option><option value="ku">Kurdî</option><option value="sw">Kiswahili</option><option value="af">Afrikaans</option><option value="am">አማርኛ</option><option value="az">Azərbaycanca</option><option value="sl">Slovenščina</option><option value="lt">Lietuvių</option><option value="lv">Latviešu</option><option value="et">Eesti</option><option value="ur">اردو</option><option value="bn">বাংলা</option><option value="my">မြန်မာ</option><option value="km">ខ្មែរ</option><option value="lo">ລາວ</option><option value="kk">Қазақша</option><option value="uz">Oʻzbekcha</option><option value="ps">پښتو</option><option value="si">සිංහල</option><option value="zu">isiZulu</option><option value="yo">Yorùbá</option><option value="ha">Hausa</option><option value="ig">Igbo</option><option value="so">Soomaali</option><option value="is">Íslenska</option><option value="ca">Català</option><option value="eu">Euskara</option><option value="gl">Galego</option><option value="cy">Cymraeg</option><option value="ga">Gaeilge</option><option value="ka">ქართული</option><option value="hy">Հայերեն</option><option value="mn">Монгол</option><option value="bs">Bosanski</option><option value="mk">Македонски</option><option value="sq">Shqip</option><option value="be">Беларуская</option><option value="xh">isiXhosa</option><option value="rw">Kinyarwanda</option>
+        </select>
+        <button id="theme-toggle" type="button" class="icon-btn" aria-label="Prebaci na tamni način">
+          <svg id="icon-sun" hidden viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+          <svg id="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button id="navToggle" type="button" class="icon-btn nav-toggle" aria-label="Open menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <section class="hero-compact">
+      <div class="hero-head-row">
+        <h1>Kako je moj lozinka sigurna? Besplatni provjeravatelj snage i entropije</h1>
+      </div>
+      <p class="hero-sub">Mjerenje stvarne otpornosti na napade, procjene vremena za razbijanje lozinke preko Argon2id i RTX 5090 GPU-ova, te usklađenost s NIST SP 800-63B bez mrežnih zahtjeva.</p>
+    </section>
+
+    <nav class="mode-pills" aria-label="Password security tools">
+      <a href="/hr/" class="pill-link active" aria-current="page">Provjera lozinke</a>
+      <a href="/password-generator/" class="pill-link">Studio generatora</a>
+      <a href="/password-entropy-calculator/" class="pill-link">Izračunvalac entropije</a>
+      <a href="/password-leak-check/" class="pill-link">Provjera breacha</a>
+    </nav>
+    <section class="vault-card workbench" aria-label="Interactive password strength checker, passphrase generator, random generator, and bulk auditor">
+      <div class="workbench-toolbar">
+        <div class="mode-tabs" role="tablist" aria-label="Password workbench tabs">
+          <button type="button" class="tab-btn active" data-pwd-tab="checker" role="tab" aria-selected="true">Provjeravatelj snage</button>
+          <button type="button" class="tab-btn" data-pwd-tab="passphrase" role="tab" aria-selected="false">Studio passphrase</button>
+          <button type="button" class="tab-btn" data-pwd-tab="generator" role="tab" aria-selected="false">Random Generator</button>
+          <button type="button" class="tab-btn" data-pwd-tab="bulk" role="tab" aria-selected="false">Bulk Auditor</button>
+        </div>
+        <span id="network-badge" class="privacy-badge"><span class="status-dot"></span><span data-net-text>0 mrežnih zahtjeva poslatih</span></span>
+      </div>
+
+      <div data-pwd-panel="checker">
+        <div class="pwd-input-wrap">
+          <label for="pwd-input" class="sr-only">Provjeravatelj snage</label>
+          <input id="pwd-input" class="pwd-input" type="password" autocomplete="off" spellcheck="false" placeholder="Upišite ili zalijepite lozinku za testiranje snage lokalno (0 bajtova poslano)...">
+          <div class="pwd-input-actions">
+            <button id="pwd-toggle-vis" type="button" class="pwd-eye-btn" aria-pressed="false">Prikaži</button>
+            <button id="pwd-paste-btn" type="button" class="pwd-action-btn">Zalijepi</button>
+            <button id="pwd-clear-btn" type="button" class="pwd-action-btn">Obriši</button>
+          </div>
+        </div>
+
+        <div class="preset-bar">
+          <span class="preset-label">Test Presets:</span>
+          <button type="button" class="preset-btn" data-preset="password123">password123</button>
+          <button type="button" class="preset-btn" data-preset="qwerty2024!">qwerty2024!</button>
+          <button type="button" class="preset-btn" data-preset="P@ssw0rd1!">P@ssw0rd1!</button>
+          <button type="button" class="preset-btn" data-preset="correct-horse-battery-staple">correct-horse-battery-staple</button>
+        </div>
+
+        <div class="strength-meter" aria-hidden="true">
+          <div class="strength-track"><div id="strength-bar" class="strength-bar"></div></div>
+        </div>
+
+        <div class="verdict-row">
+          <div class="verdict-left">
+            <span id="status-orb" class="status-orb"></span>
+            <div>
+              <h2 id="verdict-title" class="verdict-title">Upišite ili Generirajte Lozinku</h2>
+              <p id="verdict-detail" class="verdict-detail">Svi računi snage pokreću se 100% lokalno u vašem pregledniku.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="crack-pill-strip">
+          <span id="pill-slow" class="crack-pill">Spore KDF (Argon2/bcrypt): <strong>&lt; 1s</strong></span>
+          <span id="pill-fast" class="crack-pill">Brze GPU (MD5/SHA-1): <strong>&lt; 1s</strong></span>
+          <span id="pill-online" class="crack-pill">Online (100/sat): <strong>&lt; 1s</strong></span>
+          <span id="pill-bits" class="crack-pill">Efektivni Biti: <strong>0</strong></span>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Efektivna Entropija Uzorka</div>
+            <div id="kpi-eff-entropy" class="kpi-val">0 bits</div>
+            <div class="kpi-sub">log2(DP pokušaja)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Teorijska Entropija Bazena</div>
+            <div id="kpi-theo-entropy" class="kpi-val">0 bits</div>
+            <div class="kpi-sub">L * log2(R)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Bazen Znakova (R)</div>
+            <div id="kpi-pool" class="kpi-val">0</div>
+            <div id="kpi-charset-sub" class="kpi-sub">a-z:0 A-Z:0 0-9:0 sym:0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Duljina Lozinke</div>
+            <div id="kpi-length" class="kpi-val">0 chars</div>
+            <div class="kpi-sub">NIST 8-znakova podni rub</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Procijenjeni Pokušaji</div>
+            <div id="kpi-guesses" class="kpi-val">0</div>
+            <div class="kpi-sub">DP pretraženo prostora</div>
+          </div>
+        </div>
+
+        <div class="forensic-panels">
+          <div class="forensic-box">
+            <h3>Pattern Forensics & Findings</h3>
+            <div id="pattern-list" class="pattern-list"><span class="pattern-chip">Waiting for input</span></div>
+            <div id="finding-list" class="finding-list"></div>
+          </div>
+          <div class="forensic-box">
+            <h3>NIST SP 800-63B Integracija</h3>
+            <ul id="nist-list" class="nist-list"></ul>
+          </div>
+        </div>
+
+        <div class="table-wrap" style="margin-top:14px">
+          <table>
+            <thead>
+              <tr>
+                <th>Hash algoritam</th>
+                <th>1 GPU (RTX 5090)</th>
+                <th>100 GPU (Klaster)</th>
+                <th>10k GPU (Cloud)</th>
+                <th>Narodno-statističko (100k+)</th>
+              </tr>
+            </thead>
+            <tbody id="crack-matrix-body"></tbody>
+          </table>
+        </div>
+
+        <div class="hibp-box">
+          <div class="hibp-row">
+            <div>
+              <strong>Opt-In Provjerenje ugroženih lozinki</strong>
+              <div class="finding-detail">Izračunava SHA-1 u pregledaču i šalje samo prvih 5 heksadecimalnih znakova putem k-anonimnosti da bi provjerio je li vaša lozinka izložena.</div>
+            </div>
+            <button id="hibp-check-btn" type="button" class="btn btn-primary btn-sm">Provjeri da li lozinka izložena (Opt-In)</button>
+          </div>
+          <div id="hibp-status" class="hibp-status" hidden></div>
+        </div>
+      </div>
+
+      <div data-pwd-panel="passphrase" hidden>
+        <div class="forensic-panels">
+          <div class="forensic-box">
+            <h3>Diceware Generator Rječnika</h3>
+            <div class="ctrl-grid">
+              <div class="ctrl-box">
+                <label for="pp-words">Rječi: <span id="pp-words-val">4</span></label>
+                <input id="pp-words" class="range-input" type="range" min="3" max="10" value="4">
+              </div>
+              <div class="ctrl-box">
+                <label for="pp-sep">Odvajač</label>
+                <select id="pp-sep" class="select-input">
+                  <option value="-">Hyphen (-)</option>
+                  <option value=".">Dot (.)</option>
+                  <option value="_">Underscore (_)</option>
+                  <option value=" ">Space</option>
+                </select>
+              </div>
+            </div>
+            <div class="check-grid">
+              <label class="check-pill"><input id="pp-cap" type="checkbox" checked> Velika slova</label>
+              <label class="check-pill"><input id="pp-num" type="checkbox"> Dodaj broj</label>
+              <label class="check-pill"><input id="pp-autowipe" type="checkbox"> Ibrisanje klipboarda 15s</label>
+            </div>
+            <div class="gen-output-box">
+              <span id="pp-output" class="gen-output-val"></span>
+              <span id="pp-bits" class="badge"></span>
+            </div>
+            <div class="action-row" style="margin-top:10px">
+              <button id="pp-gen-btn" type="button" class="btn btn-primary btn-sm">Generiraj rječnik</button>
+              <button id="pp-copy-btn" type="button" class="btn btn-secondary btn-sm">Kopiraj</button>
+              <button id="pp-send-btn" type="button" class="btn btn-ok btn-sm">Testiraj u provjeri</button>
+            </div>
+          </div>
+
+          <div class="forensic-box">
+            <h3>Anti-Sekvencijalni Generator PIN-a</h3>
+            <div class="ctrl-box">
+              <label for="pin-length">Znamenki: <span id="pin-length-val">6</span></label>
+              <input id="pin-length" class="range-input" type="range" min="4" max="12" value="6">
+            </div>
+            <div class="check-grid">
+              <label class="check-pill"><input id="pin-antiseq" type="checkbox" checked> Anti-Sekvencijalna Zaštita</label>
+            </div>
+            <div class="gen-output-box">
+              <span id="pin-output" class="gen-output-val"></span>
+              <div class="action-row">
+                <button id="pin-gen-btn" type="button" class="btn btn-primary btn-sm">Generiraj PIN</button>
+                <button id="pin-copy-btn" type="button" class="btn btn-secondary btn-sm">Kopiraj</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div data-pwd-panel="generator" hidden>
+        <div class="forensic-box">
+          <h3>Kriptografski Generator Nasumičnih Lozinki</h3>
+          <div class="ctrl-box">
+            <label for="gen-length">Duljina: <span id="gen-length-val">16</span></label>
+            <input id="gen-length" class="range-input" type="range" min="8" max="64" value="16">
+          </div>
+          <div class="check-grid">
+            <label class="check-pill"><input id="gen-upper" type="checkbox" checked> A-Z</label>
+            <label class="check-pill"><input id="gen-lower" type="checkbox" checked> a-z</label>
+            <label class="check-pill"><input id="gen-digits" type="checkbox" checked> 0-9</label>
+            <label class="check-pill"><input id="gen-symbols" type="checkbox" checked> !@#$</label>
+            <label class="check-pill"><input id="gen-ambiguous" type="checkbox"> Isključi l/1/O/0</label>
+            <label class="check-pill"><input id="gen-autowipe" type="checkbox"> Brisanje Klipbora poslije 15s</label>
+          </div>
+          <div class="gen-output-box">
+            <span id="gen-output" class="gen-output-val"></span>
+            <span id="gen-bits" class="badge"></span>
+          </div>
+          <div class="action-row" style="margin-top:10px">
+            <button id="gen-pwd-btn" type="button" class="btn btn-primary btn-sm">Generiraj Novu Lozinku</button>
+            <button id="gen-copy-btn" type="button" class="btn btn-secondary btn-sm">Kopiraj</button>
+            <button id="gen-send-btn" type="button" class="btn btn-ok btn-sm">Testiraj u Provjeri</button>
+          </div>
+        </div>
+      </div>
+
+      <div data-pwd-panel="bulk" hidden>
+        <div class="forensic-box">
+          <h3>Lokalni Masovni Provjeritelj Lozinki 100%</h3>
+          <p class="finding-detail" style="margin-bottom:8px">Zalijepi po jednu lozinku u retku za provjeru duljine, efktivne entropije, vremena loma Argon2id i slabih uzoraka offline s maskiranim izvozom CSV-a.</p>
+          <label for="bulk-input" class="sr-only">Lokalni Masovni Provjeritelj Lozinki 100%</label>
+          <textarea id="bulk-input" class="text-area" placeholder="Unesi po jednu lozinku u retku (ostaje isključivo u memoriji pretražnika)..."></textarea>
+          <div class="action-row" style="margin-top:10px">
+            <button id="bulk-audit-btn" type="button" class="btn btn-primary btn-sm">Provjeri Sve Lokalno</button>
+            <button id="bulk-sample-btn" type="button" class="btn btn-secondary btn-sm">Učitizorni Skup</button>
+            <button id="bulk-clear-btn" type="button" class="btn btn-secondary btn-sm">Očisti</button>
+            <button id="bulk-csv-btn" type="button" class="btn btn-ok btn-sm">Izvezi Maskirani CSV</button>
+          </div>
+          <div id="bulk-summary" class="finding-detail" style="margin-top:8px"></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Maskirano</th>
+                  <th>Duljina</th>
+                  <th>Bodovi</th>
+                  <th>Entropija</th>
+                  <th>Vrijeme razbijanja Argon2id</th>
+                  <th>Pojedinosti</th>
+                </tr>
+              </thead>
+              <tbody id="bulk-results-body">
+                <tr><td colspan="6">Unesite jedan lozinku po redicu za pokretanje 100% lokalnog masovnog audita.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ad-reserve" aria-label="Advertisement slot reserve">Izvješće oglasnika / Sponsor rezervni prostor (Ispod radnog podrucja, nula pomicanja layouta)</div>
+    <section class="content-card">
+      <p>Pitanje kako je sigurna moja lozinka ili kako je moja lozinka snažna prije postavljanja primarnog emaila, prijavne banke ili lozinkovog vaučera? Naš browser-based checker za snagu lozinki i kalkulator entropije lozinki mjere realistični otpornost lokalno u JavaScriptu s nulom telemetrijom. Dobijete instant procjene vremena za bacanje lozinke preko sedam razina hashinga, provjere lozinki prema smjernicama NIST, generator passphrase-a Diceware, generator slučajnih lozinki i opcionalnu provjeru pwned lozinki ako je lozinka izložena.</p>
+    </section>
+
+    <section class="content-card" aria-label="Trust and methodology highlights">
+      <div class="trust-strip">
+        <div class="trust-item">
+          <strong>Zašto nas odabrati? Nula-mrežni dokaz</strong>
+          <span>Svaka pritisnuta tipka ostaje u memoriji pretraživača s live brojačom 0 mrežnih zahtjeva. Mrežni pozivi se odvijaju samo ako kliknete opt-in gumb za k-anonimnost luka podataka.</span>
+        </div>
+        <div class="trust-item">
+          <strong>Transparentna forenzika uzoraka</strong>
+          <span>Uporedno s naivnim metričama duljine, naši dinamički programski parser otkrivi rječnik riječi, l33t zamjene, obrnutih riječi, QWERTY hodove, nizove i kalendarske datume.</span>
+        </div>
+        <div class="trust-item">
+          <strong>Ažurirani standardi provjere</strong>
+          <span>Posljednja ažuriranje: 12. prosinac 2026. Benchmarkovi su usklađeni s modernim RTX 5090 cracking throughput, Argon2id memory-hard KDF-ovima i smjernicama NIST SP 800-63B.</span>
+        </div>
+      </div>
+      <div class="author-box">
+        <div class="author-meta">
+          <strong>Akshay Pimple</strong> &bull; Security &amp; Web Utility Developer<br>
+          Napravljeno i održano od strane Akshay Pimple, samostalni web developer fokusiran na sigurnost. Svi klijentski formule entropije, Web Crypto generators i SHA-1 prefix checks mogu se provjeriti u DevTools pretraživača. <a href="https://akshaypimple8805.github.io/" target="_blank" rel="noopener">Developer Portfolio</a> &bull; <a href="/about/">Methodology &amp; About</a>
+        </div>
+      </div>
+    </section>
+
+    <article id="guide" class="eeat-card">
+      <h2>Suvremeno vodič o snazi lozinke, matematičkoj entropiji, brzinama hash-a i sigurnosti luka podataka</h2>
+      <p>Asking <strong>how secure is my password</strong> or <strong>how strong is my password</strong> requires looking past surface-level checkboxes. Many legacy meters reward short strings simply because they mix uppercase letters, digits, and punctuation. Real attackers run GPU-accelerated dictionaries, mangling rules, keyboard-walk generators, and leaked-credential wordlists before ever attempting blind brute force. Our <strong>password strength checker</strong> and <strong>password entropy calculator</strong> separates naive character-pool math from realistic pattern resistance so you see exact vulnerabilities before using a credential on an important account.</p>
+
+      <h3>1. Theoretical Pool Entropy vs. Effective Pattern Entropy (Worked EAVE Math)</h3>
+      <p>Legacy calculators rely exclusively on Shannon character-pool entropy, treating every character as uniformly random and independent. Modern dynamic-programming analyzers instead find the lowest-cost sequence of dictionary tokens, l33t substitutions, keyboard walks, sequences, repeats, and calendar dates inside your input, then compute effective entropy from the resulting guess count.</p>
+      <div class="formula-box">
+        <strong>Theoretical Pool Formula:</strong> <code>E_pool = L * log2(R)</code> (where <code>L</code> is character length and <code>R</code> is pool size)<br>
+        <strong>Effective Pattern Formula:</strong> <code>E_eff = log2(G_dp)</code> (where <code>G_dp</code> is minimum dynamic-programming attacker guesses)
+      </div>
+      <p>Notice why pool size <code>R</code> alone never guarantees safety. Standard ASCII passwords draw from four character classes: lowercase letters (<code>26</code>), uppercase letters (<code>26</code>), digits (<code>10</code>), and printable symbols (<code>33</code>), giving a maximum ASCII pool of <code>R = 95</code> (or <code>96</code> extra pool width when Unicode symbols are included). However, human-chosen passwords rarely sample uniformly from those 95 symbols. Attackers organize cracking dictionaries by frequency rank, placing the top 500 common passwords, sports teams, months, first names, and keyboard rows first in line.</p>
+      <p>Compare two presets available directly inside the workbench above to see why character-pool math alone misleads users:</p>
+      <ul>
+        <li><strong>Worked Example A: <code>qwerty2024!</code> (11 characters):</strong> Mixing lowercase letters (<code>26</code>), digits (<code>10</code>), and symbols (<code>33</code>) creates a theoretical pool of <code>R = 69</code>. Naive math claims <code>11 * log2(69) = 67.2 bits</code>, suggesting massive strength. However, our dynamic-programming parser spots <code>qwerty</code> (a top-4 keyboard walk and weak password), <code>2024</code> (a 4-digit calendar year with only ~90 likely values), and <code>!</code> (33 symbol guesses). Multiplying segment guesses with permutation ordering yields roughly <code>71,280</code> guesses, giving an effective entropy of <code>log2(71,280) = 16.1 bits</code>. That falls in under <code>1 second</code> on a fast GPU and roughly <code>4 seconds</code> on Argon2id.</li>
+        <li><strong>Worked Example B: <code>correct-horse-battery-staple</code> (28 characters):</strong> This classic 4-word passphrase contains only lowercase letters (<code>26</code>) and hyphens (<code>33</code> symbol pool), giving <code>R = 59</code> and a theoretical ceiling of <code>28 * log2(59) = 164.7 bits</code>. Even after stripping away brute-force optimism and treating each segment as a 7,776-word Diceware entry separated by punctuation, the effective search space reaches <code>94,767,626,766,432,340,000</code> guesses, or <code>66.4 effective bits</code>. On slow memory-hard Argon2id hashing, that pushes <strong>time to crack your password</strong> into <strong>Centuries</strong> while remaining easy for a human to remember.</li>
+      </ul>
+      <p>Even deceptive substitutions such as <code>P@ssw0rd1!</code> (pool <code>R = 95</code>, theoretical <code>65.7 bits</code>) drop to just <code>31,680</code> effective guesses (<code>15 bits</code>, <code>2 seconds</code> on Argon2id) once automated l33t rules expand <code>@</code> to <code>a</code> and <code>0</code> to <code>o</code>. Similarly, <code>password123</code> (pool <code>R = 36</code>, theoretical <code>56.9 bits</code>) collapses to just <code>240</code> guesses (<code>7.9 effective bits</code>) because both <code>password</code> and <code>123</code> sit near rank 1 of every cracker wordlist. Use our dedicated <a href="/password-entropy-calculator/">Password Entropy Calculator</a> to test custom Argon2id memory and iteration parameters against your own formulas.</p>
+
+      <h3>2. Hash Algorithm Speed Table: Why KDF Choice Controls Crack Time</h3>
+      <p>Password entropy is only half of the equation; the other half is how fast an attacker can test candidate hashes per second. Unsalted fast digests like MD5 and SHA-1 were built for file checksums and run at tens of billions of hashes per second on consumer GPUs, whereas modern Key Derivation Functions (KDFs) such as bcrypt, scrypt, and Argon2id intentionally consume CPU cycles and gigabytes of VRAM to bottleneck parallel GPU cracking. Because you cannot choose how a third-party website hashes your login in its database, selecting a unique high-entropy password protects you even if that service suffers a database dump using weak legacy hashing.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Hashing Algorithm / Defense</th>
+              <th>1 GPU (RTX 5090 Rate)</th>
+              <th>100 GPU Cluster</th>
+              <th>10k Cloud GPUs</th>
+              <th>Security Assessment</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>MD5 / SHA-1 (Fast Unsalted)</strong></td><td>50,000,000,000 /s</td><td>5,000,000,000,000 /s</td><td>500,000,000,000,000 /s</td><td>Obsolete for passwords; cracked nearly instantly for short strings</td></tr>
+            <tr><td><strong>SHA-512 (Crypt / Fast)</strong></td><td>3,000,000,000 /s</td><td>300,000,000,000 /s</td><td>30,000,000,000,000 /s</td><td>Too fast on modern GPUs without memory hardness</td></tr>
+            <tr><td><strong>PBKDF2-SHA256 (600k rounds)</strong></td><td>1,500,000 /s</td><td>150,000,000 /s</td><td>15,000,000,000 /s</td><td>FIPS-compliant CPU stretching, but low VRAM requirement</td></tr>
+            <tr><td><strong>bcrypt (Cost 10)</strong></td><td>250,000 /s</td><td>25,000,000 /s</td><td>2,500,000,000 /s</td><td>Proven 4 KB state defense; solid baseline for web logins</td></tr>
+            <tr><td><strong>scrypt (N=16384)</strong></td><td>40,000 /s</td><td>4,000,000 /s</td><td>400,000,000 /s</td><td>Memory-hard protection limiting parallel GPU lanes</td></tr>
+            <tr><td><strong>Argon2id (t=3, 64 MiB)</strong></td><td>2,000 /s</td><td>200,000 /s</td><td>20,000,000 /s</td><td>OWASP recommended standard combining side-channel and GPU resistance</td></tr>
+            <tr><td><strong>Online Rate-Limited Login</strong></td><td>100 req / hr (0.028 /s)</td><td>Rate-limited per account</td><td>Rate-limited + MFA</td><td>Account lockouts and MFA stop brute force if password is unique</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>3. NIST SP 800-63B Password Guidelines Explained</h3>
+      <p>Older corporate policies forced 8-character strings to include one uppercase letter, one number, and one symbol, plus mandatory 90-day rotations. Those rules backfired because users cycled predictable patterns like <code>Spring2026!</code> to <code>Summer2026!</code> and wrote down complex characters on sticky notes. Modern <strong>NIST guidelines passwords</strong> recommendations in Special Publication 800-63B (including updated 2024/2025 Revision 4 digital identity guidance) replace arbitrary complexity tricks with measurable resilience:</p>
+      <ul>
+        <li><strong>Enforce an 8-Character Minimum Floor (15+ Recommended):</strong> Single-factor memorized secrets must be at least 8 characters long, while 15 or more characters (or 4+ random words) are strongly encouraged for high-value accounts and admin vaults.</li>
+        <li><strong>Accept 64+ Characters and Full Unicode:</strong> Never silently truncate passwords or block spaces, hyphens, or Unicode characters; passphrases rely on length and spaces for high entropy.</li>
+        <li><strong>Drop Arbitrary Composition &amp; Forced Rotation Rules:</strong> Requiring specific symbol placements lowers user entropy and encourages predictable substitutions. Only require a password change when evidence shows compromise, phishing, or credential reuse.</li>
+        <li><strong>Screen Against Breached &amp; Dictionary Lists:</strong> Every newly created or changed secret should be checked against known leaked corpuses, top common passwords, and contextual terms before acceptance.</li>
+      </ul>
+      <p>Notice how our NIST SP 800-63B Compliance panel inside the checker above tests these exact criteria automatically in real time. Need a compliant secret right away? Switch to the Passphrase Studio or Random Generator tabs above, or open our standalone <a href="/password-generator/">Random Password &amp; Passphrase Generator</a> powered by browser <code>crypto.getRandomValues()</code> with rejection sampling and an optional 15-second clipboard auto-wipe.</p>
+
+      <h3>4. How Opt-In SHA-1 K-Anonymity Breach Checking Works</h3>
+      <p>Never paste a real password into a server-side form that sends plaintext over HTTPS to check leaks. Instead, our opt-in <a href="/password-leak-check/">Password Leak Check</a> implements the Have I Been Pwned k-anonymity range model locally in your browser:</p>
+      <ol>
+        <li><strong>Zero Automatic Requests:</strong> Typing into the checker updates your strength score, crack matrix, and NIST audit with <code>0 Network Requests Sent</code>.</li>
+        <li><strong>Local SHA-1 Hashing:</strong> Only when you click the opt-in check button does Web Crypto <code>crypto.subtle.digest("SHA-1", ...)</code> compute the 40-character hexadecimal digest inside browser memory.</li>
+        <li><strong>5-Character Prefix Query:</strong> Only the first 5 characters (for example, <code>5BAA6</code>) are sent to <code>api.pwnedpasswords.com/range/5BAA6</code>. Hundreds of unrelated hash suffixes share that same prefix, preserving anonymity.</li>
+        <li><strong>Local Suffix Comparison:</strong> Your browser matches the remaining 35 characters locally in JavaScript RAM and reports the exact breach exposure count without ever disclosing your password or full hash.</li>
+      </ol>
+      <p>Combining high effective entropy with k-anonymity leak screening closes the two biggest credential risks: offline GPU cracking after a server breach and automated credential stuffing across reused logins. For maximum account protection, store a unique 16-to-20-character generated password for every service inside a reputable password manager, reserve a 5-word Diceware passphrase for your master vault or device encryption key, and verify multi-factor authentication on email, banking, and cloud admin accounts.</p>
+    </article>
+
+    <article id="faq" class="faq-card">
+      <h2>Čestita pitanja o sigurnosti lozinki</h2>
+      <div class="faq-item"><h3>Kolika je sigurnost moje lozinke kada je tipkovnice u ovaj checker?</h3><p>Svaki znak koji unesete analizira lokalno unutar tablice pregledača korištenjem klijentskog JavaScripta, slanjem 0 mrežnih zahtjeva po zadanim postavkama. I opcionalna provjera oštećene lozinke hashira lozinku lokalno s Web Crypto SHA-1 i šalje samo 5-carakterni prefiks.</p></div>
+      <div class="faq-item"><h3>Kako se entropijski kalkulator lozinke razlikuje od osnovnog kontrole snaze lozinke?</h3><p>Osnovni mjerač provjerava samo duljinu i tipove znakova pomoću teorijske entropije E = L * log2(R). Pravi kalkulator entropije lozinke koristi pretraživanje obrazaca za mjerenje efikasne entropije log2(guesses), otkrivajući rječničke riječi, l33t zamjene, datume i kretanje po tipkovnici.</p></div>
+      <div class="faq-item"><h3>Koliko traje realno razbijanje lozinke na modernim hardveru?</h3><p>Vrijeme potrebno za prolazak lozinke ovisi o tome kako stranica pohranjuje hashove. Slab obrazac od 11 znakova poput qwerty2024! prolazi za manje od 1 sekunde protiv nesoljenih MD5 ili SHA-1 GPU-ova i oko 4 sekunde protiv Argon2ida, dok 4-riječna Diceware fraza gura vrijeme prolaska protiv Argon2ida u stotine godina.</p></div>
+      <div class="faq-item"><h3>Što NIST smjernice SP 800-63B preporučuju za pravila lozinki?</h3><p>NIST SP 800-63B preporučuje minimalnu osnovnu duljinu od 8 znakova (preporučuje se 15 ili više za sjećane tajne), podršku za barem 64 znakova i Unicode, provjeru protiv poznatih otkrivenih lozinki i uklanjanje proizvoljne intervalne rotacije ili forced symbol rules.</p></div>
+      <div class="faq-item"><h3>Kako mogu provjeriti da li moja lozinka izložena bez nje izlaganje?</h3><p>Koristite naše voluntaryno Have I Been Pwned k-anonimnost audiciju. Vaš preglednik lokalno izračunava SHA-1 digest, šalje samo prvih 5 heksadecimalnih znakova na API-ju Pwned Passwords range i provjerava vraćene hashove offline u memoriji.</p></div>
+      <div class="faq-item"><h3>Je li bolji generator nasumičnih lozinki ili generator fraza?</h3><p>Za račune spremljene u upravitelju lozinki, generator slučajnih lozinki od 16 do 20 znakova daje visoku entropiju u kratkom polju. Za glavnu lozinku ili prijavu na uređaj koju morate kucati iz pamćenja, generator fraza od 4 do 6 riječi po Dicewareu nudi bolje zapamćivanje i otpornost.</p></div>
+      <div class="faq-item"><h3>Zašto zamjene poput P@ssw0rd1! imaju niži rezultat nego što se očekuje?</h3><p>Programi za krađanje lozinki automatiziraju uobičajene l33t zamjene kao što je @ za a, 0 za o, 3 za e, 1 za i i $ za s, uz završne znamenke i interpunkciju. Zamjena predvidljivih riječi s nepredviđenom slučajnošću ili četiri nesrodna Diceware riječi sprječava ranu lomljenje zasnovano na pravilima.</p></div>
+      <div class="faq-item"><h3>Kolika bi trebala biti jaka lozinka u 2026.?</h3><p>Koristite barem 15 do 16 slučajnih znakova (oko 95+ učinkovih bita) za važne prijavne prozore, ili 4 do 6 nasumično odabranih riječi Diceware za sjećanje. Duljina u kombinaciji s istinitom nepredvidljivosti mnogo je važnija od tipa simbola koji se sjećaju.</p></div>
+    </article>
+
+    <aside class="callout">
+      <strong>Client-Side Privacy Guarantee:</strong> All password entropy math, pattern forensics, Web Crypto generation, and bulk auditing run strictly inside your browser tab. Zero passwords are logged, stored, or transmitted.
+    </aside>
+  </main>
+  <footer class="footer site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>HowStrongIsMyPassword</strong> &bull; Developed by <a href="https://akshaypimple8805.github.io/" target="_blank" rel="noopener"><strong>Akshay Pimple</strong></a> &bull; &copy; 2026
+      </div>
+      <div class="footer-links">
+        <a href="/password-generator/">Password Generator</a>
+        <a href="/password-entropy-calculator/">Entropy Calculator</a>
+        <a href="/password-leak-check/">Breach Check</a>
+        <a href="/about/">About Us</a>
+        <a href="/contact/">Contact Us</a>
+        <a href="/privacy-policy/">Privacy Policy</a>
+        <a href="/disclaimer/">Disclaimer</a>
+        <a href="/terms/">Terms &amp; Conditions</a>
+      </div>
+      <div class="privacy-sla">Provjera jačine lozinke na klijentskoj strani, kalkulator entropije i generator Web Crypto | Nema beleženja na poslužitelju</div>
+    </div>
+  </footer>
+  <script>window.PWD_UI = {"themeLight": "Prebaci na dnevni način", "themeDark": "Prebaci na tamni način", "netZero": "0 mrežnih zahtjeva poslatih", "copied": "Kopirano!", "clipboardWiped": "Spremnik je očišćen", "readyTitle": "Upišite ili Generirajte Lozinku", "readyDetail": "Svi računi snage pokreću se 100% lokalno u vašem pregledniku.", "hide": "Sakrij", "show": "Prikaži", "contactSent": "Hvala. Vaša poruka je lokalno beležena za pregled."};</script>
+  <script src="/assets/js/pwd-engine.js" defer></script>
+  <script src="/assets/js/pwd-ui.js" defer></script>
+</body>
+</html>

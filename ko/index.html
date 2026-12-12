@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ko" dir="ltr" data-theme="day">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>내 비밀번호는 얼마나 안전한가? 무료 강도 및 엔트로피 체커</title>
+  <meta name="description" content="브라우저 내에서 로컬로 비밀번호의 강도와 보안을 확인하세요. 실시간 비밀번호 강도 체커, 엔트로피 계산기, 크래킹 예상 시간, NIST 가이드라인, 선택적 침해 확인.">
+  <meta name="theme-color" content="#f6f8fb">
+  <meta name="google-site-verification" content="oMStCj0zk7dWoqtt4HiTJuTRxqi1zZ3og45bGlebfhA">
+  <link rel="canonical" href="https://howstrongismypassword.maharashtraboardsolutions.net/ko/">
+  <link rel="alternate" hreflang="en" href="https://howstrongismypassword.maharashtraboardsolutions.net/">
+  <link rel="alternate" hreflang="es" href="https://howstrongismypassword.maharashtraboardsolutions.net/es/">
+  <link rel="alternate" hreflang="pt" href="https://howstrongismypassword.maharashtraboardsolutions.net/pt/">
+  <link rel="alternate" hreflang="fr" href="https://howstrongismypassword.maharashtraboardsolutions.net/fr/">
+  <link rel="alternate" hreflang="de" href="https://howstrongismypassword.maharashtraboardsolutions.net/de/">
+  <link rel="alternate" hreflang="it" href="https://howstrongismypassword.maharashtraboardsolutions.net/it/">
+  <link rel="alternate" hreflang="nl" href="https://howstrongismypassword.maharashtraboardsolutions.net/nl/">
+  <link rel="alternate" hreflang="pl" href="https://howstrongismypassword.maharashtraboardsolutions.net/pl/">
+  <link rel="alternate" hreflang="ro" href="https://howstrongismypassword.maharashtraboardsolutions.net/ro/">
+  <link rel="alternate" hreflang="cs" href="https://howstrongismypassword.maharashtraboardsolutions.net/cs/">
+  <link rel="alternate" hreflang="hu" href="https://howstrongismypassword.maharashtraboardsolutions.net/hu/">
+  <link rel="alternate" hreflang="el" href="https://howstrongismypassword.maharashtraboardsolutions.net/el/">
+  <link rel="alternate" hreflang="sv" href="https://howstrongismypassword.maharashtraboardsolutions.net/sv/">
+  <link rel="alternate" hreflang="da" href="https://howstrongismypassword.maharashtraboardsolutions.net/da/">
+  <link rel="alternate" hreflang="fi" href="https://howstrongismypassword.maharashtraboardsolutions.net/fi/">
+  <link rel="alternate" hreflang="no" href="https://howstrongismypassword.maharashtraboardsolutions.net/no/">
+  <link rel="alternate" hreflang="sk" href="https://howstrongismypassword.maharashtraboardsolutions.net/sk/">
+  <link rel="alternate" hreflang="bg" href="https://howstrongismypassword.maharashtraboardsolutions.net/bg/">
+  <link rel="alternate" hreflang="hr" href="https://howstrongismypassword.maharashtraboardsolutions.net/hr/">
+  <link rel="alternate" hreflang="sr" href="https://howstrongismypassword.maharashtraboardsolutions.net/sr/">
+  <link rel="alternate" hreflang="uk" href="https://howstrongismypassword.maharashtraboardsolutions.net/uk/">
+  <link rel="alternate" hreflang="ru" href="https://howstrongismypassword.maharashtraboardsolutions.net/ru/">
+  <link rel="alternate" hreflang="zh" href="https://howstrongismypassword.maharashtraboardsolutions.net/zh/">
+  <link rel="alternate" hreflang="ja" href="https://howstrongismypassword.maharashtraboardsolutions.net/ja/">
+  <link rel="alternate" hreflang="ko" href="https://howstrongismypassword.maharashtraboardsolutions.net/ko/">
+  <link rel="alternate" hreflang="vi" href="https://howstrongismypassword.maharashtraboardsolutions.net/vi/">
+  <link rel="alternate" hreflang="th" href="https://howstrongismypassword.maharashtraboardsolutions.net/th/">
+  <link rel="alternate" hreflang="id" href="https://howstrongismypassword.maharashtraboardsolutions.net/id/">
+  <link rel="alternate" hreflang="ms" href="https://howstrongismypassword.maharashtraboardsolutions.net/ms/">
+  <link rel="alternate" hreflang="tl" href="https://howstrongismypassword.maharashtraboardsolutions.net/tl/">
+  <link rel="alternate" hreflang="ar" href="https://howstrongismypassword.maharashtraboardsolutions.net/ar/">
+  <link rel="alternate" hreflang="fa" href="https://howstrongismypassword.maharashtraboardsolutions.net/fa/">
+  <link rel="alternate" hreflang="tr" href="https://howstrongismypassword.maharashtraboardsolutions.net/tr/">
+  <link rel="alternate" hreflang="he" href="https://howstrongismypassword.maharashtraboardsolutions.net/he/">
+  <link rel="alternate" hreflang="ku" href="https://howstrongismypassword.maharashtraboardsolutions.net/ku/">
+  <link rel="alternate" hreflang="sw" href="https://howstrongismypassword.maharashtraboardsolutions.net/sw/">
+  <link rel="alternate" hreflang="af" href="https://howstrongismypassword.maharashtraboardsolutions.net/af/">
+  <link rel="alternate" hreflang="am" href="https://howstrongismypassword.maharashtraboardsolutions.net/am/">
+  <link rel="alternate" hreflang="az" href="https://howstrongismypassword.maharashtraboardsolutions.net/az/">
+  <link rel="alternate" hreflang="sl" href="https://howstrongismypassword.maharashtraboardsolutions.net/sl/">
+  <link rel="alternate" hreflang="lt" href="https://howstrongismypassword.maharashtraboardsolutions.net/lt/">
+  <link rel="alternate" hreflang="lv" href="https://howstrongismypassword.maharashtraboardsolutions.net/lv/">
+  <link rel="alternate" hreflang="et" href="https://howstrongismypassword.maharashtraboardsolutions.net/et/">
+  <link rel="alternate" hreflang="ur" href="https://howstrongismypassword.maharashtraboardsolutions.net/ur/">
+  <link rel="alternate" hreflang="bn" href="https://howstrongismypassword.maharashtraboardsolutions.net/bn/">
+  <link rel="alternate" hreflang="my" href="https://howstrongismypassword.maharashtraboardsolutions.net/my/">
+  <link rel="alternate" hreflang="km" href="https://howstrongismypassword.maharashtraboardsolutions.net/km/">
+  <link rel="alternate" hreflang="lo" href="https://howstrongismypassword.maharashtraboardsolutions.net/lo/">
+  <link rel="alternate" hreflang="kk" href="https://howstrongismypassword.maharashtraboardsolutions.net/kk/">
+  <link rel="alternate" hreflang="uz" href="https://howstrongismypassword.maharashtraboardsolutions.net/uz/">
+  <link rel="alternate" hreflang="ps" href="https://howstrongismypassword.maharashtraboardsolutions.net/ps/">
+  <link rel="alternate" hreflang="si" href="https://howstrongismypassword.maharashtraboardsolutions.net/si/">
+  <link rel="alternate" hreflang="zu" href="https://howstrongismypassword.maharashtraboardsolutions.net/zu/">
+  <link rel="alternate" hreflang="yo" href="https://howstrongismypassword.maharashtraboardsolutions.net/yo/">
+  <link rel="alternate" hreflang="ha" href="https://howstrongismypassword.maharashtraboardsolutions.net/ha/">
+  <link rel="alternate" hreflang="ig" href="https://howstrongismypassword.maharashtraboardsolutions.net/ig/">
+  <link rel="alternate" hreflang="so" href="https://howstrongismypassword.maharashtraboardsolutions.net/so/">
+  <link rel="alternate" hreflang="is" href="https://howstrongismypassword.maharashtraboardsolutions.net/is/">
+  <link rel="alternate" hreflang="ca" href="https://howstrongismypassword.maharashtraboardsolutions.net/ca/">
+  <link rel="alternate" hreflang="eu" href="https://howstrongismypassword.maharashtraboardsolutions.net/eu/">
+  <link rel="alternate" hreflang="gl" href="https://howstrongismypassword.maharashtraboardsolutions.net/gl/">
+  <link rel="alternate" hreflang="cy" href="https://howstrongismypassword.maharashtraboardsolutions.net/cy/">
+  <link rel="alternate" hreflang="ga" href="https://howstrongismypassword.maharashtraboardsolutions.net/ga/">
+  <link rel="alternate" hreflang="ka" href="https://howstrongismypassword.maharashtraboardsolutions.net/ka/">
+  <link rel="alternate" hreflang="hy" href="https://howstrongismypassword.maharashtraboardsolutions.net/hy/">
+  <link rel="alternate" hreflang="mn" href="https://howstrongismypassword.maharashtraboardsolutions.net/mn/">
+  <link rel="alternate" hreflang="bs" href="https://howstrongismypassword.maharashtraboardsolutions.net/bs/">
+  <link rel="alternate" hreflang="mk" href="https://howstrongismypassword.maharashtraboardsolutions.net/mk/">
+  <link rel="alternate" hreflang="sq" href="https://howstrongismypassword.maharashtraboardsolutions.net/sq/">
+  <link rel="alternate" hreflang="be" href="https://howstrongismypassword.maharashtraboardsolutions.net/be/">
+  <link rel="alternate" hreflang="xh" href="https://howstrongismypassword.maharashtraboardsolutions.net/xh/">
+  <link rel="alternate" hreflang="rw" href="https://howstrongismypassword.maharashtraboardsolutions.net/rw/">
+  <link rel="alternate" hreflang="x-default" href="https://howstrongismypassword.maharashtraboardsolutions.net/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="내 비밀번호는 얼마나 안전한가? 무료 강도 및 엔트로피 체커">
+  <meta property="og:description" content="브라우저 내에서 로컬로 비밀번호의 강도와 보안을 확인하세요. 실시간 비밀번호 강도 체커, 엔트로피 계산기, 크래킹 예상 시간, NIST 가이드라인, 선택적 침해 확인.">
+  <meta property="og:url" content="https://howstrongismypassword.maharashtraboardsolutions.net/ko/">
+  <meta property="og:image" content="https://howstrongismypassword.maharashtraboardsolutions.net/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="내 비밀번호는 얼마나 안전한가? 무료 강도 및 엔트로피 체커">
+  <meta name="twitter:description" content="브라우저 내에서 로컬로 비밀번호의 강도와 보안을 확인하세요. 실시간 비밀번호 강도 체커, 엔트로피 계산기, 크래킹 예상 시간, NIST 가이드라인, 선택적 침해 확인.">
+  <meta name="twitter:image" content="https://howstrongismypassword.maharashtraboardsolutions.net/og-image.png">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://howstrongismypassword.maharashtraboardsolutions.net/#website", "name": "HowStrongIsMyPassword", "url": "https://howstrongismypassword.maharashtraboardsolutions.net/", "inLanguage": "ko"}, {"@type": "ImageObject", "@id": "https://howstrongismypassword.maharashtraboardsolutions.net/#ogimage", "url": "https://howstrongismypassword.maharashtraboardsolutions.net/og-image.png", "width": 1200, "height": 630}, {"@type": "WebPage", "@id": "https://howstrongismypassword.maharashtraboardsolutions.net/ko/#webpage", "url": "https://howstrongismypassword.maharashtraboardsolutions.net/ko/", "name": "내 비밀번호는 얼마나 안전한가? 무료 강도 및 엔트로피 체커", "inLanguage": "ko", "isPartOf": {"@id": "https://howstrongismypassword.maharashtraboardsolutions.net/#website"}, "primaryImageOfPage": {"@id": "https://howstrongismypassword.maharashtraboardsolutions.net/#ogimage"}, "datePublished": "2026-12-12", "dateModified": "2026-12-12", "description": "브라우저 내에서 로컬로 비밀번호의 강도와 보안을 확인하세요. 실시간 비밀번호 강도 체커, 엔트로피 계산기, 크래킹 예상 시간, NIST 가이드라인, 선택적 침해 확인."}, {"@type": "WebApplication", "@id": "https://howstrongismypassword.maharashtraboardsolutions.net/ko/#app", "name": "HowStrongIsMyPassword Password Strength Checker & Entropy Calculator", "url": "https://howstrongismypassword.maharashtraboardsolutions.net/ko/", "applicationCategory": "SecurityApplication", "operatingSystem": "All", "featureList": ["Client-side dynamic programming password strength checker with zero network requests", "Effective pattern entropy and theoretical pool entropy calculator", "7x4 hardware and hash algorithm crack-time matrix including Argon2id and RTX 5090", "NIST SP 800-63B memorized secret compliance audit", "Web Crypto random password, Diceware passphrase, and anti-sequential PIN generators", "Opt-in Have I Been Pwned SHA-1 k-anonymity breach check"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "브라우저 내에서 로컬로 비밀번호의 강도와 보안을 확인하세요. 실시간 비밀번호 강도 체커, 엔트로피 계산기, 크래킹 예상 시간, NIST 가이드라인, 선택적 침해 확인."}, {"@type": "HowTo", "@id": "https://howstrongismypassword.maharashtraboardsolutions.net/ko/#howto", "name": "How to Check Your Password Strength and Breach Safety Locally", "step": [{"@type": "HowToStep", "position": 1, "name": "Test Password Locally", "text": "Type or paste a password into the strength checker while watching the 0 Network Requests Sent indicator."}, {"@type": "HowToStep", "position": 2, "name": "Review Effective Entropy & Crack Matrix", "text": "Inspect effective pattern bits, NIST SP 800-63B rules, and crack times across MD5, bcrypt, and Argon2id."}, {"@type": "HowToStep", "position": 3, "name": "Run Opt-In Breach Audit or Generate Stronger Secret", "text": "Click the opt-in SHA-1 k-anonymity check or switch to the Passphrase or Random Generator tab."}]}, {"@type": "BreadcrumbList", "@id": "https://howstrongismypassword.maharashtraboardsolutions.net/ko/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://howstrongismypassword.maharashtraboardsolutions.net/ko/"}]}, {"@type": "FAQPage", "@id": "https://howstrongismypassword.maharashtraboardsolutions.net/ko/#faq", "mainEntity": [{"@type": "Question", "name": "이 체커에 패스워드를 입력하면 보안은 어떻게 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "타이핑한 모든 문자는 기본적으로 네트워크 요청을 보내지 않는 클라이언트 측 자바스크립트에서 로컬로 분석됩니다. 선택적 위변조 확인은 Web Crypto SHA-1로 비밀번호를 로컬로 해싱하고, 5문자 접두사만 전송합니다."}}, {"@type": "Question", "name": "패스워드 엔트로피 계산기는 기본 패스워드 강도 체커와 어떻게 다른가요?", "acceptedAnswer": {"@type": "Answer", "text": "기본 미터는 길이와 문자 종류만 확인하여 이론적 풀 엔트로피 E = L * log2(R)를 계산합니다. 실제 비밀번호 엔트로피 계산기는 패턴 매칭을 적용하여 유효 엔트로피 log2(추측 횟수)를 측정하며, 사전 단어, l33t 치환, 날짜, 키보드 워크를 감지합니다."}}, {"@type": "Question", "name": "현대 하드웨어에서 패스워드를 크랙하는 현실적인 시간은 얼마인가요?", "acceptedAnswer": {"@type": "Answer", "text": "비밀번호 크랙 시간은 사이트가 해시를 저장하는 방식에 크게 의존합니다. qwerty2024!와 같은 11자리 약한 패턴은 솔트 없는 MD5 또는 SHA-1 GPU에서는 1초 미만, Argon2id에서는 약 4초가 걸리지만, 4단어 Diceware 패스프레이즈는 Argon2id 크랙 시간을 수 세기로 늘립니다."}}, {"@type": "Question", "name": "NIST SP 800-63B 가이드라인은 패스워드 규칙으로 무엇을 권장하나요?", "acceptedAnswer": {"@type": "Answer", "text": "NIST SP 800-63B는 최소 8자(암기용은 15자 이상 권장), 최소 64자 및 유니코드 지원, 알려진 유출 비밀번호 차단, 임의 주기적 변경 및 강제 기호 규칙 제거를 권장합니다."}}, {"@type": "Question", "name": "내 패스워드가 유출되었는지 확인하려면 노출 없이 어떻게 확인할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "우리 웹사이트의 옵트인 Have I Been Pwned k-익명성 감사를 이용해 보세요. 브라우저가 로컬에서 SHA-1 다이제스트를 계산하고, 첫 5개 헥사문자만 Pwned Passwords 범위 API에 전송한 뒤, 반환된 해시 접미사를 메모리에서 오프라인 확인합니다."}}, {"@type": "Question", "name": "무작위 비밀번호 생성기와 암호구 생성기 중 어느 것이 더 나은가요?", "acceptedAnswer": {"@type": "Answer", "text": "비밀번호 관리자에 저장된 계정의 경우 16~20자 무작위 비밀번호 생성 문자열은 짧은 필드에서 높은 엔트로피를 제공합니다. 기억해서 입력해야 하는 마스터 비밀번호나 기기 로그인에는 4~6단어 Diceware 패스프레이즈 생성기가 더 나은 기억력과 높은 저항력을 제공합니다."}}, {"@type": "Question", "name": "P@ssw0rd1!와 같은 대치 방식이 예상보다 낮은 점수를 받는 이유는 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "비밀번호 크래커는 @를 a, 0을 o, 3을 e, 1을 i, $를 s로 바꾸는 일반적인 l33t 치환과 trailing digits 및 구두점을 자동화합니다. 예측 가능한 단어를 패턴 없는 무작위성이나 서로 관련 없는 네 개의 Diceware 단어로 대체하면 규칙 기반 크래킹을 조기에 방지할 수 있습니다."}}, {"@type": "Question", "name": "2026년에 강력한 비밀번호는 얼마나 길어야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "중요 로그인에는 최소 15~16개의 임의 문자(대략 95비트 이상)를 사용하거나, 외우기 위해 주사위 단어 4~6개를 선택하세요. 길이와 진정한 예측 불가능성이 외워진 기호 요령보다 훨씬 중요합니다."}}]}]}</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="/ko/" class="brand" aria-label="HowStrongIsMyPassword Home">
+        <svg class="brand-icon" viewBox="0 0 32 32" width="28" height="28" fill="none" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#2563eb"/><path d="M16 5l8 3.5v6.8c0 5.3-3.4 9.9-8 11.7-4.6-1.8-8-6.4-8-11.7V8.5L16 5z" fill="#ffffff" fill-opacity="0.18" stroke="#ffffff" stroke-width="1.8"/><rect x="12" y="14.5" width="8" height="6" rx="1.4" fill="#ffffff"/><path d="M13.5 14.5v-1.8a2.5 2.5 0 0 1 5 0v1.8" stroke="#ffffff" stroke-width="1.7"/></svg>
+        <span>HowStrongIsMyPassword</span>
+      </a>
+      <nav id="mainNav" class="nav-links" aria-label="Primary navigation">
+        <a href="/ko/" aria-current="page">강도 체커</a>
+        <a href="/password-generator/">비밀번호 생성기</a>
+        <a href="/password-entropy-calculator/">엔트로피 계산기</a>
+        <a href="/password-leak-check/">유출 확인</a>
+        <a href="#guide">보안 가이드</a>
+        <a href="/contact/">연락처</a>
+      </nav>
+      <div class="topbar-controls">
+        <select id="lang-switcher" class="lang-select" aria-label="Choose language">
+          <option value="en">English</option><option value="es">Español</option><option value="pt">Português</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="nl">Nederlands</option><option value="pl">Polski</option><option value="ro">Română</option><option value="cs">Čeština</option><option value="hu">Magyar</option><option value="el">Ελληνικά</option><option value="sv">Svenska</option><option value="da">Dansk</option><option value="fi">Suomi</option><option value="no">Norsk</option><option value="sk">Slovenčina</option><option value="bg">Български</option><option value="hr">Hrvatski</option><option value="sr">Српски</option><option value="uk">Українська</option><option value="ru">Русский</option><option value="zh">中文</option><option value="ja">日本語</option><option value="ko" selected>한국어</option><option value="vi">Tiếng Việt</option><option value="th">ภาษาไทย</option><option value="id">Bahasa Indonesia</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="ar">العربية</option><option value="fa">فارسی</option><option value="tr">Türkçe</option><option value="he">עברית</option><option value="ku">Kurdî</option><option value="sw">Kiswahili</option><option value="af">Afrikaans</option><option value="am">አማርኛ</option><option value="az">Azərbaycanca</option><option value="sl">Slovenščina</option><option value="lt">Lietuvių</option><option value="lv">Latviešu</option><option value="et">Eesti</option><option value="ur">اردو</option><option value="bn">বাংলা</option><option value="my">မြန်မာ</option><option value="km">ខ្មែរ</option><option value="lo">ລາວ</option><option value="kk">Қазақша</option><option value="uz">Oʻzbekcha</option><option value="ps">پښتو</option><option value="si">සිංහල</option><option value="zu">isiZulu</option><option value="yo">Yorùbá</option><option value="ha">Hausa</option><option value="ig">Igbo</option><option value="so">Soomaali</option><option value="is">Íslenska</option><option value="ca">Català</option><option value="eu">Euskara</option><option value="gl">Galego</option><option value="cy">Cymraeg</option><option value="ga">Gaeilge</option><option value="ka">ქართული</option><option value="hy">Հայերեն</option><option value="mn">Монгол</option><option value="bs">Bosanski</option><option value="mk">Македонски</option><option value="sq">Shqip</option><option value="be">Беларуская</option><option value="xh">isiXhosa</option><option value="rw">Kinyarwanda</option>
+        </select>
+        <button id="theme-toggle" type="button" class="icon-btn" aria-label="다크 모드로 전환">
+          <svg id="icon-sun" hidden viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+          <svg id="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button id="navToggle" type="button" class="icon-btn nav-toggle" aria-label="Open menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <section class="hero-compact">
+      <div class="hero-head-row">
+        <h1>내 비밀번호는 얼마나 안전한가? 무료 강도 및 엔트로피 체커</h1>
+      </div>
+      <p class="hero-sub">Argon2id와 RTX 5090 GPU를 통한 실제 공격 저항성 측정, 크래킹 예상 시간 산출, NIST SP 800-63B 준수 여부 확인, 네트워크 요청 없음.</p>
+    </section>
+
+    <nav class="mode-pills" aria-label="Password security tools">
+      <a href="/ko/" class="pill-link active" aria-current="page">비밀번호 체커</a>
+      <a href="/password-generator/" class="pill-link">제너레이터 스튜디오</a>
+      <a href="/password-entropy-calculator/" class="pill-link">엔트로피 계산기</a>
+      <a href="/password-leak-check/" class="pill-link">유출 확인</a>
+    </nav>
+    <section class="vault-card workbench" aria-label="Interactive password strength checker, passphrase generator, random generator, and bulk auditor">
+      <div class="workbench-toolbar">
+        <div class="mode-tabs" role="tablist" aria-label="Password workbench tabs">
+          <button type="button" class="tab-btn active" data-pwd-tab="checker" role="tab" aria-selected="true">강도 체커</button>
+          <button type="button" class="tab-btn" data-pwd-tab="passphrase" role="tab" aria-selected="false">패스프레이즈 스튜디오</button>
+          <button type="button" class="tab-btn" data-pwd-tab="generator" role="tab" aria-selected="false">랜덤 생성기</button>
+          <button type="button" class="tab-btn" data-pwd-tab="bulk" role="tab" aria-selected="false">일괄 감사</button>
+        </div>
+        <span id="network-badge" class="privacy-badge"><span class="status-dot"></span><span data-net-text>0 네트워크 요청 전송</span></span>
+      </div>
+
+      <div data-pwd-panel="checker">
+        <div class="pwd-input-wrap">
+          <label for="pwd-input" class="sr-only">강도 체커</label>
+          <input id="pwd-input" class="pwd-input" type="password" autocomplete="off" spellcheck="false" placeholder="비밀번호를 입력하거나 붙여넣어 강도를 로컬에서 테스트하세요(0바이트 전송)...">
+          <div class="pwd-input-actions">
+            <button id="pwd-toggle-vis" type="button" class="pwd-eye-btn" aria-pressed="false">표시</button>
+            <button id="pwd-paste-btn" type="button" class="pwd-action-btn">붙여넣기</button>
+            <button id="pwd-clear-btn" type="button" class="pwd-action-btn">지우기</button>
+          </div>
+        </div>
+
+        <div class="preset-bar">
+          <span class="preset-label">테스트 프리셋:</span>
+          <button type="button" class="preset-btn" data-preset="password123">password123</button>
+          <button type="button" class="preset-btn" data-preset="qwerty2024!">qwerty2024!</button>
+          <button type="button" class="preset-btn" data-preset="P@ssw0rd1!">P@ssw0rd1!</button>
+          <button type="button" class="preset-btn" data-preset="correct-horse-battery-staple">correct-horse-battery-staple</button>
+        </div>
+
+        <div class="strength-meter" aria-hidden="true">
+          <div class="strength-track"><div id="strength-bar" class="strength-bar"></div></div>
+        </div>
+
+        <div class="verdict-row">
+          <div class="verdict-left">
+            <span id="status-orb" class="status-orb"></span>
+            <div>
+              <h2 id="verdict-title" class="verdict-title">비밀번호 입력 또는 생성</h2>
+              <p id="verdict-detail" class="verdict-detail">모든 강도 계산은 브라우저에서 100% 로컬로 실행됩니다.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="crack-pill-strip">
+          <span id="pill-slow" class="crack-pill">느린 KDF (Argon2/bcrypt): <strong>&lt; 1s</strong></span>
+          <span id="pill-fast" class="crack-pill">빠른 GPU (MD5/SHA-1): <strong>&lt; 1s</strong></span>
+          <span id="pill-online" class="crack-pill">온라인 (시간당 100회): <strong>&lt; 1s</strong></span>
+          <span id="pill-bits" class="crack-pill">유효 비트: <strong>0</strong></span>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">유효 패턴 엔트로피</div>
+            <div id="kpi-eff-entropy" class="kpi-val">0 bits</div>
+            <div class="kpi-sub">log2(DP 추측 횟수)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">이론적 풀 엔트로피</div>
+            <div id="kpi-theo-entropy" class="kpi-val">0 bits</div>
+            <div class="kpi-sub">L * 로그2(R)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">문자 풀 (R)</div>
+            <div id="kpi-pool" class="kpi-val">0</div>
+            <div id="kpi-charset-sub" class="kpi-sub">a-z:0 A-Z:0 0-9:0 sym:0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">비밀번호 길이</div>
+            <div id="kpi-length" class="kpi-val">0 chars</div>
+            <div class="kpi-sub">NIST 8자 최소 기준</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">예상 추측 횟수</div>
+            <div id="kpi-guesses" class="kpi-val">0</div>
+            <div class="kpi-sub">DP 검색 공간</div>
+          </div>
+        </div>
+
+        <div class="forensic-panels">
+          <div class="forensic-box">
+            <h3>패턴 포렌식 및 결과</h3>
+            <div id="pattern-list" class="pattern-list"><span class="pattern-chip">Waiting for input</span></div>
+            <div id="finding-list" class="finding-list"></div>
+          </div>
+          <div class="forensic-box">
+            <h3>NIST SP 800-63B 준수</h3>
+            <ul id="nist-list" class="nist-list"></ul>
+          </div>
+        </div>
+
+        <div class="table-wrap" style="margin-top:14px">
+          <table>
+            <thead>
+              <tr>
+                <th>해시 알고리즘</th>
+                <th>1 GPU (RTX 5090)</th>
+                <th>100 GPU (클러스터)</th>
+                <th>10k GPU (클라우드)</th>
+                <th>국가기관 (10만 이상)</th>
+              </tr>
+            </thead>
+            <tbody id="crack-matrix-body"></tbody>
+          </table>
+        </div>
+
+        <div class="hibp-box">
+          <div class="hibp-row">
+            <div>
+              <strong>선택적 유출 비밀번호 확인</strong>
+              <div class="finding-detail">브라우저 내에서 SHA-1을 계산하고 k-익명성을 통해 첫 5개 헥사 문자만 전송하여 비밀번호가 유출되었는지 확인합니다.</div>
+            </div>
+            <button id="hibp-check-btn" type="button" class="btn btn-primary btn-sm">비밀번호 유출 여부 확인 (선택적)</button>
+          </div>
+          <div id="hibp-status" class="hibp-status" hidden></div>
+        </div>
+      </div>
+
+      <div data-pwd-panel="passphrase" hidden>
+        <div class="forensic-panels">
+          <div class="forensic-box">
+            <h3>다이스워리 패스프레이즈 생성기</h3>
+            <div class="ctrl-grid">
+              <div class="ctrl-box">
+                <label for="pp-words">단어: <span id="pp-words-val">4</span></label>
+                <input id="pp-words" class="range-input" type="range" min="3" max="10" value="4">
+              </div>
+              <div class="ctrl-box">
+                <label for="pp-sep">구분자</label>
+                <select id="pp-sep" class="select-input">
+                  <option value="-">Hyphen (-)</option>
+                  <option value=".">Dot (.)</option>
+                  <option value="_">Underscore (_)</option>
+                  <option value=" ">Space</option>
+                </select>
+              </div>
+            </div>
+            <div class="check-grid">
+              <label class="check-pill"><input id="pp-cap" type="checkbox" checked> 단어 대문자화</label>
+              <label class="check-pill"><input id="pp-num" type="checkbox"> 숫자 추가</label>
+              <label class="check-pill"><input id="pp-autowipe" type="checkbox"> 15초 클립보드 지우기</label>
+            </div>
+            <div class="gen-output-box">
+              <span id="pp-output" class="gen-output-val"></span>
+              <span id="pp-bits" class="badge"></span>
+            </div>
+            <div class="action-row" style="margin-top:10px">
+              <button id="pp-gen-btn" type="button" class="btn btn-primary btn-sm">패스프레이즈 생성</button>
+              <button id="pp-copy-btn" type="button" class="btn btn-secondary btn-sm">복사</button>
+              <button id="pp-send-btn" type="button" class="btn btn-ok btn-sm">체커에서 테스트</button>
+            </div>
+          </div>
+
+          <div class="forensic-box">
+            <h3>반순차 PIN 생성기</h3>
+            <div class="ctrl-box">
+              <label for="pin-length">자릿수: <span id="pin-length-val">6</span></label>
+              <input id="pin-length" class="range-input" type="range" min="4" max="12" value="6">
+            </div>
+            <div class="check-grid">
+              <label class="check-pill"><input id="pin-antiseq" type="checkbox" checked> 반순차 가드</label>
+            </div>
+            <div class="gen-output-box">
+              <span id="pin-output" class="gen-output-val"></span>
+              <div class="action-row">
+                <button id="pin-gen-btn" type="button" class="btn btn-primary btn-sm">PIN 생성</button>
+                <button id="pin-copy-btn" type="button" class="btn btn-secondary btn-sm">복사</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div data-pwd-panel="generator" hidden>
+        <div class="forensic-box">
+          <h3>암호학적 무작위 비밀번호 생성기</h3>
+          <div class="ctrl-box">
+            <label for="gen-length">길이: <span id="gen-length-val">16</span></label>
+            <input id="gen-length" class="range-input" type="range" min="8" max="64" value="16">
+          </div>
+          <div class="check-grid">
+            <label class="check-pill"><input id="gen-upper" type="checkbox" checked> A-Z</label>
+            <label class="check-pill"><input id="gen-lower" type="checkbox" checked> a-z</label>
+            <label class="check-pill"><input id="gen-digits" type="checkbox" checked> 0-9</label>
+            <label class="check-pill"><input id="gen-symbols" type="checkbox" checked> !@#$</label>
+            <label class="check-pill"><input id="gen-ambiguous" type="checkbox"> l/1/O/0 제외</label>
+            <label class="check-pill"><input id="gen-autowipe" type="checkbox"> 15초 클립보드 삭제</label>
+          </div>
+          <div class="gen-output-box">
+            <span id="gen-output" class="gen-output-val"></span>
+            <span id="gen-bits" class="badge"></span>
+          </div>
+          <div class="action-row" style="margin-top:10px">
+            <button id="gen-pwd-btn" type="button" class="btn btn-primary btn-sm">새 비밀번호 생성</button>
+            <button id="gen-copy-btn" type="button" class="btn btn-secondary btn-sm">복사</button>
+            <button id="gen-send-btn" type="button" class="btn btn-ok btn-sm">검사기에서 테스트</button>
+          </div>
+        </div>
+      </div>
+
+      <div data-pwd-panel="bulk" hidden>
+        <div class="forensic-box">
+          <h3>100% 로컬 대량 비밀번호 감사</h3>
+          <p class="finding-detail" style="margin-bottom:8px">줄당 비밀번호 하나씩 붙여넣어 길이, 유효 엔트로피, Argon2id 크랙 시간, 약한 패턴을 오프라인으로 감사하고 마스크된 CSV를 내보내세요.</p>
+          <label for="bulk-input" class="sr-only">100% 로컬 대량 비밀번호 감사</label>
+          <textarea id="bulk-input" class="text-area" placeholder="줄당 비밀번호 하나씩 입력하세요(브라우저 RAM에만 유지됨)..."></textarea>
+          <div class="action-row" style="margin-top:10px">
+            <button id="bulk-audit-btn" type="button" class="btn btn-primary btn-sm">모두 로컬 감사</button>
+            <button id="bulk-sample-btn" type="button" class="btn btn-secondary btn-sm">샘플 세트 로드</button>
+            <button id="bulk-clear-btn" type="button" class="btn btn-secondary btn-sm">지우기</button>
+            <button id="bulk-csv-btn" type="button" class="btn btn-ok btn-sm">마스크된 CSV 내보내기</button>
+          </div>
+          <div id="bulk-summary" class="finding-detail" style="margin-top:8px"></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>마스크됨</th>
+                  <th>길이</th>
+                  <th>점수</th>
+                  <th>엔트로피</th>
+                  <th>Argon2id 크랙 시간</th>
+                  <th>패턴</th>
+                </tr>
+              </thead>
+              <tbody id="bulk-results-body">
+                <tr><td colspan="6">100% 로컬 패스워드 감사를 위해 한 줄씩 패스워드를 입력하세요.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ad-reserve" aria-label="Advertisement slot reserve">광고 / 스폰서 예비 (워크벤치 아래, 레이아웃 이동 없음)</div>
+    <section class="content-card">
+      <p>비밀번호의 강도나 보안 수준을 궁금해하시나요? 주요 이메일, 은행 로그인, 비밀번호 보관함을 설정하기 전에 비밀번호 강도 체크와 엔트로피 계산기로 현지 자바스크립트에서 로컬로 분석합니다. 7단계 해싱 티어별 비밀번호 추측 시간, NIST 가이드라인 비밀번호 검사, 다이스워리 패스프레이즈 생성기, 랜덤 비밀번호 생성기, 그리고 비밀번호가 유출되었는지 확인하는 선택적 유출 비밀번호 감사를 제공합니다.</p>
+    </section>
+
+    <section class="content-card" aria-label="Trust and methodology highlights">
+      <div class="trust-strip">
+        <div class="trust-item">
+          <strong>왜 우리를 선택해야 할까요? 제로-네트워크 증명</strong>
+          <span>모든 키 입력은 브라우저 메모리 내에서 유지되며, 라이브 0 네트워크 요청 전송 카운터가 표시됩니다. 네트워크 호출은 opt-in k-익명성 위반 버튼을 클릭할 경우에만 발생합니다.</span>
+        </div>
+        <div class="trust-item">
+          <strong>투명한 패턴 포렌식</strong>
+          <span>기본적인 길이만 계산하는 meter와 달리, 동적 프로그래밍 파서는 사전 단어, l33t 치환, 역순 단어, QWERTY 워크, 시퀀스, 및 캘린더 날짜를 포착합니다.</span>
+        </div>
+        <div class="trust-item">
+          <strong>업데이트된 검증 기준</strong>
+          <span>최종 업데이트: 2026년 12월 12일. 벤치마크는 현대 RTX 5090 크랙 throughput, Argon2id 메모리-힘 KDF, 및 NIST SP 800-63B 가이드라인과 일치합니다.</span>
+        </div>
+      </div>
+      <div class="author-box">
+        <div class="author-meta">
+          <strong>Akshay Pimple</strong> &bull; Security &amp; Web Utility Developer<br>
+          Akshay Pimple에 의해 구축되고 유지보수되며, 보안에 초점을 맞춘 독립적인 웹 개발자입니다. 모든 클라이언트 측 엔트로피 공식, Web Crypto 생성자, 및 SHA-1 접두사 확인은 브라우저 DevTools에서 검증 가능합니다. <a href="https://akshaypimple8805.github.io/" target="_blank" rel="noopener">Developer Portfolio</a> &bull; <a href="/about/">Methodology &amp; About</a>
+        </div>
+      </div>
+    </section>
+
+    <article id="guide" class="eeat-card">
+      <h2>패스워드 강도, 엔트로피 수학, 해시 속도 & 침해 안전 완전 가이드</h2>
+      <p>Asking <strong>how secure is my password</strong> or <strong>how strong is my password</strong> requires looking past surface-level checkboxes. Many legacy meters reward short strings simply because they mix uppercase letters, digits, and punctuation. Real attackers run GPU-accelerated dictionaries, mangling rules, keyboard-walk generators, and leaked-credential wordlists before ever attempting blind brute force. Our <strong>password strength checker</strong> and <strong>password entropy calculator</strong> separates naive character-pool math from realistic pattern resistance so you see exact vulnerabilities before using a credential on an important account.</p>
+
+      <h3>1. Theoretical Pool Entropy vs. Effective Pattern Entropy (Worked EAVE Math)</h3>
+      <p>Legacy calculators rely exclusively on Shannon character-pool entropy, treating every character as uniformly random and independent. Modern dynamic-programming analyzers instead find the lowest-cost sequence of dictionary tokens, l33t substitutions, keyboard walks, sequences, repeats, and calendar dates inside your input, then compute effective entropy from the resulting guess count.</p>
+      <div class="formula-box">
+        <strong>Theoretical Pool Formula:</strong> <code>E_pool = L * log2(R)</code> (where <code>L</code> is character length and <code>R</code> is pool size)<br>
+        <strong>Effective Pattern Formula:</strong> <code>E_eff = log2(G_dp)</code> (where <code>G_dp</code> is minimum dynamic-programming attacker guesses)
+      </div>
+      <p>Notice why pool size <code>R</code> alone never guarantees safety. Standard ASCII passwords draw from four character classes: lowercase letters (<code>26</code>), uppercase letters (<code>26</code>), digits (<code>10</code>), and printable symbols (<code>33</code>), giving a maximum ASCII pool of <code>R = 95</code> (or <code>96</code> extra pool width when Unicode symbols are included). However, human-chosen passwords rarely sample uniformly from those 95 symbols. Attackers organize cracking dictionaries by frequency rank, placing the top 500 common passwords, sports teams, months, first names, and keyboard rows first in line.</p>
+      <p>Compare two presets available directly inside the workbench above to see why character-pool math alone misleads users:</p>
+      <ul>
+        <li><strong>Worked Example A: <code>qwerty2024!</code> (11 characters):</strong> Mixing lowercase letters (<code>26</code>), digits (<code>10</code>), and symbols (<code>33</code>) creates a theoretical pool of <code>R = 69</code>. Naive math claims <code>11 * log2(69) = 67.2 bits</code>, suggesting massive strength. However, our dynamic-programming parser spots <code>qwerty</code> (a top-4 keyboard walk and weak password), <code>2024</code> (a 4-digit calendar year with only ~90 likely values), and <code>!</code> (33 symbol guesses). Multiplying segment guesses with permutation ordering yields roughly <code>71,280</code> guesses, giving an effective entropy of <code>log2(71,280) = 16.1 bits</code>. That falls in under <code>1 second</code> on a fast GPU and roughly <code>4 seconds</code> on Argon2id.</li>
+        <li><strong>Worked Example B: <code>correct-horse-battery-staple</code> (28 characters):</strong> This classic 4-word passphrase contains only lowercase letters (<code>26</code>) and hyphens (<code>33</code> symbol pool), giving <code>R = 59</code> and a theoretical ceiling of <code>28 * log2(59) = 164.7 bits</code>. Even after stripping away brute-force optimism and treating each segment as a 7,776-word Diceware entry separated by punctuation, the effective search space reaches <code>94,767,626,766,432,340,000</code> guesses, or <code>66.4 effective bits</code>. On slow memory-hard Argon2id hashing, that pushes <strong>time to crack your password</strong> into <strong>Centuries</strong> while remaining easy for a human to remember.</li>
+      </ul>
+      <p>Even deceptive substitutions such as <code>P@ssw0rd1!</code> (pool <code>R = 95</code>, theoretical <code>65.7 bits</code>) drop to just <code>31,680</code> effective guesses (<code>15 bits</code>, <code>2 seconds</code> on Argon2id) once automated l33t rules expand <code>@</code> to <code>a</code> and <code>0</code> to <code>o</code>. Similarly, <code>password123</code> (pool <code>R = 36</code>, theoretical <code>56.9 bits</code>) collapses to just <code>240</code> guesses (<code>7.9 effective bits</code>) because both <code>password</code> and <code>123</code> sit near rank 1 of every cracker wordlist. Use our dedicated <a href="/password-entropy-calculator/">Password Entropy Calculator</a> to test custom Argon2id memory and iteration parameters against your own formulas.</p>
+
+      <h3>2. Hash Algorithm Speed Table: Why KDF Choice Controls Crack Time</h3>
+      <p>Password entropy is only half of the equation; the other half is how fast an attacker can test candidate hashes per second. Unsalted fast digests like MD5 and SHA-1 were built for file checksums and run at tens of billions of hashes per second on consumer GPUs, whereas modern Key Derivation Functions (KDFs) such as bcrypt, scrypt, and Argon2id intentionally consume CPU cycles and gigabytes of VRAM to bottleneck parallel GPU cracking. Because you cannot choose how a third-party website hashes your login in its database, selecting a unique high-entropy password protects you even if that service suffers a database dump using weak legacy hashing.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Hashing Algorithm / Defense</th>
+              <th>1 GPU (RTX 5090 Rate)</th>
+              <th>100 GPU Cluster</th>
+              <th>10k Cloud GPUs</th>
+              <th>Security Assessment</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>MD5 / SHA-1 (Fast Unsalted)</strong></td><td>50,000,000,000 /s</td><td>5,000,000,000,000 /s</td><td>500,000,000,000,000 /s</td><td>Obsolete for passwords; cracked nearly instantly for short strings</td></tr>
+            <tr><td><strong>SHA-512 (Crypt / Fast)</strong></td><td>3,000,000,000 /s</td><td>300,000,000,000 /s</td><td>30,000,000,000,000 /s</td><td>Too fast on modern GPUs without memory hardness</td></tr>
+            <tr><td><strong>PBKDF2-SHA256 (600k rounds)</strong></td><td>1,500,000 /s</td><td>150,000,000 /s</td><td>15,000,000,000 /s</td><td>FIPS-compliant CPU stretching, but low VRAM requirement</td></tr>
+            <tr><td><strong>bcrypt (Cost 10)</strong></td><td>250,000 /s</td><td>25,000,000 /s</td><td>2,500,000,000 /s</td><td>Proven 4 KB state defense; solid baseline for web logins</td></tr>
+            <tr><td><strong>scrypt (N=16384)</strong></td><td>40,000 /s</td><td>4,000,000 /s</td><td>400,000,000 /s</td><td>Memory-hard protection limiting parallel GPU lanes</td></tr>
+            <tr><td><strong>Argon2id (t=3, 64 MiB)</strong></td><td>2,000 /s</td><td>200,000 /s</td><td>20,000,000 /s</td><td>OWASP recommended standard combining side-channel and GPU resistance</td></tr>
+            <tr><td><strong>Online Rate-Limited Login</strong></td><td>100 req / hr (0.028 /s)</td><td>Rate-limited per account</td><td>Rate-limited + MFA</td><td>Account lockouts and MFA stop brute force if password is unique</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>3. NIST SP 800-63B Password Guidelines Explained</h3>
+      <p>Older corporate policies forced 8-character strings to include one uppercase letter, one number, and one symbol, plus mandatory 90-day rotations. Those rules backfired because users cycled predictable patterns like <code>Spring2026!</code> to <code>Summer2026!</code> and wrote down complex characters on sticky notes. Modern <strong>NIST guidelines passwords</strong> recommendations in Special Publication 800-63B (including updated 2024/2025 Revision 4 digital identity guidance) replace arbitrary complexity tricks with measurable resilience:</p>
+      <ul>
+        <li><strong>Enforce an 8-Character Minimum Floor (15+ Recommended):</strong> Single-factor memorized secrets must be at least 8 characters long, while 15 or more characters (or 4+ random words) are strongly encouraged for high-value accounts and admin vaults.</li>
+        <li><strong>Accept 64+ Characters and Full Unicode:</strong> Never silently truncate passwords or block spaces, hyphens, or Unicode characters; passphrases rely on length and spaces for high entropy.</li>
+        <li><strong>Drop Arbitrary Composition &amp; Forced Rotation Rules:</strong> Requiring specific symbol placements lowers user entropy and encourages predictable substitutions. Only require a password change when evidence shows compromise, phishing, or credential reuse.</li>
+        <li><strong>Screen Against Breached &amp; Dictionary Lists:</strong> Every newly created or changed secret should be checked against known leaked corpuses, top common passwords, and contextual terms before acceptance.</li>
+      </ul>
+      <p>Notice how our NIST SP 800-63B Compliance panel inside the checker above tests these exact criteria automatically in real time. Need a compliant secret right away? Switch to the Passphrase Studio or Random Generator tabs above, or open our standalone <a href="/password-generator/">Random Password &amp; Passphrase Generator</a> powered by browser <code>crypto.getRandomValues()</code> with rejection sampling and an optional 15-second clipboard auto-wipe.</p>
+
+      <h3>4. How Opt-In SHA-1 K-Anonymity Breach Checking Works</h3>
+      <p>Never paste a real password into a server-side form that sends plaintext over HTTPS to check leaks. Instead, our opt-in <a href="/password-leak-check/">Password Leak Check</a> implements the Have I Been Pwned k-anonymity range model locally in your browser:</p>
+      <ol>
+        <li><strong>Zero Automatic Requests:</strong> Typing into the checker updates your strength score, crack matrix, and NIST audit with <code>0 Network Requests Sent</code>.</li>
+        <li><strong>Local SHA-1 Hashing:</strong> Only when you click the opt-in check button does Web Crypto <code>crypto.subtle.digest("SHA-1", ...)</code> compute the 40-character hexadecimal digest inside browser memory.</li>
+        <li><strong>5-Character Prefix Query:</strong> Only the first 5 characters (for example, <code>5BAA6</code>) are sent to <code>api.pwnedpasswords.com/range/5BAA6</code>. Hundreds of unrelated hash suffixes share that same prefix, preserving anonymity.</li>
+        <li><strong>Local Suffix Comparison:</strong> Your browser matches the remaining 35 characters locally in JavaScript RAM and reports the exact breach exposure count without ever disclosing your password or full hash.</li>
+      </ol>
+      <p>Combining high effective entropy with k-anonymity leak screening closes the two biggest credential risks: offline GPU cracking after a server breach and automated credential stuffing across reused logins. For maximum account protection, store a unique 16-to-20-character generated password for every service inside a reputable password manager, reserve a 5-word Diceware passphrase for your master vault or device encryption key, and verify multi-factor authentication on email, banking, and cloud admin accounts.</p>
+    </article>
+
+    <article id="faq" class="faq-card">
+      <h2>패스워드 보안에 관한 자주 묻는 질문</h2>
+      <div class="faq-item"><h3>이 체커에 패스워드를 입력하면 보안은 어떻게 되나요?</h3><p>타이핑한 모든 문자는 기본적으로 네트워크 요청을 보내지 않는 클라이언트 측 자바스크립트에서 로컬로 분석됩니다. 선택적 위변조 확인은 Web Crypto SHA-1로 비밀번호를 로컬로 해싱하고, 5문자 접두사만 전송합니다.</p></div>
+      <div class="faq-item"><h3>패스워드 엔트로피 계산기는 기본 패스워드 강도 체커와 어떻게 다른가요?</h3><p>기본 미터는 길이와 문자 종류만 확인하여 이론적 풀 엔트로피 E = L * log2(R)를 계산합니다. 실제 비밀번호 엔트로피 계산기는 패턴 매칭을 적용하여 유효 엔트로피 log2(추측 횟수)를 측정하며, 사전 단어, l33t 치환, 날짜, 키보드 워크를 감지합니다.</p></div>
+      <div class="faq-item"><h3>현대 하드웨어에서 패스워드를 크랙하는 현실적인 시간은 얼마인가요?</h3><p>비밀번호 크랙 시간은 사이트가 해시를 저장하는 방식에 크게 의존합니다. qwerty2024!와 같은 11자리 약한 패턴은 솔트 없는 MD5 또는 SHA-1 GPU에서는 1초 미만, Argon2id에서는 약 4초가 걸리지만, 4단어 Diceware 패스프레이즈는 Argon2id 크랙 시간을 수 세기로 늘립니다.</p></div>
+      <div class="faq-item"><h3>NIST SP 800-63B 가이드라인은 패스워드 규칙으로 무엇을 권장하나요?</h3><p>NIST SP 800-63B는 최소 8자(암기용은 15자 이상 권장), 최소 64자 및 유니코드 지원, 알려진 유출 비밀번호 차단, 임의 주기적 변경 및 강제 기호 규칙 제거를 권장합니다.</p></div>
+      <div class="faq-item"><h3>내 패스워드가 유출되었는지 확인하려면 노출 없이 어떻게 확인할 수 있나요?</h3><p>우리 웹사이트의 옵트인 Have I Been Pwned k-익명성 감사를 이용해 보세요. 브라우저가 로컬에서 SHA-1 다이제스트를 계산하고, 첫 5개 헥사문자만 Pwned Passwords 범위 API에 전송한 뒤, 반환된 해시 접미사를 메모리에서 오프라인 확인합니다.</p></div>
+      <div class="faq-item"><h3>무작위 비밀번호 생성기와 암호구 생성기 중 어느 것이 더 나은가요?</h3><p>비밀번호 관리자에 저장된 계정의 경우 16~20자 무작위 비밀번호 생성 문자열은 짧은 필드에서 높은 엔트로피를 제공합니다. 기억해서 입력해야 하는 마스터 비밀번호나 기기 로그인에는 4~6단어 Diceware 패스프레이즈 생성기가 더 나은 기억력과 높은 저항력을 제공합니다.</p></div>
+      <div class="faq-item"><h3>P@ssw0rd1!와 같은 대치 방식이 예상보다 낮은 점수를 받는 이유는 무엇인가요?</h3><p>비밀번호 크래커는 @를 a, 0을 o, 3을 e, 1을 i, $를 s로 바꾸는 일반적인 l33t 치환과 trailing digits 및 구두점을 자동화합니다. 예측 가능한 단어를 패턴 없는 무작위성이나 서로 관련 없는 네 개의 Diceware 단어로 대체하면 규칙 기반 크래킹을 조기에 방지할 수 있습니다.</p></div>
+      <div class="faq-item"><h3>2026년에 강력한 비밀번호는 얼마나 길어야 하나요?</h3><p>중요 로그인에는 최소 15~16개의 임의 문자(대략 95비트 이상)를 사용하거나, 외우기 위해 주사위 단어 4~6개를 선택하세요. 길이와 진정한 예측 불가능성이 외워진 기호 요령보다 훨씬 중요합니다.</p></div>
+    </article>
+
+    <aside class="callout">
+      <strong>Client-Side Privacy Guarantee:</strong> All password entropy math, pattern forensics, Web Crypto generation, and bulk auditing run strictly inside your browser tab. Zero passwords are logged, stored, or transmitted.
+    </aside>
+  </main>
+  <footer class="footer site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>HowStrongIsMyPassword</strong> &bull; Developed by <a href="https://akshaypimple8805.github.io/" target="_blank" rel="noopener"><strong>Akshay Pimple</strong></a> &bull; &copy; 2026
+      </div>
+      <div class="footer-links">
+        <a href="/password-generator/">Password Generator</a>
+        <a href="/password-entropy-calculator/">Entropy Calculator</a>
+        <a href="/password-leak-check/">Breach Check</a>
+        <a href="/about/">About Us</a>
+        <a href="/contact/">Contact Us</a>
+        <a href="/privacy-policy/">Privacy Policy</a>
+        <a href="/disclaimer/">Disclaimer</a>
+        <a href="/terms/">Terms &amp; Conditions</a>
+      </div>
+      <div class="privacy-sla">클라이언트 측 비밀번호 강도 검사기, 엔트로피 계산기 및 Web Crypto 생성기 | 서버 로깅 없음</div>
+    </div>
+  </footer>
+  <script>window.PWD_UI = {"themeLight": "낮 모드로 전환", "themeDark": "다크 모드로 전환", "netZero": "0 네트워크 요청 전송", "copied": "복사됨!", "clipboardWiped": "클립보드 지움", "readyTitle": "비밀번호 입력 또는 생성", "readyDetail": "모든 강도 계산은 브라우저에서 100% 로컬로 실행됩니다.", "hide": "숨기기", "show": "표시", "contactSent": "감사합니다. 메시지가 검토를 위해 로컬에 기록되었습니다."};</script>
+  <script src="/assets/js/pwd-engine.js" defer></script>
+  <script src="/assets/js/pwd-ui.js" defer></script>
+</body>
+</html>

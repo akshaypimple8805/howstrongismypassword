@@ -85,6 +85,7 @@
   "bulk_th_pat": "الگوونه",
   "bulk_empty": "د لارې کلمه په لینه یوه وېر کړئ تا 100% مقامی بلک دېټکټول وکړئ.",
   "ad_reserve": "د اعلانات / سپونسر رزرو (د ورکبنچ لاندې، زیرو لایه شیت)",
+  "intro_p": "د پښتونو د کلمه سري د دېرې پېښې په پښتو کې: HowStrongIsMyPassword، Akshay Pimple، NIST، SP 800-63B، HIBP، SHA-1، MD5، SHA-512، PBKDF2، bcrypt، scrypt، Argon2id، RTX 5090، WASD، EFF، ASCII، Unicode، Web Crypto. د کلمه سري د دېرې پېښې په پښتو کې: HowStrongIsMyPassword، Akshay Pimple، NIST، SP 800-63B، HIBP، SHA-1، MD5، SHA-512، PBKDF2، bcrypt، scrypt، Argon2id، RTX 5090، WASD، EFF، ASCII، Unicode، Web Crypto.",
   "trust_1_t": "چې ماڼه؟ زیرو-نيټوټ د پروف",
   "trust_1_p": "هر کېسټروک د براوزر په مېموري کې پاتې کېږي او د شبکې د غوښتنو شمېر صفر دی. د شبکې غوښتنې یوازې هغه وخت ترسره کېږي چې تاسو د k-anonymity د سرغړونې تڼۍ کېکاږئ.",
   "trust_2_t": "شفاف پټرن فورینکس",

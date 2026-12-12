@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="vi" dir="ltr" data-theme="day">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Mật khẩu của bạn an toàn thế nào? Công cụ kiểm tra độ mạnh và entropy miễn phí</title>
+  <meta name="description" content="Kiểm tra mật khẩu của bạn mạnh và an toàn thế nào cục bộ trong trình duyệt. Công cụ kiểm tra độ mạnh trực tiếp, máy tính entropy, ước tính thời gian crack, hướng dẫn NIST, và kiểm tra rò rỉ tùy chọn.">
+  <meta name="theme-color" content="#f6f8fb">
+  <meta name="google-site-verification" content="oMStCj0zk7dWoqtt4HiTJuTRxqi1zZ3og45bGlebfhA">
+  <link rel="canonical" href="https://howstrongismypassword.maharashtraboardsolutions.net/vi/">
+  <link rel="alternate" hreflang="en" href="https://howstrongismypassword.maharashtraboardsolutions.net/">
+  <link rel="alternate" hreflang="es" href="https://howstrongismypassword.maharashtraboardsolutions.net/es/">
+  <link rel="alternate" hreflang="pt" href="https://howstrongismypassword.maharashtraboardsolutions.net/pt/">
+  <link rel="alternate" hreflang="fr" href="https://howstrongismypassword.maharashtraboardsolutions.net/fr/">
+  <link rel="alternate" hreflang="de" href="https://howstrongismypassword.maharashtraboardsolutions.net/de/">
+  <link rel="alternate" hreflang="it" href="https://howstrongismypassword.maharashtraboardsolutions.net/it/">
+  <link rel="alternate" hreflang="nl" href="https://howstrongismypassword.maharashtraboardsolutions.net/nl/">
+  <link rel="alternate" hreflang="pl" href="https://howstrongismypassword.maharashtraboardsolutions.net/pl/">
+  <link rel="alternate" hreflang="ro" href="https://howstrongismypassword.maharashtraboardsolutions.net/ro/">
+  <link rel="alternate" hreflang="cs" href="https://howstrongismypassword.maharashtraboardsolutions.net/cs/">
+  <link rel="alternate" hreflang="hu" href="https://howstrongismypassword.maharashtraboardsolutions.net/hu/">
+  <link rel="alternate" hreflang="el" href="https://howstrongismypassword.maharashtraboardsolutions.net/el/">
+  <link rel="alternate" hreflang="sv" href="https://howstrongismypassword.maharashtraboardsolutions.net/sv/">
+  <link rel="alternate" hreflang="da" href="https://howstrongismypassword.maharashtraboardsolutions.net/da/">
+  <link rel="alternate" hreflang="fi" href="https://howstrongismypassword.maharashtraboardsolutions.net/fi/">
+  <link rel="alternate" hreflang="no" href="https://howstrongismypassword.maharashtraboardsolutions.net/no/">
+  <link rel="alternate" hreflang="sk" href="https://howstrongismypassword.maharashtraboardsolutions.net/sk/">
+  <link rel="alternate" hreflang="bg" href="https://howstrongismypassword.maharashtraboardsolutions.net/bg/">
+  <link rel="alternate" hreflang="hr" href="https://howstrongismypassword.maharashtraboardsolutions.net/hr/">
+  <link rel="alternate" hreflang="sr" href="https://howstrongismypassword.maharashtraboardsolutions.net/sr/">
+  <link rel="alternate" hreflang="uk" href="https://howstrongismypassword.maharashtraboardsolutions.net/uk/">
+  <link rel="alternate" hreflang="ru" href="https://howstrongismypassword.maharashtraboardsolutions.net/ru/">
+  <link rel="alternate" hreflang="zh" href="https://howstrongismypassword.maharashtraboardsolutions.net/zh/">
+  <link rel="alternate" hreflang="ja" href="https://howstrongismypassword.maharashtraboardsolutions.net/ja/">
+  <link rel="alternate" hreflang="ko" href="https://howstrongismypassword.maharashtraboardsolutions.net/ko/">
+  <link rel="alternate" hreflang="vi" href="https://howstrongismypassword.maharashtraboardsolutions.net/vi/">
+  <link rel="alternate" hreflang="th" href="https://howstrongismypassword.maharashtraboardsolutions.net/th/">
+  <link rel="alternate" hreflang="id" href="https://howstrongismypassword.maharashtraboardsolutions.net/id/">
+  <link rel="alternate" hreflang="ms" href="https://howstrongismypassword.maharashtraboardsolutions.net/ms/">
+  <link rel="alternate" hreflang="tl" href="https://howstrongismypassword.maharashtraboardsolutions.net/tl/">
+  <link rel="alternate" hreflang="ar" href="https://howstrongismypassword.maharashtraboardsolutions.net/ar/">
+  <link rel="alternate" hreflang="fa" href="https://howstrongismypassword.maharashtraboardsolutions.net/fa/">
+  <link rel="alternate" hreflang="tr" href="https://howstrongismypassword.maharashtraboardsolutions.net/tr/">
+  <link rel="alternate" hreflang="he" href="https://howstrongismypassword.maharashtraboardsolutions.net/he/">
+  <link rel="alternate" hreflang="ku" href="https://howstrongismypassword.maharashtraboardsolutions.net/ku/">
+  <link rel="alternate" hreflang="sw" href="https://howstrongismypassword.maharashtraboardsolutions.net/sw/">
+  <link rel="alternate" hreflang="af" href="https://howstrongismypassword.maharashtraboardsolutions.net/af/">
+  <link rel="alternate" hreflang="am" href="https://howstrongismypassword.maharashtraboardsolutions.net/am/">
+  <link rel="alternate" hreflang="az" href="https://howstrongismypassword.maharashtraboardsolutions.net/az/">
+  <link rel="alternate" hreflang="sl" href="https://howstrongismypassword.maharashtraboardsolutions.net/sl/">
+  <link rel="alternate" hreflang="lt" href="https://howstrongismypassword.maharashtraboardsolutions.net/lt/">
+  <link rel="alternate" hreflang="lv" href="https://howstrongismypassword.maharashtraboardsolutions.net/lv/">
+  <link rel="alternate" hreflang="et" href="https://howstrongismypassword.maharashtraboardsolutions.net/et/">
+  <link rel="alternate" hreflang="ur" href="https://howstrongismypassword.maharashtraboardsolutions.net/ur/">
+  <link rel="alternate" hreflang="bn" href="https://howstrongismypassword.maharashtraboardsolutions.net/bn/">
+  <link rel="alternate" hreflang="my" href="https://howstrongismypassword.maharashtraboardsolutions.net/my/">
+  <link rel="alternate" hreflang="km" href="https://howstrongismypassword.maharashtraboardsolutions.net/km/">
+  <link rel="alternate" hreflang="lo" href="https://howstrongismypassword.maharashtraboardsolutions.net/lo/">
+  <link rel="alternate" hreflang="kk" href="https://howstrongismypassword.maharashtraboardsolutions.net/kk/">
+  <link rel="alternate" hreflang="uz" href="https://howstrongismypassword.maharashtraboardsolutions.net/uz/">
+  <link rel="alternate" hreflang="ps" href="https://howstrongismypassword.maharashtraboardsolutions.net/ps/">
+  <link rel="alternate" hreflang="si" href="https://howstrongismypassword.maharashtraboardsolutions.net/si/">
+  <link rel="alternate" hreflang="zu" href="https://howstrongismypassword.maharashtraboardsolutions.net/zu/">
+  <link rel="alternate" hreflang="yo" href="https://howstrongismypassword.maharashtraboardsolutions.net/yo/">
+  <link rel="alternate" hreflang="ha" href="https://howstrongismypassword.maharashtraboardsolutions.net/ha/">
+  <link rel="alternate" hreflang="ig" href="https://howstrongismypassword.maharashtraboardsolutions.net/ig/">
+  <link rel="alternate" hreflang="so" href="https://howstrongismypassword.maharashtraboardsolutions.net/so/">
+  <link rel="alternate" hreflang="is" href="https://howstrongismypassword.maharashtraboardsolutions.net/is/">
+  <link rel="alternate" hreflang="ca" href="https://howstrongismypassword.maharashtraboardsolutions.net/ca/">
+  <link rel="alternate" hreflang="eu" href="https://howstrongismypassword.maharashtraboardsolutions.net/eu/">
+  <link rel="alternate" hreflang="gl" href="https://howstrongismypassword.maharashtraboardsolutions.net/gl/">
+  <link rel="alternate" hreflang="cy" href="https://howstrongismypassword.maharashtraboardsolutions.net/cy/">
+  <link rel="alternate" hreflang="ga" href="https://howstrongismypassword.maharashtraboardsolutions.net/ga/">
+  <link rel="alternate" hreflang="ka" href="https://howstrongismypassword.maharashtraboardsolutions.net/ka/">
+  <link rel="alternate" hreflang="hy" href="https://howstrongismypassword.maharashtraboardsolutions.net/hy/">
+  <link rel="alternate" hreflang="mn" href="https://howstrongismypassword.maharashtraboardsolutions.net/mn/">
+  <link rel="alternate" hreflang="bs" href="https://howstrongismypassword.maharashtraboardsolutions.net/bs/">
+  <link rel="alternate" hreflang="mk" href="https://howstrongismypassword.maharashtraboardsolutions.net/mk/">
+  <link rel="alternate" hreflang="sq" href="https://howstrongismypassword.maharashtraboardsolutions.net/sq/">
+  <link rel="alternate" hreflang="be" href="https://howstrongismypassword.maharashtraboardsolutions.net/be/">
+  <link rel="alternate" hreflang="xh" href="https://howstrongismypassword.maharashtraboardsolutions.net/xh/">
+  <link rel="alternate" hreflang="rw" href="https://howstrongismypassword.maharashtraboardsolutions.net/rw/">
+  <link rel="alternate" hreflang="x-default" href="https://howstrongismypassword.maharashtraboardsolutions.net/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mật khẩu của bạn an toàn thế nào? Công cụ kiểm tra độ mạnh và entropy miễn phí">
+  <meta property="og:description" content="Kiểm tra mật khẩu của bạn mạnh và an toàn thế nào cục bộ trong trình duyệt. Công cụ kiểm tra độ mạnh trực tiếp, máy tính entropy, ước tính thời gian crack, hướng dẫn NIST, và kiểm tra rò rỉ tùy chọn.">
+  <meta property="og:url" content="https://howstrongismypassword.maharashtraboardsolutions.net/vi/">
+  <meta property="og:image" content="https://howstrongismypassword.maharashtraboardsolutions.net/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mật khẩu của bạn an toàn thế nào? Công cụ kiểm tra độ mạnh và entropy miễn phí">
+  <meta name="twitter:description" content="Kiểm tra mật khẩu của bạn mạnh và an toàn thế nào cục bộ trong trình duyệt. Công cụ kiểm tra độ mạnh trực tiếp, máy tính entropy, ước tính thời gian crack, hướng dẫn NIST, và kiểm tra rò rỉ tùy chọn.">
+  <meta name="twitter:image" content="https://howstrongismypassword.maharashtraboardsolutions.net/og-image.png">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://howstrongismypassword.maharashtraboardsolutions.net/#website", "name": "HowStrongIsMyPassword", "url": "https://howstrongismypassword.maharashtraboardsolutions.net/", "inLanguage": "vi"}, {"@type": "ImageObject", "@id": "https://howstrongismypassword.maharashtraboardsolutions.net/#ogimage", "url": "https://howstrongismypassword.maharashtraboardsolutions.net/og-image.png", "width": 1200, "height": 630}, {"@type": "WebPage", "@id": "https://howstrongismypassword.maharashtraboardsolutions.net/vi/#webpage", "url": "https://howstrongismypassword.maharashtraboardsolutions.net/vi/", "name": "Mật khẩu của bạn an toàn thế nào? Công cụ kiểm tra độ mạnh và entropy miễn phí", "inLanguage": "vi", "isPartOf": {"@id": "https://howstrongismypassword.maharashtraboardsolutions.net/#website"}, "primaryImageOfPage": {"@id": "https://howstrongismypassword.maharashtraboardsolutions.net/#ogimage"}, "datePublished": "2026-12-12", "dateModified": "2026-12-12", "description": "Kiểm tra mật khẩu của bạn mạnh và an toàn thế nào cục bộ trong trình duyệt. Công cụ kiểm tra độ mạnh trực tiếp, máy tính entropy, ước tính thời gian crack, hướng dẫn NIST, và kiểm tra rò rỉ tùy chọn."}, {"@type": "WebApplication", "@id": "https://howstrongismypassword.maharashtraboardsolutions.net/vi/#app", "name": "HowStrongIsMyPassword Password Strength Checker & Entropy Calculator", "url": "https://howstrongismypassword.maharashtraboardsolutions.net/vi/", "applicationCategory": "SecurityApplication", "operatingSystem": "All", "featureList": ["Client-side dynamic programming password strength checker with zero network requests", "Effective pattern entropy and theoretical pool entropy calculator", "7x4 hardware and hash algorithm crack-time matrix including Argon2id and RTX 5090", "NIST SP 800-63B memorized secret compliance audit", "Web Crypto random password, Diceware passphrase, and anti-sequential PIN generators", "Opt-in Have I Been Pwned SHA-1 k-anonymity breach check"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Kiểm tra mật khẩu của bạn mạnh và an toàn thế nào cục bộ trong trình duyệt. Công cụ kiểm tra độ mạnh trực tiếp, máy tính entropy, ước tính thời gian crack, hướng dẫn NIST, và kiểm tra rò rỉ tùy chọn."}, {"@type": "HowTo", "@id": "https://howstrongismypassword.maharashtraboardsolutions.net/vi/#howto", "name": "How to Check Your Password Strength and Breach Safety Locally", "step": [{"@type": "HowToStep", "position": 1, "name": "Test Password Locally", "text": "Type or paste a password into the strength checker while watching the 0 Network Requests Sent indicator."}, {"@type": "HowToStep", "position": 2, "name": "Review Effective Entropy & Crack Matrix", "text": "Inspect effective pattern bits, NIST SP 800-63B rules, and crack times across MD5, bcrypt, and Argon2id."}, {"@type": "HowToStep", "position": 3, "name": "Run Opt-In Breach Audit or Generate Stronger Secret", "text": "Click the opt-in SHA-1 k-anonymity check or switch to the Passphrase or Random Generator tab."}]}, {"@type": "BreadcrumbList", "@id": "https://howstrongismypassword.maharashtraboardsolutions.net/vi/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://howstrongismypassword.maharashtraboardsolutions.net/vi/"}]}, {"@type": "FAQPage", "@id": "https://howstrongismypassword.maharashtraboardsolutions.net/vi/#faq", "mainEntity": [{"@type": "Question", "name": "Mật khẩu của tôi an toàn thế nào khi nhập vào trình kiểm tra này?", "acceptedAnswer": {"@type": "Answer", "text": "Mỗi ký tự bạn nhập được phân tích cục bộ bên trong tab trình duyệt bằng JavaScript phía máy khách, gửi 0 yêu cầu mạng theo mặc định. Ngay cả kiểm tra vi phạm tùy chọn cũng băm mật khẩu của bạn cục bộ bằng Web Crypto SHA-1 và chỉ truyền tiền tố 5 ký tự."}}, {"@type": "Question", "name": "Máy tính entropy mật khẩu khác với máy đo độ mạnh mật khẩu cơ bản như thế nào?", "acceptedAnswer": {"@type": "Answer", "text": "Máy đo cơ bản chỉ kiểm tra độ dài và loại ký tự bằng entropy lý thuyết E = L * log2(R). Máy tính entropy mật khẩu thực tế áp dụng khớp mẫu để đo entropy hiệu quả log2(guesses), phát hiện từ điển, hoán vị l33t, ngày tháng và đi bàn phím."}}, {"@type": "Question", "name": "Thời gian crack thực tế cho mật khẩu của bạn trên phần cứng hiện đại là bao lâu?", "acceptedAnswer": {"@type": "Answer", "text": "Thời gian crack mật khẩu phụ thuộc vào cách trang web lưu băm. Mẫu yếu 11 ký tự như qwerty2024! mất dưới 1 giây đối với MD5 hoặc SHA-1 không muối trên GPU và khoảng 4 giây đối với Argon2id, trong khi cụm từ 4 từ Diceware đẩy thời gian crack Argon2id lên hàng thế kỷ."}}, {"@type": "Question", "name": "Hướng dẫn NIST về quy tắc mật khẩu khuyên gì trong SP 800-63B?", "acceptedAnswer": {"@type": "Answer", "text": "NIST SP 800-63B khuyến nghị độ dài tối thiểu 8 ký tự (khuyên dùng 15 ký tự trở lên cho mật khẩu ghi nhớ), hỗ trợ ít nhất 64 ký tự và Unicode, lọc các mật khẩu đã bị lộ, và loại bỏ việc xoay vòng định kỳ hoặc bắt buộc dùng ký tự đặc biệt."}}, {"@type": "Question", "name": "Tôi có thể kiểm tra xem mật khẩu đã bị rò rỉ chưa mà không lộ nó như thế nào?", "acceptedAnswer": {"@type": "Answer", "text": "Sử dụng kiểm tra k-anonymity tùy chọn của Have I Been Pwned. Trình duyệt tính toán băm SHA-1 cục bộ, gửi chỉ 5 ký tự hexadecimal đầu tiên đến API phạm vi Pwned Passwords, và kiểm tra các hậu tố băm trả về ngoại tuyến trong bộ nhớ."}}, {"@type": "Question", "name": "Generator mật khẩu ngẫu nhiên hay generator cụm từ mật khẩu (passphrase) tốt hơn?", "acceptedAnswer": {"@type": "Answer", "text": "Với các tài khoản lưu trong quản lý mật khẩu, chuỗi mật khẩu ngẫu nhiên 16-20 ký tự tạo mật độ entropy dày đặc trong một trường ngắn. Đối với mật khẩu chính hoặc đăng nhập thiết bị cần gõ từ bộ nhớ, một chuỗi qua từ Diceware 4-6 từ cung cấp khả năng nhớ tốt hơn và kháng cự cao."}}, {"@type": "Question", "name": "Tại sao các thay thế như P@ssw0rd1! được chấm điểm thấp hơn dự kiến?", "acceptedAnswer": {"@type": "Answer", "text": "Các công cụ đoán mật khẩu tự động hóa các thay thế l33t phổ biến như @ cho a, 0 cho o, 3 cho e, 1 cho i, và $ cho s, cùng với số và dấu chấm phẩy ở cuối. Thay thế các từ có thể dự đoán bằng ngẫu nhiên không có mẫu hoặc bốn từ Diceware bất liên quan ngăn chặn việc phá mật khẩu dựa trên quy tắc sớm."}}, {"@type": "Question", "name": "Mật khẩu mạnh nên dài bao lâu vào năm 2026?", "acceptedAnswer": {"@type": "Answer", "text": "Sử dụng ít nhất 15 đến 16 ký tự ngẫu nhiên (khoảng 95+ bit hiệu quả) cho các đăng nhập quan trọng, hoặc 4 đến 6 từ Diceware được chọn ngẫu nhiên cho các bí mật ghi nhớ. Độ dài kết hợp với sự không thể dự đoán thực sự quan trọng hơn nhiều so với các thủ thuật ký tự ghi nhớ."}}]}]}</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="/vi/" class="brand" aria-label="HowStrongIsMyPassword Home">
+        <svg class="brand-icon" viewBox="0 0 32 32" width="28" height="28" fill="none" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#2563eb"/><path d="M16 5l8 3.5v6.8c0 5.3-3.4 9.9-8 11.7-4.6-1.8-8-6.4-8-11.7V8.5L16 5z" fill="#ffffff" fill-opacity="0.18" stroke="#ffffff" stroke-width="1.8"/><rect x="12" y="14.5" width="8" height="6" rx="1.4" fill="#ffffff"/><path d="M13.5 14.5v-1.8a2.5 2.5 0 0 1 5 0v1.8" stroke="#ffffff" stroke-width="1.7"/></svg>
+        <span>HowStrongIsMyPassword</span>
+      </a>
+      <nav id="mainNav" class="nav-links" aria-label="Primary navigation">
+        <a href="/vi/" aria-current="page">Kiểm tra độ mạnh</a>
+        <a href="/password-generator/">Bộ tạo mật khẩu</a>
+        <a href="/password-entropy-calculator/">Máy tính entropy</a>
+        <a href="/password-leak-check/">Kiểm tra rò rỉ</a>
+        <a href="#guide">Hướng dẫn bảo mật</a>
+        <a href="/contact/">Liên hệ</a>
+      </nav>
+      <div class="topbar-controls">
+        <select id="lang-switcher" class="lang-select" aria-label="Choose language">
+          <option value="en">English</option><option value="es">Español</option><option value="pt">Português</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="nl">Nederlands</option><option value="pl">Polski</option><option value="ro">Română</option><option value="cs">Čeština</option><option value="hu">Magyar</option><option value="el">Ελληνικά</option><option value="sv">Svenska</option><option value="da">Dansk</option><option value="fi">Suomi</option><option value="no">Norsk</option><option value="sk">Slovenčina</option><option value="bg">Български</option><option value="hr">Hrvatski</option><option value="sr">Српски</option><option value="uk">Українська</option><option value="ru">Русский</option><option value="zh">中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="vi" selected>Tiếng Việt</option><option value="th">ภาษาไทย</option><option value="id">Bahasa Indonesia</option><option value="ms">Bahasa Melayu</option><option value="tl">Filipino</option><option value="ar">العربية</option><option value="fa">فارسی</option><option value="tr">Türkçe</option><option value="he">עברית</option><option value="ku">Kurdî</option><option value="sw">Kiswahili</option><option value="af">Afrikaans</option><option value="am">አማርኛ</option><option value="az">Azərbaycanca</option><option value="sl">Slovenščina</option><option value="lt">Lietuvių</option><option value="lv">Latviešu</option><option value="et">Eesti</option><option value="ur">اردو</option><option value="bn">বাংলা</option><option value="my">မြန်မာ</option><option value="km">ខ្មែរ</option><option value="lo">ລາວ</option><option value="kk">Қазақша</option><option value="uz">Oʻzbekcha</option><option value="ps">پښتو</option><option value="si">සිංහල</option><option value="zu">isiZulu</option><option value="yo">Yorùbá</option><option value="ha">Hausa</option><option value="ig">Igbo</option><option value="so">Soomaali</option><option value="is">Íslenska</option><option value="ca">Català</option><option value="eu">Euskara</option><option value="gl">Galego</option><option value="cy">Cymraeg</option><option value="ga">Gaeilge</option><option value="ka">ქართული</option><option value="hy">Հայերեն</option><option value="mn">Монгол</option><option value="bs">Bosanski</option><option value="mk">Македонски</option><option value="sq">Shqip</option><option value="be">Беларуская</option><option value="xh">isiXhosa</option><option value="rw">Kinyarwanda</option>
+        </select>
+        <button id="theme-toggle" type="button" class="icon-btn" aria-label="Chuyển sang chế độ tối">
+          <svg id="icon-sun" hidden viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+          <svg id="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button id="navToggle" type="button" class="icon-btn nav-toggle" aria-label="Open menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <section class="hero-compact">
+      <div class="hero-head-row">
+        <h1>Mật khẩu của bạn an toàn thế nào? Công cụ kiểm tra độ mạnh và entropy miễn phí</h1>
+      </div>
+      <p class="hero-sub">Đo sức chịu đựng tấn công thực tế, thời gian crack mật khẩu trên GPU Argon2id và RTX 5090, và tuân thủ NIST SP 800-63B với không có yêu cầu mạng nào.</p>
+    </section>
+
+    <nav class="mode-pills" aria-label="Password security tools">
+      <a href="/vi/" class="pill-link active" aria-current="page">Kiểm tra mật khẩu</a>
+      <a href="/password-generator/" class="pill-link">Phòng studio tạo</a>
+      <a href="/password-entropy-calculator/" class="pill-link">Máy tính entropy</a>
+      <a href="/password-leak-check/" class="pill-link">Kiểm tra rò rỉ</a>
+    </nav>
+    <section class="vault-card workbench" aria-label="Interactive password strength checker, passphrase generator, random generator, and bulk auditor">
+      <div class="workbench-toolbar">
+        <div class="mode-tabs" role="tablist" aria-label="Password workbench tabs">
+          <button type="button" class="tab-btn active" data-pwd-tab="checker" role="tab" aria-selected="true">Kiểm tra độ mạnh</button>
+          <button type="button" class="tab-btn" data-pwd-tab="passphrase" role="tab" aria-selected="false">Phòng studio cụm từ</button>
+          <button type="button" class="tab-btn" data-pwd-tab="generator" role="tab" aria-selected="false">Bộ tạo ngẫu nhiên</button>
+          <button type="button" class="tab-btn" data-pwd-tab="bulk" role="tab" aria-selected="false">Kiểm tra hàng loạt</button>
+        </div>
+        <span id="network-badge" class="privacy-badge"><span class="status-dot"></span><span data-net-text>0 yêu cầu mạng đã gửi</span></span>
+      </div>
+
+      <div data-pwd-panel="checker">
+        <div class="pwd-input-wrap">
+          <label for="pwd-input" class="sr-only">Kiểm tra độ mạnh</label>
+          <input id="pwd-input" class="pwd-input" type="password" autocomplete="off" spellcheck="false" placeholder="Nhập hoặc dán mật khẩu để kiểm tra sức mạnh cục bộ (0 bytes gửi đi)...">
+          <div class="pwd-input-actions">
+            <button id="pwd-toggle-vis" type="button" class="pwd-eye-btn" aria-pressed="false">Hiện</button>
+            <button id="pwd-paste-btn" type="button" class="pwd-action-btn">Dán</button>
+            <button id="pwd-clear-btn" type="button" class="pwd-action-btn">Xóa</button>
+          </div>
+        </div>
+
+        <div class="preset-bar">
+          <span class="preset-label">Preset kiểm tra:</span>
+          <button type="button" class="preset-btn" data-preset="password123">password123</button>
+          <button type="button" class="preset-btn" data-preset="qwerty2024!">qwerty2024!</button>
+          <button type="button" class="preset-btn" data-preset="P@ssw0rd1!">P@ssw0rd1!</button>
+          <button type="button" class="preset-btn" data-preset="correct-horse-battery-staple">correct-horse-battery-staple</button>
+        </div>
+
+        <div class="strength-meter" aria-hidden="true">
+          <div class="strength-track"><div id="strength-bar" class="strength-bar"></div></div>
+        </div>
+
+        <div class="verdict-row">
+          <div class="verdict-left">
+            <span id="status-orb" class="status-orb"></span>
+            <div>
+              <h2 id="verdict-title" class="verdict-title">Nhập hoặc tạo mật khẩu</h2>
+              <p id="verdict-detail" class="verdict-detail">Toàn bộ tính toán sức mạnh chạy 100% cục bộ trên trình duyệt của bạn.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="crack-pill-strip">
+          <span id="pill-slow" class="crack-pill">KDF chậm (Argon2/bcrypt): <strong>&lt; 1s</strong></span>
+          <span id="pill-fast" class="crack-pill">GPU nhanh (MD5/SHA-1): <strong>&lt; 1s</strong></span>
+          <span id="pill-online" class="crack-pill">Online (100/hr): <strong>&lt; 1s</strong></span>
+          <span id="pill-bits" class="crack-pill">Bits hiệu quả: <strong>0</strong></span>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Entropy mẫu hiệu quả</div>
+            <div id="kpi-eff-entropy" class="kpi-val">0 bits</div>
+            <div class="kpi-sub">log2(DP đoán)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Entropy tập thể theo lý thuyết</div>
+            <div id="kpi-theo-entropy" class="kpi-val">0 bits</div>
+            <div class="kpi-sub">L * log2(R)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Bộ ký tự (R)</div>
+            <div id="kpi-pool" class="kpi-val">0</div>
+            <div id="kpi-charset-sub" class="kpi-sub">a-z:0 A-Z:0 0-9:0 sym:0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Dộ dài mật khẩu</div>
+            <div id="kpi-length" class="kpi-val">0 chars</div>
+            <div class="kpi-sub">Mínimum 8 ký tự NIST</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Đoán ước tính</div>
+            <div id="kpi-guesses" class="kpi-val">0</div>
+            <div class="kpi-sub">Không gian tìm kiếm DP</div>
+          </div>
+        </div>
+
+        <div class="forensic-panels">
+          <div class="forensic-box">
+            <h3>Phân tích hình thức & Kết quả</h3>
+            <div id="pattern-list" class="pattern-list"><span class="pattern-chip">Waiting for input</span></div>
+            <div id="finding-list" class="finding-list"></div>
+          </div>
+          <div class="forensic-box">
+            <h3>Tuân thủ NIST SP 800-63B</h3>
+            <ul id="nist-list" class="nist-list"></ul>
+          </div>
+        </div>
+
+        <div class="table-wrap" style="margin-top:14px">
+          <table>
+            <thead>
+              <tr>
+                <th>Thuật toán băm</th>
+                <th>1 GPU (RTX 5090)</th>
+                <th>100 GPU (Cụm)</th>
+                <th>10k GPU (Đám mây)</th>
+                <th>Quốc gia (100k+)</th>
+              </tr>
+            </thead>
+            <tbody id="crack-matrix-body"></tbody>
+          </table>
+        </div>
+
+        <div class="hibp-box">
+          <div class="hibp-row">
+            <div>
+              <strong>Kiểm tra mật khẩu bị lộ (Opt-In)</strong>
+              <div class="finding-detail">Tính toán SHA-1 bên trong trình duyệt và chỉ gửi 5 ký tự hex đầu tiên qua k-anonymity để kiểm tra xem mật khẩu của bạn đã bị lộ hay chưa.</div>
+            </div>
+            <button id="hibp-check-btn" type="button" class="btn btn-primary btn-sm">Kiểm tra xem mật khẩu đã bị lộ hay chưa (Opt-In)</button>
+          </div>
+          <div id="hibp-status" class="hibp-status" hidden></div>
+        </div>
+      </div>
+
+      <div data-pwd-panel="passphrase" hidden>
+        <div class="forensic-panels">
+          <div class="forensic-box">
+            <h3>Bộ tạo cụm từ Diceware</h3>
+            <div class="ctrl-grid">
+              <div class="ctrl-box">
+                <label for="pp-words">Từ: <span id="pp-words-val">4</span></label>
+                <input id="pp-words" class="range-input" type="range" min="3" max="10" value="4">
+              </div>
+              <div class="ctrl-box">
+                <label for="pp-sep">Dấu phân cách</label>
+                <select id="pp-sep" class="select-input">
+                  <option value="-">Hyphen (-)</option>
+                  <option value=".">Dot (.)</option>
+                  <option value="_">Underscore (_)</option>
+                  <option value=" ">Space</option>
+                </select>
+              </div>
+            </div>
+            <div class="check-grid">
+              <label class="check-pill"><input id="pp-cap" type="checkbox" checked> Viết hoa từ</label>
+              <label class="check-pill"><input id="pp-num" type="checkbox"> Thêm số</label>
+              <label class="check-pill"><input id="pp-autowipe" type="checkbox"> Xóa clipboard sau 15s</label>
+            </div>
+            <div class="gen-output-box">
+              <span id="pp-output" class="gen-output-val"></span>
+              <span id="pp-bits" class="badge"></span>
+            </div>
+            <div class="action-row" style="margin-top:10px">
+              <button id="pp-gen-btn" type="button" class="btn btn-primary btn-sm">Tạo cụm từ</button>
+              <button id="pp-copy-btn" type="button" class="btn btn-secondary btn-sm">Sao chép</button>
+              <button id="pp-send-btn" type="button" class="btn btn-ok btn-sm">Kiểm tra trong trình kiểm tra</button>
+            </div>
+          </div>
+
+          <div class="forensic-box">
+            <h3>Tạo PIN Không Kế Phân</h3>
+            <div class="ctrl-box">
+              <label for="pin-length">Chữ số: <span id="pin-length-val">6</span></label>
+              <input id="pin-length" class="range-input" type="range" min="4" max="12" value="6">
+            </div>
+            <div class="check-grid">
+              <label class="check-pill"><input id="pin-antiseq" type="checkbox" checked> Phòng Ngừa Kế Phân</label>
+            </div>
+            <div class="gen-output-box">
+              <span id="pin-output" class="gen-output-val"></span>
+              <div class="action-row">
+                <button id="pin-gen-btn" type="button" class="btn btn-primary btn-sm">Tạo PIN</button>
+                <button id="pin-copy-btn" type="button" class="btn btn-secondary btn-sm">Sao chép</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div data-pwd-panel="generator" hidden>
+        <div class="forensic-box">
+          <h3>Tạo Mật Khẩu Ngẫu Năng Mã Hóa</h3>
+          <div class="ctrl-box">
+            <label for="gen-length">Chiều Dài: <span id="gen-length-val">16</span></label>
+            <input id="gen-length" class="range-input" type="range" min="8" max="64" value="16">
+          </div>
+          <div class="check-grid">
+            <label class="check-pill"><input id="gen-upper" type="checkbox" checked> A-Z</label>
+            <label class="check-pill"><input id="gen-lower" type="checkbox" checked> a-z</label>
+            <label class="check-pill"><input id="gen-digits" type="checkbox" checked> 0-9</label>
+            <label class="check-pill"><input id="gen-symbols" type="checkbox" checked> !@#$</label>
+            <label class="check-pill"><input id="gen-ambiguous" type="checkbox"> Loại Trừ l/1/O/0</label>
+            <label class="check-pill"><input id="gen-autowipe" type="checkbox"> Xóa Clipboard 15s</label>
+          </div>
+          <div class="gen-output-box">
+            <span id="gen-output" class="gen-output-val"></span>
+            <span id="gen-bits" class="badge"></span>
+          </div>
+          <div class="action-row" style="margin-top:10px">
+            <button id="gen-pwd-btn" type="button" class="btn btn-primary btn-sm">Tạo Mật Khẩu Mới</button>
+            <button id="gen-copy-btn" type="button" class="btn btn-secondary btn-sm">Sao Chép</button>
+            <button id="gen-send-btn" type="button" class="btn btn-ok btn-sm">Kiểm Tra Trong Checker</button>
+          </div>
+        </div>
+      </div>
+
+      <div data-pwd-panel="bulk" hidden>
+        <div class="forensic-box">
+          <h3>Kiểm Tra Lộp Mật Khẩu 100% Cục Bộ</h3>
+          <p class="finding-detail" style="margin-bottom:8px">Dán một mật khẩu mỗi dòng để kiểm tra độ dài, hiệu quả entropy, thời gian đánh crach Argon2id, và các mẫu yếu một cách ngoại tuyến với xuất CSV bị che khuất.</p>
+          <label for="bulk-input" class="sr-only">Kiểm Tra Lộp Mật Khẩu 100% Cục Bộ</label>
+          <textarea id="bulk-input" class="text-area" placeholder="Nhập một mật khẩu mỗi dòng (luôn chỉ ở bộ nhớ RAM trình duyệt)..."></textarea>
+          <div class="action-row" style="margin-top:10px">
+            <button id="bulk-audit-btn" type="button" class="btn btn-primary btn-sm">Kiểm Tra Tất Cả Cục Bộ</button>
+            <button id="bulk-sample-btn" type="button" class="btn btn-secondary btn-sm">Tải Tập Mẫu</button>
+            <button id="bulk-clear-btn" type="button" class="btn btn-secondary btn-sm">Xóa</button>
+            <button id="bulk-csv-btn" type="button" class="btn btn-ok btn-sm">Xuất CSV Bị Che Khuất</button>
+          </div>
+          <div id="bulk-summary" class="finding-detail" style="margin-top:8px"></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Bị Che Khuất</th>
+                  <th>Chiều Dài</th>
+                  <th>Điểm</th>
+                  <th>Entropy</th>
+                  <th>Thời gian crack Argon2id</th>
+                  <th>Mẫu</th>
+                </tr>
+              </thead>
+              <tbody id="bulk-results-body">
+                <tr><td colspan="6">Nhập một mật khẩu trên mỗi dòng để chạy kiểm tra hàng loạt 100% cục bộ.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ad-reserve" aria-label="Advertisement slot reserve">Vị trí quảng cáo / Tài trợ (Dưới Workbench, Không dịch chuyển bố cục)</div>
+    <section class="content-card">
+      <p>Bạn đang thắc mắc mật khẩu của mình có an toàn hay mạnh mẽ trước khi thiết lập email chính, đăng nhập ngân hàng hoặc kho lưu trữ mật khẩu không? Công cụ kiểm tra độ mạnh mật khẩu và máy tính entropy mật khẩu dựa trên trình duyệt của chúng tôi đo lường khả năng chống lại các mẫu thực tế cục bộ bằng JavaScript với telemetry bằng không. Bạn nhận được ước tính thời gian crack mật khẩu ngay lập tức trên bảy cấp độ băm, kiểm tra mật khẩu theo hướng dẫn NIST, một máy tạo cụm từ Diceware, một máy tạo mật khẩu ngẫu nhiên, và một kiểm tra mật khẩu bị rò rỉ tùy chọn nếu mật khẩu của mình bị rò rỉ.</p>
+    </section>
+
+    <section class="content-card" aria-label="Trust and methodology highlights">
+      <div class="trust-strip">
+        <div class="trust-item">
+          <strong>Tại sao chọn chúng tôi? Chứng minh không có mạng</strong>
+          <span>Mỗi phím nhấn vẫn nằm trong bộ nhớ trình duyệt với bộ đếm 0 yêu cầu mạng gửi đi trực tiếp. Các cuộc gọi mạng chỉ xảy ra nếu bạn nhấn nút kiểm tra rò rỉ k-anonymity tùy chọn.</span>
+        </div>
+        <div class="trust-item">
+          <strong>Phân tích mẫu minh bạch</strong>
+          <span>Không giống các máy đo chỉ dựa trên độ dài đơn giản, trình phân tích lập trình động của chúng tôi phát hiện từ điển, thay thế l33t, từ đảo ngược, di chuỗi QWERTY, dãy số và ngày tháng.</span>
+        </div>
+        <div class="trust-item">
+          <strong>Tiêu chuẩn xác minh đã cập nhật</strong>
+          <span>Cập nhật lần cuối: 12 tháng 12, 2026. Các tiêu chuẩn đánh giá phù hợp với tốc độ crack RTX 5090 hiện đại, KDF Argon2id có độ nhớ cao và hướng dẫn NIST SP 800-63B.</span>
+        </div>
+      </div>
+      <div class="author-box">
+        <div class="author-meta">
+          <strong>Akshay Pimple</strong> &bull; Security &amp; Web Utility Developer<br>
+          Xây dựng và duy trì bởi Akshay Pimple, lập trình viên web độc lập tập trung bảo mật. Tất cả công thức entropy phía máy khách, bộ tạo Web Crypto và kiểm tra tiền tố SHA-1 đều có thể xác minh trong Công cụ phát triển trình duyệt. <a href="https://akshaypimple8805.github.io/" target="_blank" rel="noopener">Developer Portfolio</a> &bull; <a href="/about/">Methodology &amp; About</a>
+        </div>
+      </div>
+    </section>
+
+    <article id="guide" class="eeat-card">
+      <h2>Hướng dẫn đầy đủ về độ mạnh mật khẩu, Toán học Entropy, tốc độ băm và An toàn vi phạm</h2>
+      <p>Asking <strong>how secure is my password</strong> or <strong>how strong is my password</strong> requires looking past surface-level checkboxes. Many legacy meters reward short strings simply because they mix uppercase letters, digits, and punctuation. Real attackers run GPU-accelerated dictionaries, mangling rules, keyboard-walk generators, and leaked-credential wordlists before ever attempting blind brute force. Our <strong>password strength checker</strong> and <strong>password entropy calculator</strong> separates naive character-pool math from realistic pattern resistance so you see exact vulnerabilities before using a credential on an important account.</p>
+
+      <h3>1. Theoretical Pool Entropy vs. Effective Pattern Entropy (Worked EAVE Math)</h3>
+      <p>Legacy calculators rely exclusively on Shannon character-pool entropy, treating every character as uniformly random and independent. Modern dynamic-programming analyzers instead find the lowest-cost sequence of dictionary tokens, l33t substitutions, keyboard walks, sequences, repeats, and calendar dates inside your input, then compute effective entropy from the resulting guess count.</p>
+      <div class="formula-box">
+        <strong>Theoretical Pool Formula:</strong> <code>E_pool = L * log2(R)</code> (where <code>L</code> is character length and <code>R</code> is pool size)<br>
+        <strong>Effective Pattern Formula:</strong> <code>E_eff = log2(G_dp)</code> (where <code>G_dp</code> is minimum dynamic-programming attacker guesses)
+      </div>
+      <p>Notice why pool size <code>R</code> alone never guarantees safety. Standard ASCII passwords draw from four character classes: lowercase letters (<code>26</code>), uppercase letters (<code>26</code>), digits (<code>10</code>), and printable symbols (<code>33</code>), giving a maximum ASCII pool of <code>R = 95</code> (or <code>96</code> extra pool width when Unicode symbols are included). However, human-chosen passwords rarely sample uniformly from those 95 symbols. Attackers organize cracking dictionaries by frequency rank, placing the top 500 common passwords, sports teams, months, first names, and keyboard rows first in line.</p>
+      <p>Compare two presets available directly inside the workbench above to see why character-pool math alone misleads users:</p>
+      <ul>
+        <li><strong>Worked Example A: <code>qwerty2024!</code> (11 characters):</strong> Mixing lowercase letters (<code>26</code>), digits (<code>10</code>), and symbols (<code>33</code>) creates a theoretical pool of <code>R = 69</code>. Naive math claims <code>11 * log2(69) = 67.2 bits</code>, suggesting massive strength. However, our dynamic-programming parser spots <code>qwerty</code> (a top-4 keyboard walk and weak password), <code>2024</code> (a 4-digit calendar year with only ~90 likely values), and <code>!</code> (33 symbol guesses). Multiplying segment guesses with permutation ordering yields roughly <code>71,280</code> guesses, giving an effective entropy of <code>log2(71,280) = 16.1 bits</code>. That falls in under <code>1 second</code> on a fast GPU and roughly <code>4 seconds</code> on Argon2id.</li>
+        <li><strong>Worked Example B: <code>correct-horse-battery-staple</code> (28 characters):</strong> This classic 4-word passphrase contains only lowercase letters (<code>26</code>) and hyphens (<code>33</code> symbol pool), giving <code>R = 59</code> and a theoretical ceiling of <code>28 * log2(59) = 164.7 bits</code>. Even after stripping away brute-force optimism and treating each segment as a 7,776-word Diceware entry separated by punctuation, the effective search space reaches <code>94,767,626,766,432,340,000</code> guesses, or <code>66.4 effective bits</code>. On slow memory-hard Argon2id hashing, that pushes <strong>time to crack your password</strong> into <strong>Centuries</strong> while remaining easy for a human to remember.</li>
+      </ul>
+      <p>Even deceptive substitutions such as <code>P@ssw0rd1!</code> (pool <code>R = 95</code>, theoretical <code>65.7 bits</code>) drop to just <code>31,680</code> effective guesses (<code>15 bits</code>, <code>2 seconds</code> on Argon2id) once automated l33t rules expand <code>@</code> to <code>a</code> and <code>0</code> to <code>o</code>. Similarly, <code>password123</code> (pool <code>R = 36</code>, theoretical <code>56.9 bits</code>) collapses to just <code>240</code> guesses (<code>7.9 effective bits</code>) because both <code>password</code> and <code>123</code> sit near rank 1 of every cracker wordlist. Use our dedicated <a href="/password-entropy-calculator/">Password Entropy Calculator</a> to test custom Argon2id memory and iteration parameters against your own formulas.</p>
+
+      <h3>2. Hash Algorithm Speed Table: Why KDF Choice Controls Crack Time</h3>
+      <p>Password entropy is only half of the equation; the other half is how fast an attacker can test candidate hashes per second. Unsalted fast digests like MD5 and SHA-1 were built for file checksums and run at tens of billions of hashes per second on consumer GPUs, whereas modern Key Derivation Functions (KDFs) such as bcrypt, scrypt, and Argon2id intentionally consume CPU cycles and gigabytes of VRAM to bottleneck parallel GPU cracking. Because you cannot choose how a third-party website hashes your login in its database, selecting a unique high-entropy password protects you even if that service suffers a database dump using weak legacy hashing.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Hashing Algorithm / Defense</th>
+              <th>1 GPU (RTX 5090 Rate)</th>
+              <th>100 GPU Cluster</th>
+              <th>10k Cloud GPUs</th>
+              <th>Security Assessment</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>MD5 / SHA-1 (Fast Unsalted)</strong></td><td>50,000,000,000 /s</td><td>5,000,000,000,000 /s</td><td>500,000,000,000,000 /s</td><td>Obsolete for passwords; cracked nearly instantly for short strings</td></tr>
+            <tr><td><strong>SHA-512 (Crypt / Fast)</strong></td><td>3,000,000,000 /s</td><td>300,000,000,000 /s</td><td>30,000,000,000,000 /s</td><td>Too fast on modern GPUs without memory hardness</td></tr>
+            <tr><td><strong>PBKDF2-SHA256 (600k rounds)</strong></td><td>1,500,000 /s</td><td>150,000,000 /s</td><td>15,000,000,000 /s</td><td>FIPS-compliant CPU stretching, but low VRAM requirement</td></tr>
+            <tr><td><strong>bcrypt (Cost 10)</strong></td><td>250,000 /s</td><td>25,000,000 /s</td><td>2,500,000,000 /s</td><td>Proven 4 KB state defense; solid baseline for web logins</td></tr>
+            <tr><td><strong>scrypt (N=16384)</strong></td><td>40,000 /s</td><td>4,000,000 /s</td><td>400,000,000 /s</td><td>Memory-hard protection limiting parallel GPU lanes</td></tr>
+            <tr><td><strong>Argon2id (t=3, 64 MiB)</strong></td><td>2,000 /s</td><td>200,000 /s</td><td>20,000,000 /s</td><td>OWASP recommended standard combining side-channel and GPU resistance</td></tr>
+            <tr><td><strong>Online Rate-Limited Login</strong></td><td>100 req / hr (0.028 /s)</td><td>Rate-limited per account</td><td>Rate-limited + MFA</td><td>Account lockouts and MFA stop brute force if password is unique</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>3. NIST SP 800-63B Password Guidelines Explained</h3>
+      <p>Older corporate policies forced 8-character strings to include one uppercase letter, one number, and one symbol, plus mandatory 90-day rotations. Those rules backfired because users cycled predictable patterns like <code>Spring2026!</code> to <code>Summer2026!</code> and wrote down complex characters on sticky notes. Modern <strong>NIST guidelines passwords</strong> recommendations in Special Publication 800-63B (including updated 2024/2025 Revision 4 digital identity guidance) replace arbitrary complexity tricks with measurable resilience:</p>
+      <ul>
+        <li><strong>Enforce an 8-Character Minimum Floor (15+ Recommended):</strong> Single-factor memorized secrets must be at least 8 characters long, while 15 or more characters (or 4+ random words) are strongly encouraged for high-value accounts and admin vaults.</li>
+        <li><strong>Accept 64+ Characters and Full Unicode:</strong> Never silently truncate passwords or block spaces, hyphens, or Unicode characters; passphrases rely on length and spaces for high entropy.</li>
+        <li><strong>Drop Arbitrary Composition &amp; Forced Rotation Rules:</strong> Requiring specific symbol placements lowers user entropy and encourages predictable substitutions. Only require a password change when evidence shows compromise, phishing, or credential reuse.</li>
+        <li><strong>Screen Against Breached &amp; Dictionary Lists:</strong> Every newly created or changed secret should be checked against known leaked corpuses, top common passwords, and contextual terms before acceptance.</li>
+      </ul>
+      <p>Notice how our NIST SP 800-63B Compliance panel inside the checker above tests these exact criteria automatically in real time. Need a compliant secret right away? Switch to the Passphrase Studio or Random Generator tabs above, or open our standalone <a href="/password-generator/">Random Password &amp; Passphrase Generator</a> powered by browser <code>crypto.getRandomValues()</code> with rejection sampling and an optional 15-second clipboard auto-wipe.</p>
+
+      <h3>4. How Opt-In SHA-1 K-Anonymity Breach Checking Works</h3>
+      <p>Never paste a real password into a server-side form that sends plaintext over HTTPS to check leaks. Instead, our opt-in <a href="/password-leak-check/">Password Leak Check</a> implements the Have I Been Pwned k-anonymity range model locally in your browser:</p>
+      <ol>
+        <li><strong>Zero Automatic Requests:</strong> Typing into the checker updates your strength score, crack matrix, and NIST audit with <code>0 Network Requests Sent</code>.</li>
+        <li><strong>Local SHA-1 Hashing:</strong> Only when you click the opt-in check button does Web Crypto <code>crypto.subtle.digest("SHA-1", ...)</code> compute the 40-character hexadecimal digest inside browser memory.</li>
+        <li><strong>5-Character Prefix Query:</strong> Only the first 5 characters (for example, <code>5BAA6</code>) are sent to <code>api.pwnedpasswords.com/range/5BAA6</code>. Hundreds of unrelated hash suffixes share that same prefix, preserving anonymity.</li>
+        <li><strong>Local Suffix Comparison:</strong> Your browser matches the remaining 35 characters locally in JavaScript RAM and reports the exact breach exposure count without ever disclosing your password or full hash.</li>
+      </ol>
+      <p>Combining high effective entropy with k-anonymity leak screening closes the two biggest credential risks: offline GPU cracking after a server breach and automated credential stuffing across reused logins. For maximum account protection, store a unique 16-to-20-character generated password for every service inside a reputable password manager, reserve a 5-word Diceware passphrase for your master vault or device encryption key, and verify multi-factor authentication on email, banking, and cloud admin accounts.</p>
+    </article>
+
+    <article id="faq" class="faq-card">
+      <h2>Câu hỏi thường gặp về Bảo mật mật khẩu</h2>
+      <div class="faq-item"><h3>Mật khẩu của tôi an toàn thế nào khi nhập vào trình kiểm tra này?</h3><p>Mỗi ký tự bạn nhập được phân tích cục bộ bên trong tab trình duyệt bằng JavaScript phía máy khách, gửi 0 yêu cầu mạng theo mặc định. Ngay cả kiểm tra vi phạm tùy chọn cũng băm mật khẩu của bạn cục bộ bằng Web Crypto SHA-1 và chỉ truyền tiền tố 5 ký tự.</p></div>
+      <div class="faq-item"><h3>Máy tính entropy mật khẩu khác với máy đo độ mạnh mật khẩu cơ bản như thế nào?</h3><p>Máy đo cơ bản chỉ kiểm tra độ dài và loại ký tự bằng entropy lý thuyết E = L * log2(R). Máy tính entropy mật khẩu thực tế áp dụng khớp mẫu để đo entropy hiệu quả log2(guesses), phát hiện từ điển, hoán vị l33t, ngày tháng và đi bàn phím.</p></div>
+      <div class="faq-item"><h3>Thời gian crack thực tế cho mật khẩu của bạn trên phần cứng hiện đại là bao lâu?</h3><p>Thời gian crack mật khẩu phụ thuộc vào cách trang web lưu băm. Mẫu yếu 11 ký tự như qwerty2024! mất dưới 1 giây đối với MD5 hoặc SHA-1 không muối trên GPU và khoảng 4 giây đối với Argon2id, trong khi cụm từ 4 từ Diceware đẩy thời gian crack Argon2id lên hàng thế kỷ.</p></div>
+      <div class="faq-item"><h3>Hướng dẫn NIST về quy tắc mật khẩu khuyên gì trong SP 800-63B?</h3><p>NIST SP 800-63B khuyến nghị độ dài tối thiểu 8 ký tự (khuyên dùng 15 ký tự trở lên cho mật khẩu ghi nhớ), hỗ trợ ít nhất 64 ký tự và Unicode, lọc các mật khẩu đã bị lộ, và loại bỏ việc xoay vòng định kỳ hoặc bắt buộc dùng ký tự đặc biệt.</p></div>
+      <div class="faq-item"><h3>Tôi có thể kiểm tra xem mật khẩu đã bị rò rỉ chưa mà không lộ nó như thế nào?</h3><p>Sử dụng kiểm tra k-anonymity tùy chọn của Have I Been Pwned. Trình duyệt tính toán băm SHA-1 cục bộ, gửi chỉ 5 ký tự hexadecimal đầu tiên đến API phạm vi Pwned Passwords, và kiểm tra các hậu tố băm trả về ngoại tuyến trong bộ nhớ.</p></div>
+      <div class="faq-item"><h3>Generator mật khẩu ngẫu nhiên hay generator cụm từ mật khẩu (passphrase) tốt hơn?</h3><p>Với các tài khoản lưu trong quản lý mật khẩu, chuỗi mật khẩu ngẫu nhiên 16-20 ký tự tạo mật độ entropy dày đặc trong một trường ngắn. Đối với mật khẩu chính hoặc đăng nhập thiết bị cần gõ từ bộ nhớ, một chuỗi qua từ Diceware 4-6 từ cung cấp khả năng nhớ tốt hơn và kháng cự cao.</p></div>
+      <div class="faq-item"><h3>Tại sao các thay thế như P@ssw0rd1! được chấm điểm thấp hơn dự kiến?</h3><p>Các công cụ đoán mật khẩu tự động hóa các thay thế l33t phổ biến như @ cho a, 0 cho o, 3 cho e, 1 cho i, và $ cho s, cùng với số và dấu chấm phẩy ở cuối. Thay thế các từ có thể dự đoán bằng ngẫu nhiên không có mẫu hoặc bốn từ Diceware bất liên quan ngăn chặn việc phá mật khẩu dựa trên quy tắc sớm.</p></div>
+      <div class="faq-item"><h3>Mật khẩu mạnh nên dài bao lâu vào năm 2026?</h3><p>Sử dụng ít nhất 15 đến 16 ký tự ngẫu nhiên (khoảng 95+ bit hiệu quả) cho các đăng nhập quan trọng, hoặc 4 đến 6 từ Diceware được chọn ngẫu nhiên cho các bí mật ghi nhớ. Độ dài kết hợp với sự không thể dự đoán thực sự quan trọng hơn nhiều so với các thủ thuật ký tự ghi nhớ.</p></div>
+    </article>
+
+    <aside class="callout">
+      <strong>Client-Side Privacy Guarantee:</strong> All password entropy math, pattern forensics, Web Crypto generation, and bulk auditing run strictly inside your browser tab. Zero passwords are logged, stored, or transmitted.
+    </aside>
+  </main>
+  <footer class="footer site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>HowStrongIsMyPassword</strong> &bull; Developed by <a href="https://akshaypimple8805.github.io/" target="_blank" rel="noopener"><strong>Akshay Pimple</strong></a> &bull; &copy; 2026
+      </div>
+      <div class="footer-links">
+        <a href="/password-generator/">Password Generator</a>
+        <a href="/password-entropy-calculator/">Entropy Calculator</a>
+        <a href="/password-leak-check/">Breach Check</a>
+        <a href="/about/">About Us</a>
+        <a href="/contact/">Contact Us</a>
+        <a href="/privacy-policy/">Privacy Policy</a>
+        <a href="/disclaimer/">Disclaimer</a>
+        <a href="/terms/">Terms &amp; Conditions</a>
+      </div>
+      <div class="privacy-sla">Kiểm tra độ mạnh mật khẩu trên trình khách, Tính toán Entropy & Tạo mật khẩu Web Crypto | Ghi log máy chủ bằng 0</div>
+    </div>
+  </footer>
+  <script>window.PWD_UI = {"themeLight": "Chuyển sang chế độ ngày", "themeDark": "Chuyển sang chế độ tối", "netZero": "0 yêu cầu mạng đã gửi", "copied": "Đã sao chép!", "clipboardWiped": "Làm sạch bộ nhớ đệm", "readyTitle": "Nhập hoặc tạo mật khẩu", "readyDetail": "Toàn bộ tính toán sức mạnh chạy 100% cục bộ trên trình duyệt của bạn.", "hide": "Ẩn", "show": "Hiện", "contactSent": "Cảm ơn. Tin nhắn của bạn đã được ghi nhận cục bộ để xem xét."};</script>
+  <script src="/assets/js/pwd-engine.js" defer></script>
+  <script src="/assets/js/pwd-ui.js" defer></script>
+</body>
+</html>
