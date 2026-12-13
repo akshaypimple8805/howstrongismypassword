@@ -56,20 +56,47 @@
     </div>
   </header>
   <main class="container">
-    <section class="content-card">
-      <h1>About Us | HowStrongIsMyPassword</h1>
-      <p><em>Last updated: December 12, 2026</em></p>
-      <p><strong>HowStrongIsMyPassword</strong> (<code>https://howstrongismypassword.maharashtraboardsolutions.net/</code>) is built and maintained by <strong>Akshay Pimple</strong>, an independent web developer focused on transparent browser privacy tools. The suite was designed to give everyday users and security engineers an honest, zero-network password analyzer instead of outdated length-only meters or opaque server-side checks.</p>
+<style>
+.pwd-wrap{padding-block:8px 18px}
+.pwd-pill{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--ok-bg,#ecfdf5);color:var(--ok,#059669);border:1px solid var(--ok-bd,#a7f3d0);font-size:.73rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.pwd-vault-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0 22px}
+.pwd-vault-card{padding:15px;border-radius:12px;border:1px solid var(--border,#cbd5e1);background:var(--card,#fff)}
+.pwd-vault-card code{display:inline-block;margin-bottom:6px;font-weight:700;color:var(--primary,#0f766e)}
+.pwd-split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.95fr);gap:16px;margin:14px 0}
+.pwd-panel{min-width:0;padding:17px;border-radius:12px;border:1px solid var(--border,#cbd5e1);background:var(--card,#fff)}
+.pwd-warn{padding:14px 16px;border-radius:12px;background:var(--err-bg,#fef2f2);border:1px solid var(--err-bd,#fecaca);color:var(--err,#b91c1c);margin:14px 0}
+.pwd-field{display:flex;flex-direction:column;gap:5px;margin-bottom:11px;min-width:0}
+.pwd-field label{font-size:.82rem;font-weight:700;color:var(--muted,#475569)}
+.pwd-field input,.pwd-field select,.pwd-field textarea{width:100%;min-width:0;padding:9px 11px;border-radius:8px;border:1px solid var(--border,#cbd5e1);background:var(--bg,#fff);color:var(--ink,#0f172a);font:inherit}
+@media(max-width:820px){.pwd-vault-grid,.pwd-split{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="pwd-wrap">
+  <span class="pwd-pill">Zero-Network Security Spec</span>
+  <h1>How Our Offline Password Entropy Lab Evaluates Strength</h1>
+  <p><em>Last updated: December 13, 2026</em></p>
+  <p>Typing a real password into a server-backed website is a security mistake. <strong>How Strong Is My Password</strong> (<code>https://howstrongismypassword.maharashtraboardsolutions.net/</code>) was engineered by <strong>Akshay Pimple</strong> so every bit-entropy score, dictionary match, keyboard-walk detector, and crack-time estimate executes purely inside local browser JavaScript.</p>
 
-      <h2>1. Client-Side Forensics &amp; Engineering Methodology</h2>
-      <p>Every strength score, crack-time estimate, and NIST SP 800-63B compliance badge executes strictly inside your browser tab. Our dynamic-programming parser evaluates dictionary words, reversed tokens, l33t substitutions, QWERTY/numpad spatial walks, character sequences, repeats, and calendar dates against seven hashing speed tiers including MD5, PBKDF2, bcrypt, scrypt, and Argon2id.</p>
+  <div class="pwd-vault-grid">
+    <div class="pwd-vault-card">
+      <code>H = L * log2(N)</code>
+      <h3>Charset &amp; Pattern Penalty</h3>
+      <p>Calculates raw pool entropy, then strips predictable bonuses caused by repeated digits, years, common dictionary substitutions (<code>@</code> for <code>a</code>), or <code>qwerty</code> spatial paths.</p>
+    </div>
+    <div class="pwd-vault-card">
+      <code>SHA-256 / Argon2id</code>
+      <h3>Attacker Hardware Models</h3>
+      <p>Compares brute-force crack windows across throttled online logins, leaked un-salted MD5/SHA-256 GPU clusters, and modern Argon2id memory-hard salting.</p>
+    </div>
+    <div class="pwd-vault-card">
+      <code>crypto.getRandomValues</code>
+      <h3>Offline Passphrase Builder</h3>
+      <p>Generates cryptographically random passphrases and complex strings locally using the browser Web Crypto CSPRNG with zero server telemetry.</p>
+    </div>
+  </div>
 
-      <h2>2. Verifiable Zero-Network Architecture</h2>
-      <p>By default, typing or generating passwords triggers zero network traffic (tracked visually by the live <code>0 Network Requests Sent</code> indicator). When you explicitly click the opt-in breach audit button, your browser computes a SHA-1 digest using Web Crypto and sends only the first 5 hexadecimal characters to the Have I Been Pwned range API.</p>
-
-      <h2>3. Worldwide Remote Support</h2>
-      <p>We provide worldwide remote support for bug reports, linguistic refinements across 72 languages, and engine improvements. Email <a href="mailto:marathijosh143@gmail.com">marathijosh143@gmail.com</a> or visit our <a href="/contact/">Contact Us</a> page (24 to 48 hour response target). Connect on <a href="https://akshaypimple8805.github.io/" target="_blank" rel="noopener">Portfolio</a>, <a href="https://github.com/akshaypimple8805" target="_blank" rel="noopener">GitHub</a>, <a href="https://www.instagram.com/_akshay_pimpale/?hl=en" target="_blank" rel="noopener">Instagram</a>, or <a href="https://mr.quora.com/profile/Akshay-Pimpale-14" target="_blank" rel="noopener">Quora</a>.</p>
-    </section>
+  <h2>Why We Never Log Keystrokes + Maintainer Support</h2>
+  <p>We keep zero network XHR/Fetch calls in the password input path, meaning your typed test strings can be verified offline with DevTools Network tab open. Funding relies solely on Google AdSense placements. Connect with Akshay Pimple via <a href="/contact/">Contact Us</a>, <a href="mailto:marathijosh143@gmail.com">marathijosh143@gmail.com</a> (24 to 48h Worldwide remote SLA), <a href="https://akshaypimple8805.github.io/" target="_blank" rel="noopener">Portfolio</a>, <a href="https://github.com/akshaypimple8805" target="_blank" rel="noopener">GitHub</a>, <a href="https://www.instagram.com/_akshay_pimpale/?hl=en" target="_blank" rel="noopener">Instagram</a>, or <a href="https://mr.quora.com/profile/Akshay-Pimpale-14" target="_blank" rel="noopener">Quora</a>.</p>
+</div>
   </main>
   <footer class="footer site-footer">
     <div class="footer-inner">

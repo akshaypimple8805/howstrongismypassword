@@ -56,20 +56,35 @@
     </div>
   </header>
   <main class="container">
-    <section class="content-card">
-      <h1>Terms &amp; Conditions</h1>
-      <p><em>Effective Date: December 12, 2026 &bull; Last updated: December 12, 2026</em></p>
-      <p>By using <strong>HowStrongIsMyPassword</strong> (<code>https://howstrongismypassword.maharashtraboardsolutions.net/</code>), you agree to these Terms alongside our <a href="/privacy-policy/">Privacy Policy</a> and <a href="/disclaimer/">Disclaimer</a>.</p>
-
-      <h2>1. Acceptable Use</h2>
-      <p>This website is intended for personal credential hygiene, software engineering education, and interactive security testing. Automated scraping, cloning site assets without permission, or sending abusive automated traffic to third-party k-anonymity endpoints is prohibited.</p>
-
-      <h2>2. As-Is Availability</h2>
-      <p>All calculators, generators, and informational articles are provided strictly <strong>"as is"</strong> and <strong>"as available"</strong> without warranty of uninterrupted uptime or fitness for a particular commercial compliance audit.</p>
-
-      <h2>3. Governing Law &amp; Remote Support</h2>
-      <p>These Terms are governed by the <strong>laws of India</strong>. Worldwide remote user support is handled via <a href="mailto:marathijosh143@gmail.com">marathijosh143@gmail.com</a>.</p>
-    </section>
+<style>
+.pwd-wrap{padding-block:8px 18px}
+.pwd-pill{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--ok-bg,#ecfdf5);color:var(--ok,#059669);border:1px solid var(--ok-bd,#a7f3d0);font-size:.73rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.pwd-vault-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0 22px}
+.pwd-vault-card{padding:15px;border-radius:12px;border:1px solid var(--border,#cbd5e1);background:var(--card,#fff)}
+.pwd-vault-card code{display:inline-block;margin-bottom:6px;font-weight:700;color:var(--primary,#0f766e)}
+.pwd-split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.95fr);gap:16px;margin:14px 0}
+.pwd-panel{min-width:0;padding:17px;border-radius:12px;border:1px solid var(--border,#cbd5e1);background:var(--card,#fff)}
+.pwd-warn{padding:14px 16px;border-radius:12px;background:var(--err-bg,#fef2f2);border:1px solid var(--err-bd,#fecaca);color:var(--err,#b91c1c);margin:14px 0}
+.pwd-field{display:flex;flex-direction:column;gap:5px;margin-bottom:11px;min-width:0}
+.pwd-field label{font-size:.82rem;font-weight:700;color:var(--muted,#475569)}
+.pwd-field input,.pwd-field select,.pwd-field textarea{width:100%;min-width:0;padding:9px 11px;border-radius:8px;border:1px solid var(--border,#cbd5e1);background:var(--bg,#fff);color:var(--ink,#0f172a);font:inherit}
+@media(max-width:820px){.pwd-vault-grid,.pwd-split{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="pwd-wrap">
+  <span class="pwd-pill">Security Tool Charter</span>
+  <h1>Terms &amp; Conditions</h1>
+  <p><em>Effective Date: December 13, 2026 &bull; Last updated: December 13, 2026</em></p>
+  <div class="pwd-split">
+    <div class="pwd-panel">
+      <h3>Permitted Use &amp; Liability</h3>
+      <p>Use the strength meter and CSPRNG passphrase builder for personal and organizational cyber hygiene audits. Tools are supplied <strong>"as is"</strong> without liability for account compromises or credential loss.</p>
+    </div>
+    <div class="pwd-panel">
+      <h3>No Abuse &amp; Governing Law (India)</h3>
+      <p>Scraping source dictionaries for mirror clones or offensive credential-stuffing tooling is barred. Governed by the <strong>laws of India</strong>; worldwide support via <a href="mailto:marathijosh143@gmail.com">marathijosh143@gmail.com</a>.</p>
+    </div>
+  </div>
+</div>
   </main>
   <footer class="footer site-footer">
     <div class="footer-inner">

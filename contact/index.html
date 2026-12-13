@@ -56,48 +56,50 @@
     </div>
   </header>
   <main class="container">
-    <section class="content-card">
-      <h1>Contact Us &amp; Security Feedback</h1>
-      <p><em>Last updated: December 12, 2026</em></p>
-      <p>Have feedback on our entropy parser, Argon2id model, or 72-language translations? Email <a href="mailto:marathijosh143@gmail.com">marathijosh143@gmail.com</a> directly or use the interactive form below. Never include real personal passwords in any contact message.</p>
+<style>
+.pwd-wrap{padding-block:8px 18px}
+.pwd-pill{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--ok-bg,#ecfdf5);color:var(--ok,#059669);border:1px solid var(--ok-bd,#a7f3d0);font-size:.73rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.pwd-vault-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0 22px}
+.pwd-vault-card{padding:15px;border-radius:12px;border:1px solid var(--border,#cbd5e1);background:var(--card,#fff)}
+.pwd-vault-card code{display:inline-block;margin-bottom:6px;font-weight:700;color:var(--primary,#0f766e)}
+.pwd-split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.95fr);gap:16px;margin:14px 0}
+.pwd-panel{min-width:0;padding:17px;border-radius:12px;border:1px solid var(--border,#cbd5e1);background:var(--card,#fff)}
+.pwd-warn{padding:14px 16px;border-radius:12px;background:var(--err-bg,#fef2f2);border:1px solid var(--err-bd,#fecaca);color:var(--err,#b91c1c);margin:14px 0}
+.pwd-field{display:flex;flex-direction:column;gap:5px;margin-bottom:11px;min-width:0}
+.pwd-field label{font-size:.82rem;font-weight:700;color:var(--muted,#475569)}
+.pwd-field input,.pwd-field select,.pwd-field textarea{width:100%;min-width:0;padding:9px 11px;border-radius:8px;border:1px solid var(--border,#cbd5e1);background:var(--bg,#fff);color:var(--ink,#0f172a);font:inherit}
+@media(max-width:820px){.pwd-vault-grid,.pwd-split{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="pwd-wrap">
+  <span class="pwd-pill">Security Tool Support</span>
+  <h1>Contact Maintainer &amp; Report Pattern Quirks</h1>
+  <p><em>Last updated: December 13, 2026</em></p>
+  <div class="pwd-warn">
+    <strong>Critical Safety Rule:</strong> Never type, paste, or send any real personal, banking, or work password inside a feedback email or contact form. Share abstract examples like <code>Word+Year+Symbol</code> instead.
+  </div>
+
+  <div class="pwd-split">
+    <div class="pwd-panel">
+      <h3>Send Security Lab Feedback</h3>
       <form id="contact-form" class="contact-form">
-        <div class="form-group">
-          <label for="contact-name">Your Name</label>
-          <input id="contact-name" class="text-input" name="name" type="text" required placeholder="Enter your name">
-        </div>
-        <div class="form-group">
-          <label for="contact-topic">Topic</label>
-          <select id="contact-topic" class="select-input" name="topic">
-            <option value="Bug Report">Bug Report</option>
-            <option value="Entropy Formula Feedback">Entropy Formula Feedback</option>
-            <option value="Translation Improvement">Translation Improvement</option>
-            <option value="General Inquiry">General Inquiry</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label for="contact-message">Message</label>
-          <textarea id="contact-message" class="text-area" name="message" required placeholder="Describe your browser, feedback, or suggestion (do not enter real passwords)..."></textarea>
-        </div>
-        <div>
-          <button type="submit" class="btn btn-primary">Submit Feedback</button>
-        </div>
-        <div id="contact-status" class="form-status" hidden role="status"></div>
+        <div class="pwd-field"><label for="contact-name">Your Name</label><input id="contact-name" name="name" type="text" required placeholder="Your name"></div>
+        <div class="pwd-field"><label for="contact-email">Reply Email</label><input id="contact-email" name="email" type="email" required placeholder="you@example.com"></div>
+        <div class="pwd-field"><label for="contact-topic">Subject</label><select id="contact-topic"><option>Entropy Estimator Observation</option><option>Passphrase Wordlist Suggestion</option><option>72-Language Translation Fix</option></select></div>
+        <div class="pwd-field"><label for="contact-msg">Message</label><textarea id="contact-msg" rows="4" required placeholder="Describe behavior or improvement (no real passwords)..."></textarea></div>
+        <button type="submit" class="btn-primary">Submit Feedback Locally</button>
+        <p id="contact-status" class="form-status" hidden style="margin-top:10px"></p>
       </form>
-      <div class="trust-strip" style="margin-top:18px">
-        <div class="trust-item">
-          <strong>Direct Email</strong>
-          <span><a href="mailto:marathijosh143@gmail.com">marathijosh143@gmail.com</a></span>
-        </div>
-        <div class="trust-item">
-          <strong>Support Coverage &amp; SLA</strong>
-          <span>24-48h Worldwide remote support</span>
-        </div>
-        <div class="trust-item">
-          <strong>Maintainer</strong>
-          <span><a href="https://akshaypimple8805.github.io/" target="_blank" rel="noopener">Akshay Pimple</a> &bull; <a href="https://github.com/akshaypimple8805" target="_blank" rel="noopener">GitHub</a></span>
-        </div>
-      </div>
-    </section>
+    </div>
+
+    <aside class="pwd-panel">
+      <h3>Direct Channels &amp; SLA</h3>
+      <p><strong>Email:</strong> <a href="mailto:marathijosh143@gmail.com">marathijosh143@gmail.com</a></p>
+      <p><strong>Worldwide Response:</strong> 24 to 48 hours</p>
+      <p><strong>Inspect Source Locally:</strong> Open browser DevTools Network tab to confirm zero outbound calls while typing.</p>
+      <p style="margin-bottom:0"><a href="https://akshaypimple8805.github.io/" target="_blank" rel="noopener">Portfolio</a> &bull; <a href="https://github.com/akshaypimple8805" target="_blank" rel="noopener">GitHub</a></p>
+    </aside>
+  </div>
+</div>
   </main>
   <footer class="footer site-footer">
     <div class="footer-inner">

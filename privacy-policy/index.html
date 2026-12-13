@@ -56,27 +56,41 @@
     </div>
   </header>
   <main class="container">
-    <section class="content-card">
-      <h1>Privacy Policy</h1>
-      <p><em>Effective Date: December 12, 2026 &bull; Last updated: December 12, 2026</em></p>
-      <p>Protecting sensitive credentials is the core principle of <strong>HowStrongIsMyPassword</strong> (<code>https://howstrongismypassword.maharashtraboardsolutions.net/</code>). This policy explains how local browser processing, optional Have I Been Pwned k-anonymity requests, browser storage, and Google advertising cookies work.</p>
+<style>
+.pwd-wrap{padding-block:8px 18px}
+.pwd-pill{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--ok-bg,#ecfdf5);color:var(--ok,#059669);border:1px solid var(--ok-bd,#a7f3d0);font-size:.73rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.pwd-vault-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0 22px}
+.pwd-vault-card{padding:15px;border-radius:12px;border:1px solid var(--border,#cbd5e1);background:var(--card,#fff)}
+.pwd-vault-card code{display:inline-block;margin-bottom:6px;font-weight:700;color:var(--primary,#0f766e)}
+.pwd-split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.95fr);gap:16px;margin:14px 0}
+.pwd-panel{min-width:0;padding:17px;border-radius:12px;border:1px solid var(--border,#cbd5e1);background:var(--card,#fff)}
+.pwd-warn{padding:14px 16px;border-radius:12px;background:var(--err-bg,#fef2f2);border:1px solid var(--err-bd,#fecaca);color:var(--err,#b91c1c);margin:14px 0}
+.pwd-field{display:flex;flex-direction:column;gap:5px;margin-bottom:11px;min-width:0}
+.pwd-field label{font-size:.82rem;font-weight:700;color:var(--muted,#475569)}
+.pwd-field input,.pwd-field select,.pwd-field textarea{width:100%;min-width:0;padding:9px 11px;border-radius:8px;border:1px solid var(--border,#cbd5e1);background:var(--bg,#fff);color:var(--ink,#0f172a);font:inherit}
+@media(max-width:820px){.pwd-vault-grid,.pwd-split{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="pwd-wrap">
+  <span class="pwd-pill">Zero-Transmission Guarantee</span>
+  <h1>Privacy Policy for Password Testing &amp; Passphrase Generation</h1>
+  <p><em>Effective Date: December 13, 2026 &bull; Last updated: December 13, 2026</em></p>
+  <p><strong>How Strong Is My Password</strong> enforces complete client-side isolation: strings evaluated inside our password analyzer or created via <code>crypto.getRandomValues()</code> stay inside transient browser RAM only.</p>
 
-      <h2>1. Zero Password Storage &amp; Local Browser Processing</h2>
-      <p>All password strength analysis, entropy math, bulk auditing, and cryptographic generation run strictly inside your browser's local memory. We maintain no backend server database and never collect, log, or transmit the passwords you type or generate. Your Day/Dark theme choice (<code>pwd_theme_v1</code>) is saved solely in browser <code>localStorage</code>.</p>
-
-      <h2>2. Opt-In Have I Been Pwned K-Anonymity Requests</h2>
-      <p>By default, zero external network requests are sent while you type. Only when you explicitly trigger the opt-in breach check does your browser compute a SHA-1 hash locally and send the first 5 hexadecimal characters to <code>api.pwnedpasswords.com/range/</code>. The remaining 35 hash characters stay inside your browser tab.</p>
-
-      <h2>3. Google AdSense &amp; Partner Sites Disclosure</h2>
-      <ul>
-        <li>Third-party vendors, including Google, use cookies to serve ads based on a visitor's prior visits to this site or other websites.</li>
-        <li>Learn how Google uses data when you use our partners' sites or apps: <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">https://policies.google.com/technologies/partner-sites</a>.</li>
-        <li>You can manage or opt out of personalized advertising anytime via <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener">Google Ads Settings</a>.</li>
-      </ul>
-
-      <h2>4. GDPR, CCPA &amp; COPPA Compliance</h2>
-      <p>Under GDPR (EEA/UK) and CCPA/CPRA (California), we do not sell personal data, and visitors may request access or deletion of any direct support emails sent to <a href="mailto:marathijosh143@gmail.com">marathijosh143@gmail.com</a>. In accordance with COPPA, we do not knowingly collect personal registration data from children under 13.</p>
-    </section>
+  <div class="pwd-vault-grid">
+    <div class="pwd-vault-card">
+      <h3>Keystroke Isolation</h3>
+      <p>No password input values are stored in cookies, <code>localStorage</code>, analytics events, or remote web servers.</p>
+    </div>
+    <div class="pwd-vault-card">
+      <h3>Google AdSense Cookies</h3>
+      <p>Third-party vendors, including Google, serve ads via cookies based on prior visits. Review <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Google Partner Sites</a> or opt out via <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener">Google Ads Settings</a>.</p>
+    </div>
+    <div class="pwd-vault-card">
+      <h3>GDPR, CCPA &amp; COPPA</h3>
+      <p>Zero personal profiles exist to sell. Voluntary emails to <a href="mailto:marathijosh143@gmail.com">marathijosh143@gmail.com</a> are erasable on request (GDPR/CCPA), and we do not knowingly collect data from under-13 children (COPPA).</p>
+    </div>
+  </div>
+</div>
   </main>
   <footer class="footer site-footer">
     <div class="footer-inner">
