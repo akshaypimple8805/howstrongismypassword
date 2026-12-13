@@ -406,67 +406,67 @@
     </section>
 
     <article id="guide" class="eeat-card">
-      <h2>Ghidul Completo al Forței Parolei, Matematica Entropiei, Vitezele Hash-uri și Siguranța împotriva Breach-urilor</h2>
-      <p>Asking <strong>how secure is my password</strong> or <strong>how strong is my password</strong> requires looking past surface-level checkboxes. Many legacy meters reward short strings simply because they mix uppercase letters, digits, and punctuation. Real attackers run GPU-accelerated dictionaries, mangling rules, keyboard-walk generators, and leaked-credential wordlists before ever attempting blind brute force. Our <strong>password strength checker</strong> and <strong>password entropy calculator</strong> separates naive character-pool math from realistic pattern resistance so you see exact vulnerabilities before using a credential on an important account.</p>
+      <h2>Cum să măsorezi forța unui parolă, Entropie și Riscul de Breach Sigur</h2>
+      <p>Întrebarea cât de sigură este parola mea sau cât de puternică este parola mea necesită o analiză care depășește casetele de verificare de suprafață. Mulți metrii vechi recompensează șiruri scurte pur și simplu pentru că amestecă litere mari, cifre și punctuație. Atacatorii reali rulează dicționare accelerate de GPU, reguli de deformatare, generatoare de tastatură și liste de parole filtrate înainte de a încerca orice forță brută cegă. Nostrul verificator de putere a parolei și calculatorul de entropie al parolei separă matematica ingenuo a grupului de caractere de rezistența reală la modele, astfel încât să vedeți vulnerabilitățile exacte înainte de a utiliza o credențială pe un cont important.</p>
 
-      <h3>1. Theoretical Pool Entropy vs. Effective Pattern Entropy (Worked EAVE Math)</h3>
-      <p>Legacy calculators rely exclusively on Shannon character-pool entropy, treating every character as uniformly random and independent. Modern dynamic-programming analyzers instead find the lowest-cost sequence of dictionary tokens, l33t substitutions, keyboard walks, sequences, repeats, and calendar dates inside your input, then compute effective entropy from the resulting guess count.</p>
+      <h3>1. Entropie Po Theoretical vs. Entropie de Pattern Efectiv (Math EAVE Lucrat)</h3>
+      <p>Calculatoarele vechi se bazează exclusiv pe entropia Shannon a grupului de caractere, tratando fiecare caracter ca fiind uniform aleatoriu și independent. Analizorii moderni de programare dinamică găsesc în schmuz secvența de cost minim de tokenuri din dicționar, substituții l33t, parcurgeri de tastatură, secvențe, repetiții și date de calendar în intrarea dumneavoastră, apoi calculează entropia efecutivă din numărul de încercări rezultate.</p>
       <div class="formula-box">
-        <strong>Theoretical Pool Formula:</strong> <code>E_pool = L * log2(R)</code> (where <code>L</code> is character length and <code>R</code> is pool size)<br>
-        <strong>Effective Pattern Formula:</strong> <code>E_eff = log2(G_dp)</code> (where <code>G_dp</code> is minimum dynamic-programming attacker guesses)
+        <code>Formula Po Theoretical: E_pool = L * log2(R) (unde L este lungimea caracterelor și R este dimensiunea pool-ului)</code><br>
+        <code>Formula Pattern Efectiv: E_eff = log2(G_dp) (unde G_dp este numărul minim de ghicitori pe drum dinamic)</code>
       </div>
-      <p>Notice why pool size <code>R</code> alone never guarantees safety. Standard ASCII passwords draw from four character classes: lowercase letters (<code>26</code>), uppercase letters (<code>26</code>), digits (<code>10</code>), and printable symbols (<code>33</code>), giving a maximum ASCII pool of <code>R = 95</code> (or <code>96</code> extra pool width when Unicode symbols are included). However, human-chosen passwords rarely sample uniformly from those 95 symbols. Attackers organize cracking dictionaries by frequency rank, placing the top 500 common passwords, sports teams, months, first names, and keyboard rows first in line.</p>
-      <p>Compare two presets available directly inside the workbench above to see why character-pool math alone misleads users:</p>
+      <p>Observați că mărimea grupului R, luată singură, nu garantează siguranța. Parolele ASCII standard provin din patru clase de caractere: litere mici (26), litere mari (26), cifre (10) și simboluri imprimabile (33), ceea ce dă un grup maxim ASCII de R = 95 (sau 96 lățime suplimentară a grupului când sunt incluse simboluri Unicode). Cu toate acestea, parolele alese de oameni nu eșantionează aproape niciodată uniform din acele 95 de simboluri. Atacatorii organizează dicționarele de crackare după rangul de frecvență, punând primele 500 de parole comune, echipe sportive, luni, prenume și rânduri de tastatură pe primul plan.</p>
+      <p>Compară două preset disponibile direct în workbench-ul de sus pentru a vedea de ce matematica pool-ului de caractere misleading utilizatorii:</p>
       <ul>
-        <li><strong>Worked Example A: <code>qwerty2024!</code> (11 characters):</strong> Mixing lowercase letters (<code>26</code>), digits (<code>10</code>), and symbols (<code>33</code>) creates a theoretical pool of <code>R = 69</code>. Naive math claims <code>11 * log2(69) = 67.2 bits</code>, suggesting massive strength. However, our dynamic-programming parser spots <code>qwerty</code> (a top-4 keyboard walk and weak password), <code>2024</code> (a 4-digit calendar year with only ~90 likely values), and <code>!</code> (33 symbol guesses). Multiplying segment guesses with permutation ordering yields roughly <code>71,280</code> guesses, giving an effective entropy of <code>log2(71,280) = 16.1 bits</code>. That falls in under <code>1 second</code> on a fast GPU and roughly <code>4 seconds</code> on Argon2id.</li>
-        <li><strong>Worked Example B: <code>correct-horse-battery-staple</code> (28 characters):</strong> This classic 4-word passphrase contains only lowercase letters (<code>26</code>) and hyphens (<code>33</code> symbol pool), giving <code>R = 59</code> and a theoretical ceiling of <code>28 * log2(59) = 164.7 bits</code>. Even after stripping away brute-force optimism and treating each segment as a 7,776-word Diceware entry separated by punctuation, the effective search space reaches <code>94,767,626,766,432,340,000</code> guesses, or <code>66.4 effective bits</code>. On slow memory-hard Argon2id hashing, that pushes <strong>time to crack your password</strong> into <strong>Centuries</strong> while remaining easy for a human to remember.</li>
+        <li><strong>Exemplu Lucrat A: qwerty2024! (11 caractere):</strong> Amestecarea literelor mici (26), cifrelor (10) și simbolurilor (33) creează un grup teoretic de R = 69. Matematica naivă afirmă 67,2 biți, sugerând o putere masivă. Cu toate acestea, parserul nostru de programare dinamică identifică qwerty (o călcare de tastatură din top-4 și o parolă slabă), 2024 (un an calendar de 4 cifre) și ! (33 de încercări de ghicire), rezultând aproximativ 71.280 de încercări, sau 16,1 biți eficiți. Acest lucru se desfășoară în mai puțin de 1 secundă pe un GPU rapid și aproximativ 4 secunde pe Argon2id.</li>
+        <li><strong>Exemplu Lucrat B: correct-horse-battery-staple (28 caractere):</strong> Această frază parolă clasică de 4 cuvinte conține litere mici (26) și cratime (33 de simboluri în grup), oferind R = 59 și un plafon teoretic de 164,7 biți. Tratând fiecare segment ca o intrare dintr-o listă de 7.776 de cuvinte Diceware separată prin punctuație, se obțin încă 66,4 biți eficiți. Pe hash-uri Argon2id lente și cu memorie dură, timpul de decriptare ajunge în secole, rămânând ușor de ținut minte pentru un om.</li>
       </ul>
-      <p>Even deceptive substitutions such as <code>P@ssw0rd1!</code> (pool <code>R = 95</code>, theoretical <code>65.7 bits</code>) drop to just <code>31,680</code> effective guesses (<code>15 bits</code>, <code>2 seconds</code> on Argon2id) once automated l33t rules expand <code>@</code> to <code>a</code> and <code>0</code> to <code>o</code>. Similarly, <code>password123</code> (pool <code>R = 36</code>, theoretical <code>56.9 bits</code>) collapses to just <code>240</code> guesses (<code>7.9 effective bits</code>) because both <code>password</code> and <code>123</code> sit near rank 1 of every cracker wordlist. Use our dedicated <a href="/password-entropy-calculator/">Password Entropy Calculator</a> to test custom Argon2id memory and iteration parameters against your own formulas.</p>
+      <p>Chiar substituțiile înșirătoare ca P@ssw0rd1! scad la doar 15 biți eficiți (2 secunde pe Argon2id) odată ce regulile automate l33t extinde @ la a și 0 la o. Similar, password123 colapsează la 7,9 biți eficiți pentru că ambele cuvinte se află aproape de rangul 1 în orice listă de cuvinte a unui cracker. Deschideți Password Entropy Calculator pentru a testa formulele personalizate de memorie și iterații Argon2id. (<a href="/password-entropy-calculator/">Calculator Entropie</a>)</p>
 
-      <h3>2. Hash Algorithm Speed Table: Why KDF Choice Controls Crack Time</h3>
-      <p>Password entropy is only half of the equation; the other half is how fast an attacker can test candidate hashes per second. Unsalted fast digests like MD5 and SHA-1 were built for file checksums and run at tens of billions of hashes per second on consumer GPUs, whereas modern Key Derivation Functions (KDFs) such as bcrypt, scrypt, and Argon2id intentionally consume CPU cycles and gigabytes of VRAM to bottleneck parallel GPU cracking. Because you cannot choose how a third-party website hashes your login in its database, selecting a unique high-entropy password protects you even if that service suffers a database dump using weak legacy hashing.</p>
+      <h3>2. Tabelul de Viteza Algoritm Hash: De ce Alegerea KDF Controlă Timpul de Crack</h3>
+      <p>Entropia parolei este doar jumătate din ecuațiune; jumătatea cealaltă este cât de rapid un atacant poate testa hash-uri de candidatură pe secundă. Digi fast neprotejate precum MD5 și SHA-1 rulează la zeci de miliarde de hash-uri pe secundă pe GPU-uri consumatoare, în timp ce funcțiile moderne de derivare a cheilor (KDF) precum bcrypt, scrypt și Argon2id consumă intențional cicluri de CPU și VRAM pentru a limita căterea paralelă pe GPU.</p>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Hashing Algorithm / Defense</th>
+              <th>Algoritm Hash / Apărare</th>
               <th>1 GPU (RTX 5090 Rate)</th>
-              <th>100 GPU Cluster</th>
-              <th>10k Cloud GPUs</th>
-              <th>Security Assessment</th>
+              <th>Cluster 100 GPU</th>
+              <th>10k GPU Cloud</th>
+              <th>Evaluare Securitate</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td><strong>MD5 / SHA-1 (Fast Unsalted)</strong></td><td>50,000,000,000 /s</td><td>5,000,000,000,000 /s</td><td>500,000,000,000,000 /s</td><td>Obsolete for passwords; cracked nearly instantly for short strings</td></tr>
-            <tr><td><strong>SHA-512 (Crypt / Fast)</strong></td><td>3,000,000,000 /s</td><td>300,000,000,000 /s</td><td>30,000,000,000,000 /s</td><td>Too fast on modern GPUs without memory hardness</td></tr>
-            <tr><td><strong>PBKDF2-SHA256 (600k rounds)</strong></td><td>1,500,000 /s</td><td>150,000,000 /s</td><td>15,000,000,000 /s</td><td>FIPS-compliant CPU stretching, but low VRAM requirement</td></tr>
-            <tr><td><strong>bcrypt (Cost 10)</strong></td><td>250,000 /s</td><td>25,000,000 /s</td><td>2,500,000,000 /s</td><td>Proven 4 KB state defense; solid baseline for web logins</td></tr>
-            <tr><td><strong>scrypt (N=16384)</strong></td><td>40,000 /s</td><td>4,000,000 /s</td><td>400,000,000 /s</td><td>Memory-hard protection limiting parallel GPU lanes</td></tr>
-            <tr><td><strong>Argon2id (t=3, 64 MiB)</strong></td><td>2,000 /s</td><td>200,000 /s</td><td>20,000,000 /s</td><td>OWASP recommended standard combining side-channel and GPU resistance</td></tr>
-            <tr><td><strong>Online Rate-Limited Login</strong></td><td>100 req / hr (0.028 /s)</td><td>Rate-limited per account</td><td>Rate-limited + MFA</td><td>Account lockouts and MFA stop brute force if password is unique</td></tr>
+            <tr><td><strong>MD5 / SHA-1 (Fast Unsalted)</strong></td><td>50,000,000,000 /s</td><td>5,000,000,000,000 /s</td><td>500,000,000,000,000 /s</td><td>Obsolete pentru parole; crack-uit aproape instant pentru șiruri scurte</td></tr>
+            <tr><td><strong>SHA-512 (Crypt / Rapid)</strong></td><td>3,000,000,000 /s</td><td>300,000,000,000 /s</td><td>30,000,000,000,000 /s</td><td>Prea rapid pe GPU-uri moderne fără memorie-gherozitate</td></tr>
+            <tr><td><strong>PBKDF2-SHA256 (600k runde)</strong></td><td>1,500,000 /s</td><td>150,000,000 /s</td><td>15,000,000,000 /s</td><td>Extindere CPU conform FIPS, dar cerere de VRAM redusă</td></tr>
+            <tr><td><strong>bcrypt (Cost 10)</strong></td><td>250,000 /s</td><td>25,000,000 /s</td><td>2,500,000,000 /s</td><td>Apărare de stare de 4 KB probată; linie de bază solidă pentru autentificări web</td></tr>
+            <tr><td><strong>scrypt (N=16384)</strong></td><td>40,000 /s</td><td>4,000,000 /s</td><td>400,000,000 /s</td><td>Proteție memorie-gherozită care limitează lane-urile GPU în paralel</td></tr>
+            <tr><td><strong>Argon2id (t=3, 64 MiB)</strong></td><td>2,000 /s</td><td>200,000 /s</td><td>20,000,000 /s</td><td>Standar recomandat de OWASP care combină rezistență la canale laterale și la GPU</td></tr>
+            <tr><td><strong>Autentificare online cu limitare de rate</strong></td><td>100 cereri / oră (0.028 /s)</td><td>Limitare de rate pe cont</td><td>Limitare de rate + MFA</td><td>Blocarea conturilor și MFA oprește forța brută dacă parola este unică</td></tr>
           </tbody>
         </table>
       </div>
 
-      <h3>3. NIST SP 800-63B Password Guidelines Explained</h3>
-      <p>Older corporate policies forced 8-character strings to include one uppercase letter, one number, and one symbol, plus mandatory 90-day rotations. Those rules backfired because users cycled predictable patterns like <code>Spring2026!</code> to <code>Summer2026!</code> and wrote down complex characters on sticky notes. Modern <strong>NIST guidelines passwords</strong> recommendations in Special Publication 800-63B (including updated 2024/2025 Revision 4 digital identity guidance) replace arbitrary complexity tricks with measurable resilience:</p>
+      <h3>3. Ghidurile NIST SP 800-63B pentru parole explicat</h3>
+      <p>Politicile vechi ale corporațiilor forțați șiruri de 8 caractere să includă litere mari, cifre și simboluri, cu rotații la 90 de zile. Aceste reguli s-au întoarcere înapoi pentru că utilizatorii au ciclizat șiruri prevedibili precum Spring2026! la Summer2026!. Recomandările moderne NIST SP 800-63B Revizia 4 înlocuiește tricouri arbitrari de complexitate cu reziliență măsurabilă:</p>
       <ul>
-        <li><strong>Enforce an 8-Character Minimum Floor (15+ Recommended):</strong> Single-factor memorized secrets must be at least 8 characters long, while 15 or more characters (or 4+ random words) are strongly encouraged for high-value accounts and admin vaults.</li>
-        <li><strong>Accept 64+ Characters and Full Unicode:</strong> Never silently truncate passwords or block spaces, hyphens, or Unicode characters; passphrases rely on length and spaces for high entropy.</li>
-        <li><strong>Drop Arbitrary Composition &amp; Forced Rotation Rules:</strong> Requiring specific symbol placements lowers user entropy and encourages predictable substitutions. Only require a password change when evidence shows compromise, phishing, or credential reuse.</li>
-        <li><strong>Screen Against Breached &amp; Dictionary Lists:</strong> Every newly created or changed secret should be checked against known leaked corpuses, top common passwords, and contextual terms before acceptance.</li>
+        <li><strong>Impune un prag minim de 8 caractere (15+ recomandate):</strong> Secretele memorate cu un singur factor trebuie să aibă cel puțin 8 caractere, iar 15 sau mai multe caractere (sau 4+ cuvinte aleatorii) sunt încurajate puternic pentru conturile de valoare ridicată.</li>
+        <li><strong>Acceptă 64+ caractere și Unicode complet:</strong> Nu truncătați niciodată parolele în mod silențiu sau blocați spațiile, hífenurile sau caracterele Unicode; expresiile de cuvânt se bazează pe lungime și spațiile pentru entropie mare.</li>
+        <li><strong>Elimină Regile Arbitrary de Compoziție și Forțare Rotativă:</strong> Cererea plasării simbolurilor specifice reduce entropia utilizatorului și îți encourage substituții prevedibile. Doar ceră schimbarea parolei când apare o compromitere.</li>
+        <li><strong>Verifică împotriva Listelor de Breșe și Dicționar:</strong> Fiecare secret nou creat trebuie verificat împotriva corpuselor cunoscute ca fiind leakate, cele mai comune parole și termeni contextuali înainte de acceptare.</li>
       </ul>
-      <p>Notice how our NIST SP 800-63B Compliance panel inside the checker above tests these exact criteria automatically in real time. Need a compliant secret right away? Switch to the Passphrase Studio or Random Generator tabs above, or open our standalone <a href="/password-generator/">Random Password &amp; Passphrase Generator</a> powered by browser <code>crypto.getRandomValues()</code> with rejection sampling and an optional 15-second clipboard auto-wipe.</p>
+      <p>Panoul NIST SP 800-63B de mai sus testează automat aceste criterii în timp real, iar generatorul offline de Parole și Expresii de Cuvant pe care îl oferim construiește secrete sigure fără tracere pe rețea. (<a href="/password-generator/">Studio Generator</a>)</p>
 
-      <h3>4. How Opt-In SHA-1 K-Anonymity Breach Checking Works</h3>
-      <p>Never paste a real password into a server-side form that sends plaintext over HTTPS to check leaks. Instead, our opt-in <a href="/password-leak-check/">Password Leak Check</a> implements the Have I Been Pwned k-anonymity range model locally in your browser:</p>
+      <h3>4. Cum funcționează verificarea locală K-Anonimitate SHA-1 Have I Been Pwned</h3>
+      <p>Nu lipi o parolă reală într-un server plaintext remote pentru a verifica leak-uri. În schimb, verificarea noastră opt-in de Leak al Parolei implementează modelul k-anonimitate al Have I Been Pwned local în browser-ul tău: (<a href="/password-leak-check/">Verificare Breach</a>)</p>
       <ol>
-        <li><strong>Zero Automatic Requests:</strong> Typing into the checker updates your strength score, crack matrix, and NIST audit with <code>0 Network Requests Sent</code>.</li>
-        <li><strong>Local SHA-1 Hashing:</strong> Only when you click the opt-in check button does Web Crypto <code>crypto.subtle.digest("SHA-1", ...)</code> compute the 40-character hexadecimal digest inside browser memory.</li>
-        <li><strong>5-Character Prefix Query:</strong> Only the first 5 characters (for example, <code>5BAA6</code>) are sent to <code>api.pwnedpasswords.com/range/5BAA6</code>. Hundreds of unrelated hash suffixes share that same prefix, preserving anonymity.</li>
-        <li><strong>Local Suffix Comparison:</strong> Your browser matches the remaining 35 characters locally in JavaScript RAM and reports the exact breach exposure count without ever disclosing your password or full hash.</li>
+        <li><strong>Zero Requests Automate:</strong> Tiparea în checker-ul de parolă actualizează scorul de putere, matricea de crack și auditul NIST cu 0 Requesturi Trimise pe rețea.</li>
+        <li><strong>Hashează Local SHA-1:</strong> Doar când apasă butonul de verificare opt-in, Web Crypto calculează digestul hexazecimal de 40 de caractere în memorie browser.</li>
+        <li><strong>Query Prefix de 5 Caractere:</strong> Doar primele 5 caractere sunt trimise la API-ul range, în timp ce sute de hashuri nelegate partajă acest prefix pentru a păstra anonimitatea.</li>
+        <li><strong>Comparare Sufix Locală:</strong> Browser-ul tău coincide celelalte 35 caractere local în JavaScript RAM și afișează numărul de breach-uri fără a divulga hash-ul tău integral.</li>
       </ol>
-      <p>Combining high effective entropy with k-anonymity leak screening closes the two biggest credential risks: offline GPU cracking after a server breach and automated credential stuffing across reused logins. For maximum account protection, store a unique 16-to-20-character generated password for every service inside a reputable password manager, reserve a 5-word Diceware passphrase for your master vault or device encryption key, and verify multi-factor authentication on email, banking, and cloud admin accounts.</p>
+      <p>Combinarea unei entropii efective ridicate cu verificarea filtrării k-anonimității oprește atât crackarea offline pe GPU, cât și atacurile de credential stuffing. Stochează parole unice de 16-20 de caractere într-un manager de parole, folosește o frază de acces Diceware de 5 cuvinte pentru criptarea principală și activează autentificarea multi-factor peste tot.</p>
     </article>
 
     <article id="faq" class="faq-card">
@@ -482,7 +482,7 @@
     </article>
 
     <aside class="callout">
-      <strong>Client-Side Privacy Guarantee:</strong> All password entropy math, pattern forensics, Web Crypto generation, and bulk auditing run strictly inside your browser tab. Zero passwords are logged, stored, or transmitted.
+      Garanția de Confidențialitate Client-Side: Toate matematica entropiei parolei, forensica de tipar, generarea Web Crypto și auditul bulk rulează strict în tab-ul browser-ului tău. Nicio parolă nu este logată, stocată sau transmisă.
     </aside>
   </main>
   <footer class="footer site-footer">

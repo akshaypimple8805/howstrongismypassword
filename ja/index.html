@@ -203,7 +203,7 @@
           <div class="kpi-card">
             <div class="kpi-label">理論的プール エンタルピー</div>
             <div id="kpi-theo-entropy" class="kpi-val">0 bits</div>
-            <div class="kpi-sub">L * ログ2(R)</div>
+            <div class="kpi-sub">L * log2(R)</div>
           </div>
           <div class="kpi-card">
             <div class="kpi-label">文字プール (R)</div>
@@ -273,10 +273,10 @@
               <div class="ctrl-box">
                 <label for="pp-sep">区切り文字</label>
                 <select id="pp-sep" class="select-input">
-                  <option value="-">Hyphen (-)</option>
-                  <option value=".">Dot (.)</option>
-                  <option value="_">Underscore (_)</option>
-                  <option value=" ">Space</option>
+                  <option value="-">ハイフン (-)</option>
+                  <option value=".">ドット (.)</option>
+                  <option value="_">アンダースコア (_)</option>
+                  <option value=" ">スペース</option>
                 </select>
               </div>
             </div>
@@ -406,67 +406,67 @@
     </section>
 
     <article id="guide" class="eeat-card">
-      <h2>パスワード強度、エントロピー計算、ハッシュ速度、漏洩安全性の完全ガイド</h2>
-      <p>Asking <strong>how secure is my password</strong> or <strong>how strong is my password</strong> requires looking past surface-level checkboxes. Many legacy meters reward short strings simply because they mix uppercase letters, digits, and punctuation. Real attackers run GPU-accelerated dictionaries, mangling rules, keyboard-walk generators, and leaked-credential wordlists before ever attempting blind brute force. Our <strong>password strength checker</strong> and <strong>password entropy calculator</strong> separates naive character-pool math from realistic pattern resistance so you see exact vulnerabilities before using a credential on an important account.</p>
+      <h2>パスワード強度、エントロピー、侵害リスクを安全に測定する方法</h2>
+      <p>パスワードがどれだけ安全か、どれだけ強いかを問うには、表面的なチェックボックスを超えて見る必要があります。多くの旧式の強度計は、大文字、数字、句読点を混ぜているだけで短い文字列を高く評価します。実際の攻撃者は、盲目的なブルートフォースを試みる前に、GPU加速辞書攻撃、マングリングルール、キーボードウォーク生成器、漏洩認証情報ワードリストを実行します。当社のパスワード強度チェッカーとパスワードエントロピー計算機は、単純な文字プール計算と現実的なパターン耐性を区別し、重要なアカウントで認証情報を使用する前に正確な脆弱性を示します。</p>
 
-      <h3>1. Theoretical Pool Entropy vs. Effective Pattern Entropy (Worked EAVE Math)</h3>
-      <p>Legacy calculators rely exclusively on Shannon character-pool entropy, treating every character as uniformly random and independent. Modern dynamic-programming analyzers instead find the lowest-cost sequence of dictionary tokens, l33t substitutions, keyboard walks, sequences, repeats, and calendar dates inside your input, then compute effective entropy from the resulting guess count.</p>
+      <h3>1. 理論プールエントロピーと実効パターンエントロピー（EAVE数値例）</h3>
+      <p>旧式の計算機はシャノン文字プールエントロピーにのみ依存し、すべての文字を一様にランダムで独立したものとして扱います。現代の動的計画法アナライザは、入力内の辞書トークン、l33t置換、キーボードウォーク、シーケンス、繰り返し、カレンダー日付の最低コストのシーケンスを見つけ、その結果の推測回数から実効エントロピーを計算します。</p>
       <div class="formula-box">
-        <strong>Theoretical Pool Formula:</strong> <code>E_pool = L * log2(R)</code> (where <code>L</code> is character length and <code>R</code> is pool size)<br>
-        <strong>Effective Pattern Formula:</strong> <code>E_eff = log2(G_dp)</code> (where <code>G_dp</code> is minimum dynamic-programming attacker guesses)
+        <code>理論プール式: E_pool = L * log2(R)（Lは文字長、Rはプールサイズ）</code><br>
+        <code>実効パターン式: E_eff = log2(G_dp)（G_dpは最小動的計画法攻撃推測回数）</code>
       </div>
-      <p>Notice why pool size <code>R</code> alone never guarantees safety. Standard ASCII passwords draw from four character classes: lowercase letters (<code>26</code>), uppercase letters (<code>26</code>), digits (<code>10</code>), and printable symbols (<code>33</code>), giving a maximum ASCII pool of <code>R = 95</code> (or <code>96</code> extra pool width when Unicode symbols are included). However, human-chosen passwords rarely sample uniformly from those 95 symbols. Attackers organize cracking dictionaries by frequency rank, placing the top 500 common passwords, sports teams, months, first names, and keyboard rows first in line.</p>
-      <p>Compare two presets available directly inside the workbench above to see why character-pool math alone misleads users:</p>
+      <p>プールサイズRだけでは安全性を保証できないことに注意してください。標準的なASCIIパスワードは4つの文字クラス（小文字26、大文字26、数字10、印刷可能な記号33）から構成され、最大ASCIIプールはR=95（Unicode記号を含めると追加のプール幅96）となります。しかし、人間が選ぶパスワードがこれら95文字から一様にサンプリングされることは稀です。攻撃者はクラッキング辞書を頻度順に整理し、上位500の一般的なパスワード、スポーツチーム、月、ファーストネーム、キーボードの列を最初に配置します。</p>
+      <p>上記ワークベンチで直接利用可能な2つのプリセットを比較し、文字プール計算だけではユーザーを誤解させる理由を確認してください:</p>
       <ul>
-        <li><strong>Worked Example A: <code>qwerty2024!</code> (11 characters):</strong> Mixing lowercase letters (<code>26</code>), digits (<code>10</code>), and symbols (<code>33</code>) creates a theoretical pool of <code>R = 69</code>. Naive math claims <code>11 * log2(69) = 67.2 bits</code>, suggesting massive strength. However, our dynamic-programming parser spots <code>qwerty</code> (a top-4 keyboard walk and weak password), <code>2024</code> (a 4-digit calendar year with only ~90 likely values), and <code>!</code> (33 symbol guesses). Multiplying segment guesses with permutation ordering yields roughly <code>71,280</code> guesses, giving an effective entropy of <code>log2(71,280) = 16.1 bits</code>. That falls in under <code>1 second</code> on a fast GPU and roughly <code>4 seconds</code> on Argon2id.</li>
-        <li><strong>Worked Example B: <code>correct-horse-battery-staple</code> (28 characters):</strong> This classic 4-word passphrase contains only lowercase letters (<code>26</code>) and hyphens (<code>33</code> symbol pool), giving <code>R = 59</code> and a theoretical ceiling of <code>28 * log2(59) = 164.7 bits</code>. Even after stripping away brute-force optimism and treating each segment as a 7,776-word Diceware entry separated by punctuation, the effective search space reaches <code>94,767,626,766,432,340,000</code> guesses, or <code>66.4 effective bits</code>. On slow memory-hard Argon2id hashing, that pushes <strong>time to crack your password</strong> into <strong>Centuries</strong> while remaining easy for a human to remember.</li>
+        <li><strong>ワーク例 A: qwerty2024!（11文字）:</strong> 小文字（26）、数字（10）、記号（33）を混ぜると理論上のプールはR=69になります。単純な計算では67.2ビットとなり、非常に強固であると示唆されます。しかし、動的プログラミングパーサーはqwerty（トップ4のキーボードウォークかつ弱いパスワード）、2024（4桁のカレンダー年）、!（33回の記号推測）を検出し、約71,280回の推測、つまり実効16.1ビットを導き出します。これは高速GPUでは1秒未満、Argon2idでは約4秒で突破されます。</li>
+        <li><strong>ワーク例 B: correct-horse-battery-staple（28文字）:</strong> この古典的な4単語パスフレーズは小文字（26）とハイフン（33記号プール）を含み、R＝59、理論上の上限は164.7ビットです。各セグメントを句読点で区切られた7,776語のDicewareエントリとして扱っても、有効ビット数は66.4ビットです。遅いメモリハードなArgon2idハッシュ処理では、クラック時間は数世紀に達しつつ、人間が覚えやすいままです。</li>
       </ul>
-      <p>Even deceptive substitutions such as <code>P@ssw0rd1!</code> (pool <code>R = 95</code>, theoretical <code>65.7 bits</code>) drop to just <code>31,680</code> effective guesses (<code>15 bits</code>, <code>2 seconds</code> on Argon2id) once automated l33t rules expand <code>@</code> to <code>a</code> and <code>0</code> to <code>o</code>. Similarly, <code>password123</code> (pool <code>R = 36</code>, theoretical <code>56.9 bits</code>) collapses to just <code>240</code> guesses (<code>7.9 effective bits</code>) because both <code>password</code> and <code>123</code> sit near rank 1 of every cracker wordlist. Use our dedicated <a href="/password-entropy-calculator/">Password Entropy Calculator</a> to test custom Argon2id memory and iteration parameters against your own formulas.</p>
+      <p>P@ssw0rd1!のような欺瞞的な置換も、自動化されたl33tルールが@をa、0をoに展開すると、有効ビット数はわずか15ビット（Argon2idで2秒）に低下します。同様に、password123は両方の単語があらゆるクラッカーの単語リストでランク1付近にあるため、有効ビット数は7.9ビットに崩壊します。カスタムArgon2idメモリと反復数式をテストするには、Open Password Entropy Calculatorを開いてください。 (<a href="/password-entropy-calculator/">エントロピー計算</a>)</p>
 
-      <h3>2. Hash Algorithm Speed Table: Why KDF Choice Controls Crack Time</h3>
-      <p>Password entropy is only half of the equation; the other half is how fast an attacker can test candidate hashes per second. Unsalted fast digests like MD5 and SHA-1 were built for file checksums and run at tens of billions of hashes per second on consumer GPUs, whereas modern Key Derivation Functions (KDFs) such as bcrypt, scrypt, and Argon2id intentionally consume CPU cycles and gigabytes of VRAM to bottleneck parallel GPU cracking. Because you cannot choose how a third-party website hashes your login in its database, selecting a unique high-entropy password protects you even if that service suffers a database dump using weak legacy hashing.</p>
+      <h3>2. ハッシュアルゴリズム速度表: KDF選択がクラック時間を制御する理由</h3>
+      <p>パスワードのエントロピーは方程式の半分に過ぎず、残りの半分は攻撃者が候補のハッシュを1秒間にどれだけテストできるかです。MD5やSHA-1のようなソルトなしの高速ダイジェストは、コンシューマーGPUで1秒間に数十億回のハッシュ計算が可能ですが、bcrypt、scrypt、Argon2idなどの現代的な鍵導出関数（KDF）は、並列GPUクラックをボトルネック化するために意図的にCPUサイクルとVRAMを消費します。</p>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Hashing Algorithm / Defense</th>
-              <th>1 GPU (RTX 5090 Rate)</th>
-              <th>100 GPU Cluster</th>
-              <th>10k Cloud GPUs</th>
-              <th>Security Assessment</th>
+              <th>ハッシュアルゴリズム / 防御</th>
+              <th>1 GPU (RTX 5090 レート)</th>
+              <th>100 GPU クラスター</th>
+              <th>10k クラウド GPU</th>
+              <th>セキュリティ評価</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td><strong>MD5 / SHA-1 (Fast Unsalted)</strong></td><td>50,000,000,000 /s</td><td>5,000,000,000,000 /s</td><td>500,000,000,000,000 /s</td><td>Obsolete for passwords; cracked nearly instantly for short strings</td></tr>
-            <tr><td><strong>SHA-512 (Crypt / Fast)</strong></td><td>3,000,000,000 /s</td><td>300,000,000,000 /s</td><td>30,000,000,000,000 /s</td><td>Too fast on modern GPUs without memory hardness</td></tr>
-            <tr><td><strong>PBKDF2-SHA256 (600k rounds)</strong></td><td>1,500,000 /s</td><td>150,000,000 /s</td><td>15,000,000,000 /s</td><td>FIPS-compliant CPU stretching, but low VRAM requirement</td></tr>
-            <tr><td><strong>bcrypt (Cost 10)</strong></td><td>250,000 /s</td><td>25,000,000 /s</td><td>2,500,000,000 /s</td><td>Proven 4 KB state defense; solid baseline for web logins</td></tr>
-            <tr><td><strong>scrypt (N=16384)</strong></td><td>40,000 /s</td><td>4,000,000 /s</td><td>400,000,000 /s</td><td>Memory-hard protection limiting parallel GPU lanes</td></tr>
-            <tr><td><strong>Argon2id (t=3, 64 MiB)</strong></td><td>2,000 /s</td><td>200,000 /s</td><td>20,000,000 /s</td><td>OWASP recommended standard combining side-channel and GPU resistance</td></tr>
-            <tr><td><strong>Online Rate-Limited Login</strong></td><td>100 req / hr (0.028 /s)</td><td>Rate-limited per account</td><td>Rate-limited + MFA</td><td>Account lockouts and MFA stop brute force if password is unique</td></tr>
+            <tr><td><strong>MD5 / SHA-1 (高速ソルトなし)</strong></td><td>50,000,000,000 /s</td><td>5,000,000,000,000 /s</td><td>500,000,000,000,000 /s</td><td>パスワードには古いもの; 短い文字列はほぼ瞬時に解読されます</td></tr>
+            <tr><td><strong>SHA-512 (Crypt / 高速)</strong></td><td>3,000,000,000 /s</td><td>300,000,000,000 /s</td><td>30,000,000,000,000 /s</td><td>現代のGPUではメモリハードネスがないため高速</td></tr>
+            <tr><td><strong>PBKDF2-SHA256 (600kラウンド)</strong></td><td>1,500,000 /s</td><td>150,000,000 /s</td><td>15,000,000,000 /s</td><td>FIPS準拠のCPUストレッチングだが、VRAM要件は低い</td></tr>
+            <tr><td><strong>bcrypt (Cost 10)</strong></td><td>250,000 /s</td><td>25,000,000 /s</td><td>2,500,000,000 /s</td><td>4KB状態防御の実証済み; Webログインの堅牢な基準</td></tr>
+            <tr><td><strong>scrypt (N=16384)</strong></td><td>40,000 /s</td><td>4,000,000 /s</td><td>400,000,000 /s</td><td>並列GPUラーンを制限するメモリハードプロテクション</td></tr>
+            <tr><td><strong>Argon2id (t=3, 64 MiB)</strong></td><td>2,000 /s</td><td>200,000 /s</td><td>20,000,000 /s</td><td>GPU抵抗とサイドチャネル抵抗を組み合わせたOWASP推奨の標準</td></tr>
+            <tr><td><strong>オンラインレート制限ログイン</strong></td><td>100 要求 / 時 (0.028 /s)</td><td>アカウントごとにレート制限</td><td>レート制限 + MFA</td><td>アカウントロックアウトとMFAがパスワードがユニークな場合、ブルートフォースを停止</td></tr>
           </tbody>
         </table>
       </div>
 
-      <h3>3. NIST SP 800-63B Password Guidelines Explained</h3>
-      <p>Older corporate policies forced 8-character strings to include one uppercase letter, one number, and one symbol, plus mandatory 90-day rotations. Those rules backfired because users cycled predictable patterns like <code>Spring2026!</code> to <code>Summer2026!</code> and wrote down complex characters on sticky notes. Modern <strong>NIST guidelines passwords</strong> recommendations in Special Publication 800-63B (including updated 2024/2025 Revision 4 digital identity guidance) replace arbitrary complexity tricks with measurable resilience:</p>
+      <h3>3. NIST SP 800-63B パスワードガイドラインの解説</h3>
+      <p>古い企業ポリシーでは、8文字の文字列に大文字、数字、記号を含め、90日ごとの変更を強制していました。これらのルールは逆効果となり、ユーザーはSpring2026!からSummer2026!のような予測可能な文字列を使い回すようになりました。NIST SP 800-63B Revision 4の最新の推奨事項は、任意の複雑性のテクニックを測定可能な強靭性に置き換えています。</p>
       <ul>
-        <li><strong>Enforce an 8-Character Minimum Floor (15+ Recommended):</strong> Single-factor memorized secrets must be at least 8 characters long, while 15 or more characters (or 4+ random words) are strongly encouraged for high-value accounts and admin vaults.</li>
-        <li><strong>Accept 64+ Characters and Full Unicode:</strong> Never silently truncate passwords or block spaces, hyphens, or Unicode characters; passphrases rely on length and spaces for high entropy.</li>
-        <li><strong>Drop Arbitrary Composition &amp; Forced Rotation Rules:</strong> Requiring specific symbol placements lowers user entropy and encourages predictable substitutions. Only require a password change when evidence shows compromise, phishing, or credential reuse.</li>
-        <li><strong>Screen Against Breached &amp; Dictionary Lists:</strong> Every newly created or changed secret should be checked against known leaked corpuses, top common passwords, and contextual terms before acceptance.</li>
+        <li><strong>8文字以上の最低限のフロアを適用 (15文字推奨):</strong> 単一ファクタの記憶された秘密は少なくとも8文字必要で、15文字以上（または4つ以上のランダムな単語）は高価値アカウントに強く推奨されます</li>
+        <li><strong>64文字以上と完全なUnicodeを受け入れる:</strong> パスワードを黙って切り捨てたり、スペース、ハイフン、Unicode文字をブロックしたりしないでください。パスフレーズは長さとスペースに依存して高いエントロピーを得ます。</li>
+        <li><strong>任意の構成および強制ローテーションルールを廃止する：</strong> 特定の記号配置を要求するとユーザーのエントロピーが低下し、予測可能な置換を助長します。侵害が発生した場合にのみパスワード変更を要求してください。</li>
+        <li><strong>侵害済みおよび辞書リストをスクリーニングする：</strong> 新しく作成されたすべてのシークレットは、受け入れ前に既知の漏洩コーパス、一般的なパスワード、コンテキスト用語に対してチェックされるべきです。</li>
       </ul>
-      <p>Notice how our NIST SP 800-63B Compliance panel inside the checker above tests these exact criteria automatically in real time. Need a compliant secret right away? Switch to the Passphrase Studio or Random Generator tabs above, or open our standalone <a href="/password-generator/">Random Password &amp; Passphrase Generator</a> powered by browser <code>crypto.getRandomValues()</code> with rejection sampling and an optional 15-second clipboard auto-wipe.</p>
+      <p>上記のNIST SP 800-63Bパネルはこれらの基準をリアルタイムで自動的にテストし、スタンドアロンのランダムパスワード＆パスフレーズジェネレーターはゼロのネットワーク追跡で安全なオフラインシークレットを構築します。 (<a href="/password-generator/">ジェネレータースタジオ</a>)</p>
 
-      <h3>4. How Opt-In SHA-1 K-Anonymity Breach Checking Works</h3>
-      <p>Never paste a real password into a server-side form that sends plaintext over HTTPS to check leaks. Instead, our opt-in <a href="/password-leak-check/">Password Leak Check</a> implements the Have I Been Pwned k-anonymity range model locally in your browser:</p>
+      <h3>4. オプトインSHA-1 K-匿名性侵害チェックの仕組み</h3>
+      <p>実際のパスワードをリモートのプレーンテキストサーバーに貼り付けて漏洩をチェックしないでください。代わりに、オプトインのパスワード漏洩チェックはブラウザ内でHave I Been Pwned k-匿名性範囲モデルをローカルに実装します： (<a href="/password-leak-check/">侵害チェック</a>)</p>
       <ol>
-        <li><strong>Zero Automatic Requests:</strong> Typing into the checker updates your strength score, crack matrix, and NIST audit with <code>0 Network Requests Sent</code>.</li>
-        <li><strong>Local SHA-1 Hashing:</strong> Only when you click the opt-in check button does Web Crypto <code>crypto.subtle.digest("SHA-1", ...)</code> compute the 40-character hexadecimal digest inside browser memory.</li>
-        <li><strong>5-Character Prefix Query:</strong> Only the first 5 characters (for example, <code>5BAA6</code>) are sent to <code>api.pwnedpasswords.com/range/5BAA6</code>. Hundreds of unrelated hash suffixes share that same prefix, preserving anonymity.</li>
-        <li><strong>Local Suffix Comparison:</strong> Your browser matches the remaining 35 characters locally in JavaScript RAM and reports the exact breach exposure count without ever disclosing your password or full hash.</li>
+        <li><strong>自動リクエストなし：</strong> チェッカーへの入力は、ネットワークリクエスト0件で強度スコア、クラックマトリックス、NIST監査を更新します。</li>
+        <li><strong>ローカルSHA-1ハッシュ化：</strong> オプトインチェックボタンをクリックした場合のみ、Web Cryptoがブラウザメモリ内で40文字の16進数SHA-1ダイジェストを計算します。</li>
+        <li><strong>5文字プレフィックスクエリ：</strong> 最初の5文字のみが範囲APIに送信され、そのプレフィックスを共有する数百の無関係なハッシュサフィックスが匿名性を保持します。</li>
+        <li><strong>ローカルサフィックス比較：</strong> ブラウザは残りの35文字をJavaScript RAM内でローカルに照合し、完全なハッシュを開示することなく侵害件数を報告します。</li>
       </ol>
-      <p>Combining high effective entropy with k-anonymity leak screening closes the two biggest credential risks: offline GPU cracking after a server breach and automated credential stuffing across reused logins. For maximum account protection, store a unique 16-to-20-character generated password for every service inside a reputable password manager, reserve a 5-word Diceware passphrase for your master vault or device encryption key, and verify multi-factor authentication on email, banking, and cloud admin accounts.</p>
+      <p>高い有効エントロピーとk-匿名性のリークスクリーニングは、オフラインGPUクラックとクレデンシャルスタッフィングの両方を防止します。ユニークな16〜20文字のパスワードをパスワードマネージャーに保存し、マスタ暗号化用に5ワードのDicewareパスフレーズを使用し、あらゆる場所で多要素認証を有効にしてください。</p>
     </article>
 
     <article id="faq" class="faq-card">
@@ -482,7 +482,7 @@
     </article>
 
     <aside class="callout">
-      <strong>Client-Side Privacy Guarantee:</strong> All password entropy math, pattern forensics, Web Crypto generation, and bulk auditing run strictly inside your browser tab. Zero passwords are logged, stored, or transmitted.
+      クライアントサイドプライバシー保証：すべてのパスワードエントロピー計算、パターンフォレンジック、Web Crypto生成、および一括監査はブラウザタブ内で厳密に実行されます。パスワードはログ、保存、または送信されません。
     </aside>
   </main>
   <footer class="footer site-footer">

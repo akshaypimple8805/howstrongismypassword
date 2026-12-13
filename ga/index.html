@@ -406,67 +406,67 @@
     </section>
 
     <article id="guide" class="eeat-card">
-      <h2>Tuarascáil Toilichte ar Theanga Troid, Matamataí Entropachta, Speeds Hash & Slánacht Breach</h2>
-      <p>Asking <strong>how secure is my password</strong> or <strong>how strong is my password</strong> requires looking past surface-level checkboxes. Many legacy meters reward short strings simply because they mix uppercase letters, digits, and punctuation. Real attackers run GPU-accelerated dictionaries, mangling rules, keyboard-walk generators, and leaked-credential wordlists before ever attempting blind brute force. Our <strong>password strength checker</strong> and <strong>password entropy calculator</strong> separates naive character-pool math from realistic pattern resistance so you see exact vulnerabilities before using a credential on an important account.</p>
+      <h2>Cáirdeáil Eitleán Fhoirme, Entroipe agus Riske Breach i dTreo</h2>
+      <p>Ní bhíonn sé go deas iarraidh a fháil ar conas a bhfuil mo phasfhocal slán nó conas a bhfuil sé láidir go ná féachaint thar bhoscaí cliceáil ar an íompú. Beidh an méadar sean-aimseartha ag réiteach stóirí gairid go simplí mar a mhíxteann siad litreacha uasmhéara, uimhreacha agus mharcanna stop. Beidh an t-ádhbaitheoirí firíúla ag rith fhocláir GPU-aitheanta, rialacha meangadh, genaíóirí cuairt chláir, agus liostáir focal credensála leicthe roimh a bheith ag iarraidh brúth gan fhiosrú. Is í ár measúnóir láidir pasfhocail agus chóras comhaontúintí pasfhocal a scannaíonn an matamaitic stóir-charachtar ingneach ó phríomh-ghnéas réasúnta a bhfuil sé ann chun go mbeidh tú ag feiceáil easánta tábhachtacha roimh úsáid a bhaint as a chredensáil ar chuntas tábhachtach.</p>
 
-      <h3>1. Theoretical Pool Entropy vs. Effective Pattern Entropy (Worked EAVE Math)</h3>
-      <p>Legacy calculators rely exclusively on Shannon character-pool entropy, treating every character as uniformly random and independent. Modern dynamic-programming analyzers instead find the lowest-cost sequence of dictionary tokens, l33t substitutions, keyboard walks, sequences, repeats, and calendar dates inside your input, then compute effective entropy from the resulting guess count.</p>
+      <h3>1. Entroipe Poile Theoriceach vs. Entroipe Phearsanna Eachtra (Math Eilige EAVE)</h3>
+      <p>Beidh an chóras sean-aimseartha ag bunú go hiomlán ar ShhaNNON stóir-charachtar, ag treoimh gach charachtar mar a bheith go huathanta agus neamhspleách. Beidh an t-adaíocht dynaimic-phragramáil ag lorg an t-seiceála is ísle de thóga foclóir, athruithe l33t, cuairtí chláir, seansanna, athruithe, agus dátaí nóna i do bhunús, ansin a chomputáil entrópach éifeachtach ón bhfocail tuairisc.</p>
       <div class="formula-box">
-        <strong>Theoretical Pool Formula:</strong> <code>E_pool = L * log2(R)</code> (where <code>L</code> is character length and <code>R</code> is pool size)<br>
-        <strong>Effective Pattern Formula:</strong> <code>E_eff = log2(G_dp)</code> (where <code>G_dp</code> is minimum dynamic-programming attacker guesses)
+        <code>Fórmula Entroipe Poile: E_pool = L * log2(R) (i dtosach L is lenth chara agus R is saiseolaíocht poile)</code><br>
+        <code>Fórmula Phearsanna Eachtra: E_eff = log2(G_dp) (i dtosach G_dp is mínim guíseach ar leith-programming attacker guíseanna)</code>
       </div>
-      <p>Notice why pool size <code>R</code> alone never guarantees safety. Standard ASCII passwords draw from four character classes: lowercase letters (<code>26</code>), uppercase letters (<code>26</code>), digits (<code>10</code>), and printable symbols (<code>33</code>), giving a maximum ASCII pool of <code>R = 95</code> (or <code>96</code> extra pool width when Unicode symbols are included). However, human-chosen passwords rarely sample uniformly from those 95 symbols. Attackers organize cracking dictionaries by frequency rank, placing the top 500 common passwords, sports teams, months, first names, and keyboard rows first in line.</p>
-      <p>Compare two presets available directly inside the workbench above to see why character-pool math alone misleads users:</p>
+      <p>Féach cad a shíonn sé go bhfuil méid an phola R ar a lódháil aon chor ar fad i gcónaí. Tarlaíonn pasfhocail ASCII chaighdeánach ó cheithre clasa charactair: litreacha ísle (26), litreacha uaslachta (26), uimhreacha (10), agus comharthaí priontáil (33), ag tabhairt de pholl ASCII is mó de R = 95 (nó 96 leathanch spéis bhreise nuair a cuítear comharthaí Unicode). Ach ní samplaíonn pasfhocail roghnaithe ag daoine go héachtaí ó na 97 comharthaí sin go hionann. Dearnaíonn tóraíthóirí foclóirí craiceála bunaithe ar ábhar rannpháirteach, ag cur na 500 pasfhocal is coitianta, foirne spóirt, míonna, ainmhithe tosaigh, agus filastrúin coirte ar an tús.</p>
+      <p>Comparaíne dhá phréamh a thaitníonn le comhairleáil i dtráthdhéanamh na hoibríochta fad agus féach mar sin a ndéanann math poile chara a bheith ag cur le chéile le comhairleoirí</p>
       <ul>
-        <li><strong>Worked Example A: <code>qwerty2024!</code> (11 characters):</strong> Mixing lowercase letters (<code>26</code>), digits (<code>10</code>), and symbols (<code>33</code>) creates a theoretical pool of <code>R = 69</code>. Naive math claims <code>11 * log2(69) = 67.2 bits</code>, suggesting massive strength. However, our dynamic-programming parser spots <code>qwerty</code> (a top-4 keyboard walk and weak password), <code>2024</code> (a 4-digit calendar year with only ~90 likely values), and <code>!</code> (33 symbol guesses). Multiplying segment guesses with permutation ordering yields roughly <code>71,280</code> guesses, giving an effective entropy of <code>log2(71,280) = 16.1 bits</code>. That falls in under <code>1 second</code> on a fast GPU and roughly <code>4 seconds</code> on Argon2id.</li>
-        <li><strong>Worked Example B: <code>correct-horse-battery-staple</code> (28 characters):</strong> This classic 4-word passphrase contains only lowercase letters (<code>26</code>) and hyphens (<code>33</code> symbol pool), giving <code>R = 59</code> and a theoretical ceiling of <code>28 * log2(59) = 164.7 bits</code>. Even after stripping away brute-force optimism and treating each segment as a 7,776-word Diceware entry separated by punctuation, the effective search space reaches <code>94,767,626,766,432,340,000</code> guesses, or <code>66.4 effective bits</code>. On slow memory-hard Argon2id hashing, that pushes <strong>time to crack your password</strong> into <strong>Centuries</strong> while remaining easy for a human to remember.</li>
+        <li><strong>Lúbhna A: qwerty2024! (11 chara):</strong> Cuirtear litreacha ísle (26), uimhreacha (10), agus comharthaí (33) i gcomhmiotúil ag cruthú teoranta de pholl R = 69. Déanann matamaitic ingneach aird ar 67.2 bit, ag moladh láidir. Ach, féachannár parsair clárúcháin dínamach ar qwerty (siúl coirte 4 is ísle agus pasfhocal balbh), 2024 (bliain chláir 4 uimhir), agus ! (33 comhartha a ghealladh), ag tabhairt faoi 71,280 ghealladh, nó 16.1 bit éifeachtach. Tá sé críochnaithe faoi 1 second ar GPU tapa agus faoi 4 second ar Argon2id.</li>
+        <li><strong>Lúbhna B: correct-horse-battery-staple (28 chara):</strong> Is í an frása pasfhocail 4 focal clásach seo a bhfuil litreacha ísle (26) agus hipeana (polla 33 symbol) ann, ag tabhairt R = 59 agus ceiling teoranta de 164.7 bit. Mar a léirítear gach ceann mar iontráil Diceware 7,776 focal atá dírithe ag a chéile ag baint le peirsín, tá 66.4 bit éifeachtach ann. Ar haslach Argon2id cothrom-mhíre deartha mall, cuirfidh sé an t-am craiceáil i gCéad Bliain, ag iarraidh go bhfuil sé éasai do dhuine a chuimhneachán.</li>
       </ul>
-      <p>Even deceptive substitutions such as <code>P@ssw0rd1!</code> (pool <code>R = 95</code>, theoretical <code>65.7 bits</code>) drop to just <code>31,680</code> effective guesses (<code>15 bits</code>, <code>2 seconds</code> on Argon2id) once automated l33t rules expand <code>@</code> to <code>a</code> and <code>0</code> to <code>o</code>. Similarly, <code>password123</code> (pool <code>R = 36</code>, theoretical <code>56.9 bits</code>) collapses to just <code>240</code> guesses (<code>7.9 effective bits</code>) because both <code>password</code> and <code>123</code> sit near rank 1 of every cracker wordlist. Use our dedicated <a href="/password-entropy-calculator/">Password Entropy Calculator</a> to test custom Argon2id memory and iteration parameters against your own formulas.</p>
+      <p>Ní ísleann aistriúcháin bréagmhara mar P@ssw0rd1! go dtí 15 bit éifeachtach amháin (2 seconds ar Argon2id) nuair a ólraíonn rialacha l33t uathmhara @ go a agus 0 go o. Mar sin, collapálaíonn password123 go 7.9 bit éifeachtach mar atá an dá focal in aon chéad rannsa ar liostaí focal gach craicálaí. Oscail Password Entropy Calculator chun fórmalai cuimsitheacha Argon2id míre agus iompraíochta a thástáil. (<a href="/password-entropy-calculator/">Calcuim Eitleán</a>)</p>
 
-      <h3>2. Hash Algorithm Speed Table: Why KDF Choice Controls Crack Time</h3>
-      <p>Password entropy is only half of the equation; the other half is how fast an attacker can test candidate hashes per second. Unsalted fast digests like MD5 and SHA-1 were built for file checksums and run at tens of billions of hashes per second on consumer GPUs, whereas modern Key Derivation Functions (KDFs) such as bcrypt, scrypt, and Argon2id intentionally consume CPU cycles and gigabytes of VRAM to bottleneck parallel GPU cracking. Because you cannot choose how a third-party website hashes your login in its database, selecting a unique high-entropy password protects you even if that service suffers a database dump using weak legacy hashing.</p>
+      <h3>2. Bileog Traenálaigh Algorithmach: Cé go bhfoirmeann KDF Bainneacha an Ghrúpaigh</h3>
+      <p>Níl éifeachtacht pasfhocail ach leath den scéal; an leath eile é an t-am a chaithfidh tóraíocht hash uimhreacha a thástáil gach soicín. Rithíonn digestí fada gan salú mar MD5 agus SHA-1 i mbillíní hash gach soicín ar GPUí tomhaltóra, ach tá KDFs nua mar bcrypt, scrypt, agus Argon2id déanta go ginearálta chun cumasacha CPU agus VRAM a úsáid chun craiceáil GPU a bhriathrú.</p>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Hashing Algorithm / Defense</th>
+              <th>Algorithm Traenálaigh / Bainneach</th>
               <th>1 GPU (RTX 5090 Rate)</th>
               <th>100 GPU Cluster</th>
               <th>10k Cloud GPUs</th>
-              <th>Security Assessment</th>
+              <th>Taispeán Faisnéise</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td><strong>MD5 / SHA-1 (Fast Unsalted)</strong></td><td>50,000,000,000 /s</td><td>5,000,000,000,000 /s</td><td>500,000,000,000,000 /s</td><td>Obsolete for passwords; cracked nearly instantly for short strings</td></tr>
-            <tr><td><strong>SHA-512 (Crypt / Fast)</strong></td><td>3,000,000,000 /s</td><td>300,000,000,000 /s</td><td>30,000,000,000,000 /s</td><td>Too fast on modern GPUs without memory hardness</td></tr>
-            <tr><td><strong>PBKDF2-SHA256 (600k rounds)</strong></td><td>1,500,000 /s</td><td>150,000,000 /s</td><td>15,000,000,000 /s</td><td>FIPS-compliant CPU stretching, but low VRAM requirement</td></tr>
-            <tr><td><strong>bcrypt (Cost 10)</strong></td><td>250,000 /s</td><td>25,000,000 /s</td><td>2,500,000,000 /s</td><td>Proven 4 KB state defense; solid baseline for web logins</td></tr>
-            <tr><td><strong>scrypt (N=16384)</strong></td><td>40,000 /s</td><td>4,000,000 /s</td><td>400,000,000 /s</td><td>Memory-hard protection limiting parallel GPU lanes</td></tr>
-            <tr><td><strong>Argon2id (t=3, 64 MiB)</strong></td><td>2,000 /s</td><td>200,000 /s</td><td>20,000,000 /s</td><td>OWASP recommended standard combining side-channel and GPU resistance</td></tr>
-            <tr><td><strong>Online Rate-Limited Login</strong></td><td>100 req / hr (0.028 /s)</td><td>Rate-limited per account</td><td>Rate-limited + MFA</td><td>Account lockouts and MFA stop brute force if password is unique</td></tr>
+            <tr><td><strong>MD5 / SHA-1 (Fast Unsalted)</strong></td><td>50,000,000,000 /s</td><td>5,000,000,000,000 /s</td><td>500,000,000,000,000 /s</td><td>Aimsithear le fíocal go tapa; crochadh go gairid go luath do stachaír gairid</td></tr>
+            <tr><td><strong>SHA-512 (Crypt / Fast)</strong></td><td>3,000,000,000 /s</td><td>300,000,000,000 /s</td><td>30,000,000,000,000 /s</td><td>Tapa go mór ar GPUanna a lá atá inniu gan cumas cuimhne</td></tr>
+            <tr><td><strong>PBKDF2-SHA256 (600k cuairt)</strong></td><td>1,500,000 /s</td><td>150,000,000 /s</td><td>15,000,000,000 /s</td><td>Táthú CPU comhlíonach le FIPS, ach íocáil VRAM íseal</td></tr>
+            <tr><td><strong>bcrypt (Cost 10)</strong></td><td>250,000 /s</td><td>25,000,000 /s</td><td>2,500,000,000 /s</td><td>Cosaint stáit 4 KB déanta go deas; bunús deas don bhunú ar weblógaíocht</td></tr>
+            <tr><td><strong>scrypt (N=16384)</strong></td><td>40,000 /s</td><td>4,000,000 /s</td><td>400,000,000 /s</td><td>Cosaint casta cuimhne a iarraidh a theorann líneanna GPU comhghleacaithe</td></tr>
+            <tr><td><strong>Argon2id (t=3, 64 MiB)</strong></td><td>2,000 /s</td><td>200,000 /s</td><td>20,000,000 /s</td><td>Caighdeán moltha ag OWASP a chruthú comhghleacaithe GPU agus cosaint faoi ghluaiseacht taobh</td></tr>
+            <tr><td><strong>Logáil Ar Líne le Rannú Rata</strong></td><td>100 iarratas / uair (0.028 /s)</td><td>Rannaithe rata don chuntas</td><td>Rannaithe rata + MFA</td><td>Cuirfear stad ar brocú brúthach le oscailtí cuntas agus MFA más ainmniú an fhocal pas</td></tr>
           </tbody>
         </table>
       </div>
 
-      <h3>3. NIST SP 800-63B Password Guidelines Explained</h3>
-      <p>Older corporate policies forced 8-character strings to include one uppercase letter, one number, and one symbol, plus mandatory 90-day rotations. Those rules backfired because users cycled predictable patterns like <code>Spring2026!</code> to <code>Summer2026!</code> and wrote down complex characters on sticky notes. Modern <strong>NIST guidelines passwords</strong> recommendations in Special Publication 800-63B (including updated 2024/2025 Revision 4 digital identity guidance) replace arbitrary complexity tricks with measurable resilience:</p>
+      <h3>3. Treoirlínte Focal Pas NIST SP 800-63B Cur síos</h3>
+      <p>Bhí polasaí corparáideacha seanúla ag iarraidh ar stringí 8 charachtar a bheith ag leithead chomhghleacaithe, lítreacha uasacha, uimhreacha, comharthaí, agus athruithe gach 90 lá. Thit na rialacha seo ar ais mar a chur úsáidí stringí reatha mar Spring2026! go Summer2026!. Tá moltaí NIST SP 800-63B Revision 4 nua á athshocrú trí treoracha comhshocraithe a athrú le cumhacht mhionsonraithe:</p>
       <ul>
-        <li><strong>Enforce an 8-Character Minimum Floor (15+ Recommended):</strong> Single-factor memorized secrets must be at least 8 characters long, while 15 or more characters (or 4+ random words) are strongly encouraged for high-value accounts and admin vaults.</li>
-        <li><strong>Accept 64+ Characters and Full Unicode:</strong> Never silently truncate passwords or block spaces, hyphens, or Unicode characters; passphrases rely on length and spaces for high entropy.</li>
-        <li><strong>Drop Arbitrary Composition &amp; Forced Rotation Rules:</strong> Requiring specific symbol placements lowers user entropy and encourages predictable substitutions. Only require a password change when evidence shows compromise, phishing, or credential reuse.</li>
-        <li><strong>Screen Against Breached &amp; Dictionary Lists:</strong> Every newly created or changed secret should be checked against known leaked corpuses, top common passwords, and contextual terms before acceptance.</li>
+        <li><strong>Bunú 8 Charactar Íseal (15+ Molta):</strong> Ní mór go bhfuileann rúin cuimhne aon-údar go dtí 8 charactar ar a laghad, agus 15 charactar níos mó (nó 4+ focal randamach) molta go deas don chuntas luachmhar.</li>
+        <li><strong>Glacadh le 64+ Charactar agus Uile Unicode:</strong> Ní thosaigh tú a thabhairt le comhaid a chur i ngéar nó a chur le comhbhriseadh, agus ní thosaigh tú a chur le comhbhriseadh spáis, híofa, nó chruthanna Unicode. Braíonn focail-pasanna bunús ar fad agus spásanna do entrópí ard.</li>
+        <li><strong>Tosaigh an t-aimsir agus an t-údar:</strong> Tosaíonn spéisiún speisialta na hoifigí le comhoibriú éagsúla agus comhoibriú spriocach. Caithfear athrú pasfhocail a dhéanamh nuair a tharlaíonn comhshaoil.</li>
+        <li><strong>Scrúdú ar an leabhar breachta agus leabhar focal:</strong> Gach secret nua a thógáil a chur le chéile le corpúsanna leagtha, passaimh is fearr le chéile, agus comhthéacsachan roimh chur i ngleann.</li>
       </ul>
-      <p>Notice how our NIST SP 800-63B Compliance panel inside the checker above tests these exact criteria automatically in real time. Need a compliant secret right away? Switch to the Passphrase Studio or Random Generator tabs above, or open our standalone <a href="/password-generator/">Random Password &amp; Passphrase Generator</a> powered by browser <code>crypto.getRandomValues()</code> with rejection sampling and an optional 15-second clipboard auto-wipe.</p>
+      <p>Tástálann an painéal NIST SP 800-63B seo i gceannais na caighdeáin seo go huathoibríoch in am fairsinge, agus dearbhaíonn an t-Údar Foirmiú Pasfhocail &amp; Frásaí Pasfhocail Randaíoch stand-alone rúin slán ar líne gan treoirlíocht líonra. (<a href="/password-generator/">Stúdió Generator</a>)</p>
 
-      <h3>4. How Opt-In SHA-1 K-Anonymity Breach Checking Works</h3>
-      <p>Never paste a real password into a server-side form that sends plaintext over HTTPS to check leaks. Instead, our opt-in <a href="/password-leak-check/">Password Leak Check</a> implements the Have I Been Pwned k-anonymity range model locally in your browser:</p>
+      <h3>Ceathair Conas a oibríonn Breithniú Briseadh SHA-1 K-Anonymity Opt-In</h3>
+      <p>Ní thosaigh aon pháisean réidh a thabhairt le server plaintext comhairleach chun leasú a dhéanamh. Mar aonraí, dearbhaíonn ár n-glasraí Leic Focal Faire a roghnú go héifeachtach an mhodh k-anonymity Have I Been Pwned go héifeachtach i do bhrabhsálaí féin: (<a href="/password-leak-check/">Breach Check</a>)</p>
       <ol>
-        <li><strong>Zero Automatic Requests:</strong> Typing into the checker updates your strength score, crack matrix, and NIST audit with <code>0 Network Requests Sent</code>.</li>
-        <li><strong>Local SHA-1 Hashing:</strong> Only when you click the opt-in check button does Web Crypto <code>crypto.subtle.digest("SHA-1", ...)</code> compute the 40-character hexadecimal digest inside browser memory.</li>
-        <li><strong>5-Character Prefix Query:</strong> Only the first 5 characters (for example, <code>5BAA6</code>) are sent to <code>api.pwnedpasswords.com/range/5BAA6</code>. Hundreds of unrelated hash suffixes share that same prefix, preserving anonymity.</li>
-        <li><strong>Local Suffix Comparison:</strong> Your browser matches the remaining 35 characters locally in JavaScript RAM and reports the exact breach exposure count without ever disclosing your password or full hash.</li>
+        <li><strong>Leanaí Áitiúla:</strong> Iarradh le cluiche a chur i ngleic le an t-amharcóir leagtha ar do chos score, marbhchrann NIST, agus comhairleacht audit le 0 neartúcháin mheasúnacha a chur i ngleic.</li>
+        <li><strong>SHA-1 Iarscáilteach:</strong> Faoi cheann de bharr an t-éan chun cinn a thabhairt, déantar SHA-1 40-charachtach i mbeannacht an phrogram.</li>
+        <li><strong>Cúis Phearsanta 5 Char:</strong> Chomh maith le 5 chéad char a chur i ngéar API an ranga, mar a leanas comhshárúcháin is fearr le hachtaí is fearr le himeacht.</li>
+        <li><strong>Comparaíocht Suffixaíochta:</strong> Is féidir le do chéileáil a chur i ngleic le 35 chara i RAM JavaScript agus a mheasú breach i ndiaidh sin, gan a thosaigh a thosaigh do theachtaireacht.</li>
       </ol>
-      <p>Combining high effective entropy with k-anonymity leak screening closes the two biggest credential risks: offline GPU cracking after a server breach and automated credential stuffing across reused logins. For maximum account protection, store a unique 16-to-20-character generated password for every service inside a reputable password manager, reserve a 5-word Diceware passphrase for your master vault or device encryption key, and verify multi-factor authentication on email, banking, and cloud admin accounts.</p>
+      <p>Cuiríonn an t-entrópa éifeachtach ard le scrúdú leictreachais k-anónamach cosc a chur ar chrácáil GPU offline agus ar stufáil creidmheasanna. Stóráil fíocfhocail uathúla 16 go 20 charachtar i bhféideatóir fíocfhocal, úsáid frása Diceware 5 focal chun críptú príomhúil, agus glacthaigh le heathruithe gníomhach go leor.</p>
     </article>
 
     <article id="faq" class="faq-card">
@@ -482,7 +482,7 @@
     </article>
 
     <aside class="callout">
-      <strong>Client-Side Privacy Guarantee:</strong> All password entropy math, pattern forensics, Web Crypto generation, and bulk auditing run strictly inside your browser tab. Zero passwords are logged, stored, or transmitted.
+      Comhairleacht um Phríomhphríomhchomhairleacht ar an gComhaontas: Rannsaíonn sé gach comhaireamh éantachtaí pasfhocail, foransais patrún, genrú Web Crypto, agus measúnú bhul i do thábhalán browsaire amháin. Níl aon fhoirmeacha logáiltha, stóráilteacha nó tóiseachaíochtaí ann.
     </aside>
   </main>
   <footer class="footer site-footer">

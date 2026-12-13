@@ -273,10 +273,10 @@
               <div class="ctrl-box">
                 <label for="pp-sep">Atrikinys</label>
                 <select id="pp-sep" class="select-input">
-                  <option value="-">Hyphen (-)</option>
-                  <option value=".">Dot (.)</option>
-                  <option value="_">Underscore (_)</option>
-                  <option value=" ">Space</option>
+                  <option value="-">-</option>
+                  <option value=".">.</option>
+                  <option value="_">_</option>
+                  <option value=" ">Tarpu</option>
                 </select>
               </div>
             </div>
@@ -406,67 +406,67 @@
     </section>
 
     <article id="guide" class="eeat-card">
-      <h2>Visapusių Slaptažodžio Sėkmingumo, Entropijos Matematikos, Hash Greičio ir Prasmės Įsigaliojimas Vadovėlis</h2>
-      <p>Asking <strong>how secure is my password</strong> or <strong>how strong is my password</strong> requires looking past surface-level checkboxes. Many legacy meters reward short strings simply because they mix uppercase letters, digits, and punctuation. Real attackers run GPU-accelerated dictionaries, mangling rules, keyboard-walk generators, and leaked-credential wordlists before ever attempting blind brute force. Our <strong>password strength checker</strong> and <strong>password entropy calculator</strong> separates naive character-pool math from realistic pattern resistance so you see exact vulnerabilities before using a credential on an important account.</p>
+      <h2>Kaip matuoti slaptažodžio įtampa, entropiją ir riziką įgaliojimo</h2>
+      <p>Klausti, koks yra mano slaptažodžio saugumas arba koks yra mano slaptažodžio stiprumas, reikalauja žiūrėti daugiau nei į paviršiaus lygio žymės langelius. Daugybė senesnių skaičiuoklės premijuoja trumpas eilutes tik dėl to, kad jos sudėtos iš didžiosių raidžių, skaitmenų ir skyripių. Realūs atakintojai naudojantis GPU-akceleruotais žodynais, pakeitimų taisyklėmis, klaviatūros eilių generatoriais ir nuotolų slaptažodžių sąrašais, prieš bandydami atsitiktinį brūtąjį spragą. Mūsų slaptažodžio stiprumo tikrinimas ir slaptažodžio entalpijos skaičiuoklė atskiria naivų simbolių kiekio matematiką nuo realaus modelių atsparumo, kad matytumėte tikslumas trūkumus prieš naudodami kredencialus svarbiame paskyroje.</p>
 
-      <h3>1. Theoretical Pool Entropy vs. Effective Pattern Entropy (Worked EAVE Math)</h3>
-      <p>Legacy calculators rely exclusively on Shannon character-pool entropy, treating every character as uniformly random and independent. Modern dynamic-programming analyzers instead find the lowest-cost sequence of dictionary tokens, l33t substitutions, keyboard walks, sequences, repeats, and calendar dates inside your input, then compute effective entropy from the resulting guess count.</p>
+      <h3>1. Teorinis rinkos entropija vs. Efektyvios modelių entropija (EAVE matematika)</h3>
+      <p>Senesni skaičiuoklės naudoja tiksliai Shannon simbolių kiekio entalpiją, traktuojant kiekvieną simbolį kaip vienodai atsitiktinį ir nepriklausomą. Šiuolaikūs dinaminio programavimo analizatoriai vietoj to randa žemiausios kainos žodyno žetonų, l33t pakeitimų, klaviatūros eilių, sekų, kartojimų ir kalendorinių datų seką jūsų įvestyje, tada skaičiuoja efektyvų entalpiją iš gautų spėjimų skaičiaus.</p>
       <div class="formula-box">
-        <strong>Theoretical Pool Formula:</strong> <code>E_pool = L * log2(R)</code> (where <code>L</code> is character length and <code>R</code> is pool size)<br>
-        <strong>Effective Pattern Formula:</strong> <code>E_eff = log2(G_dp)</code> (where <code>G_dp</code> is minimum dynamic-programming attacker guesses)
+        <code>Teorinis rinkos formulė: E_pool = L * log2(R) (kur L yra simbolių ilgis, o R – rinkos dydis)</code><br>
+        <code>Efektyvios modelės formulė: E_eff = log2(G_dp) (kur G_dp yra minimalios dinaminių programavimo attackerų paklausos)</code>
       </div>
-      <p>Notice why pool size <code>R</code> alone never guarantees safety. Standard ASCII passwords draw from four character classes: lowercase letters (<code>26</code>), uppercase letters (<code>26</code>), digits (<code>10</code>), and printable symbols (<code>33</code>), giving a maximum ASCII pool of <code>R = 95</code> (or <code>96</code> extra pool width when Unicode symbols are included). However, human-chosen passwords rarely sample uniformly from those 95 symbols. Attackers organize cracking dictionaries by frequency rank, placing the top 500 common passwords, sports teams, months, first names, and keyboard rows first in line.</p>
-      <p>Compare two presets available directly inside the workbench above to see why character-pool math alone misleads users:</p>
+      <p>Pažįskite, kodėl pooliukio dydis R išsaugoti nėra garantijos. Standartiniai ASCII slaptažodžiai pasiekiami iš keturių simbolių klasės: mažosios raidės (26), didžiosios raidės (26), skaičiai (10) ir spausdinamosios simbolės (33), suteikiant maksimalią ASCII poolių R = 95 (arba 96 plokščiausius pooliukus, kai įtraukiama Unicode simboliai). Tačiau žmonės pasirinkti slaptažodžius dažnai neatsižvelgi į uniformų pasirinkimą iš tų 95 simbolių. Aplinkojantieji nusikreiptojai organizuoja kraštukus pagal dažnį, įkeliant į pirmąjį eilutę top 500 paplūdintus slaptažodžius, sporto komandas, mėnesius, pirmosios vardus ir klaviatūros eilutes.</p>
+      <p>Palyginus du pritaikymus, galimi tiesiogiai viršuje darbo srityje, matysite, kodėl simbolių rinkos matematika samdina vartotojus:</p>
       <ul>
-        <li><strong>Worked Example A: <code>qwerty2024!</code> (11 characters):</strong> Mixing lowercase letters (<code>26</code>), digits (<code>10</code>), and symbols (<code>33</code>) creates a theoretical pool of <code>R = 69</code>. Naive math claims <code>11 * log2(69) = 67.2 bits</code>, suggesting massive strength. However, our dynamic-programming parser spots <code>qwerty</code> (a top-4 keyboard walk and weak password), <code>2024</code> (a 4-digit calendar year with only ~90 likely values), and <code>!</code> (33 symbol guesses). Multiplying segment guesses with permutation ordering yields roughly <code>71,280</code> guesses, giving an effective entropy of <code>log2(71,280) = 16.1 bits</code>. That falls in under <code>1 second</code> on a fast GPU and roughly <code>4 seconds</code> on Argon2id.</li>
-        <li><strong>Worked Example B: <code>correct-horse-battery-staple</code> (28 characters):</strong> This classic 4-word passphrase contains only lowercase letters (<code>26</code>) and hyphens (<code>33</code> symbol pool), giving <code>R = 59</code> and a theoretical ceiling of <code>28 * log2(59) = 164.7 bits</code>. Even after stripping away brute-force optimism and treating each segment as a 7,776-word Diceware entry separated by punctuation, the effective search space reaches <code>94,767,626,766,432,340,000</code> guesses, or <code>66.4 effective bits</code>. On slow memory-hard Argon2id hashing, that pushes <strong>time to crack your password</strong> into <strong>Centuries</strong> while remaining easy for a human to remember.</li>
+        <li><strong>Darbo pavyzdys A: qwerty2024! (11 simbolių):</strong> Pridėdamos mažosios raidės (26), skaičių (10) ir simbolių (33) teoriškai suformuoja R = 69 poolių. Naivus matematika numato 67.2 bitus, suteikiant masyvų stiprintį. Tačiau mūsų dinaminio programavimo parseris pažįsta qwerty (top-4 klaviatūros eilutė ir slaptažodis), 2024 (4-skaitmenis metai) ir ! (33 simbolių bandymas), gaunant apie 71 280 bandymų, arba 16.1 efektyvių bitų. Tai negauna 1 sekundę greitai veikiančiu GPU ir apie 4 sekundes Argon2id.</li>
+        <li><strong>Darbo pavyzdys B: correct-horse-battery-staple (28 simbolių):</strong> Šis klasikinis 4 žodžių frazėse yra mažosios raidės (26) ir brūkšniai (33 simbolių rinkinys), suteikiant R = 59 ir teorinį viršutinį ribą 164,7 bitų. Traukiant kiekvieną segmentą kaip 7 776 žodžių Diceware įrašą, atskirtą skyrikliais, gaunama 66,4 efektyvių bitų. Lėtą atminties sudėtingą Argon2id hashinį naudojant, krauto laikas eina į šimtus metų, o žmogui tai lengva atsiminti.</li>
       </ul>
-      <p>Even deceptive substitutions such as <code>P@ssw0rd1!</code> (pool <code>R = 95</code>, theoretical <code>65.7 bits</code>) drop to just <code>31,680</code> effective guesses (<code>15 bits</code>, <code>2 seconds</code> on Argon2id) once automated l33t rules expand <code>@</code> to <code>a</code> and <code>0</code> to <code>o</code>. Similarly, <code>password123</code> (pool <code>R = 36</code>, theoretical <code>56.9 bits</code>) collapses to just <code>240</code> guesses (<code>7.9 effective bits</code>) because both <code>password</code> and <code>123</code> sit near rank 1 of every cracker wordlist. Use our dedicated <a href="/password-entropy-calculator/">Password Entropy Calculator</a> to test custom Argon2id memory and iteration parameters against your own formulas.</p>
+      <p>Netgi kieti pakeitimai, toki kaip P@ssw0rd1!, krenta iki 15 efektyvių bitų (2 sekundės Argon2id), kai automatizuoti l33t taisyklės paverčia @ į a ir 0 į o. Podobiai, password123 sutrukdo iki 7,9 efektyvių bitų, nes abu žodžiai yra artimiausia rank 1 kiekvieno krautojo žodžių sąraše. Atidarykite Slaptažodžio entalpijos skaičiuotę, kad testuotumėte pasirinktinus Argon2id atminties ir iteracijų formulės. (<a href="/password-entropy-calculator/">Entropijos skaičiuotuvas</a>)</p>
 
-      <h3>2. Hash Algorithm Speed Table: Why KDF Choice Controls Crack Time</h3>
-      <p>Password entropy is only half of the equation; the other half is how fast an attacker can test candidate hashes per second. Unsalted fast digests like MD5 and SHA-1 were built for file checksums and run at tens of billions of hashes per second on consumer GPUs, whereas modern Key Derivation Functions (KDFs) such as bcrypt, scrypt, and Argon2id intentionally consume CPU cycles and gigabytes of VRAM to bottleneck parallel GPU cracking. Because you cannot choose how a third-party website hashes your login in its database, selecting a unique high-entropy password protects you even if that service suffers a database dump using weak legacy hashing.</p>
+      <h3>2. Hash algoritmų greičio lentelė: Kodėl KDF pasirinkimas valdija praleidimo laika</h3>
+      <p>Entropija slaptažodžio yra tik pusė lygties; antros pusė – kaip greitai attacker gali testuoti kandidatinius hash&#x27;us per sekundę. Nešaltiniai greiti digesti kaip MD5 ir SHA-1 vyksta dešimtų milijardų hash&#x27;ų per sekundę patikimų GPU, o moderni KDF funkcijos tokios kaip bcrypt, scrypt ir Argon2id nustatomos intenciškai užtrunka CPU ciklų ir VRAM, kad blokuotų paralelų GPU krakinimą.</p>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Hashing Algorithm / Defense</th>
-              <th>1 GPU (RTX 5090 Rate)</th>
-              <th>100 GPU Cluster</th>
-              <th>10k Cloud GPUs</th>
-              <th>Security Assessment</th>
+              <th>Hash algoritmas / Gindymas</th>
+              <th>1 GPU (RTX 5090 greitis)</th>
+              <th>100 GPU klasteris</th>
+              <th>10k Cloud GPU-ai</th>
+              <th>Saugumo vertinimas</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td><strong>MD5 / SHA-1 (Fast Unsalted)</strong></td><td>50,000,000,000 /s</td><td>5,000,000,000,000 /s</td><td>500,000,000,000,000 /s</td><td>Obsolete for passwords; cracked nearly instantly for short strings</td></tr>
-            <tr><td><strong>SHA-512 (Crypt / Fast)</strong></td><td>3,000,000,000 /s</td><td>300,000,000,000 /s</td><td>30,000,000,000,000 /s</td><td>Too fast on modern GPUs without memory hardness</td></tr>
-            <tr><td><strong>PBKDF2-SHA256 (600k rounds)</strong></td><td>1,500,000 /s</td><td>150,000,000 /s</td><td>15,000,000,000 /s</td><td>FIPS-compliant CPU stretching, but low VRAM requirement</td></tr>
-            <tr><td><strong>bcrypt (Cost 10)</strong></td><td>250,000 /s</td><td>25,000,000 /s</td><td>2,500,000,000 /s</td><td>Proven 4 KB state defense; solid baseline for web logins</td></tr>
-            <tr><td><strong>scrypt (N=16384)</strong></td><td>40,000 /s</td><td>4,000,000 /s</td><td>400,000,000 /s</td><td>Memory-hard protection limiting parallel GPU lanes</td></tr>
-            <tr><td><strong>Argon2id (t=3, 64 MiB)</strong></td><td>2,000 /s</td><td>200,000 /s</td><td>20,000,000 /s</td><td>OWASP recommended standard combining side-channel and GPU resistance</td></tr>
-            <tr><td><strong>Online Rate-Limited Login</strong></td><td>100 req / hr (0.028 /s)</td><td>Rate-limited per account</td><td>Rate-limited + MFA</td><td>Account lockouts and MFA stop brute force if password is unique</td></tr>
+            <tr><td><strong>MD5 / SHA-1 (Greitas nešifruotas)</strong></td><td>50,000,000,000 /s</td><td>5,000,000,000,000 /s</td><td>500,000,000,000,000 /s</td><td>Nesenaudingi slaptažodžiams; trumpaiems eilutėms krakiama beveik iškart</td></tr>
+            <tr><td><strong>SHA-512 (Crypt / Fast)</strong></td><td>3,000,000,000 /s</td><td>300,000,000,000 /s</td><td>30,000,000,000,000 /s</td><td>Per greitas moderniems GPU be atminties kietumo</td></tr>
+            <tr><td><strong>PBKDF2-SHA256 (600k rounds)</strong></td><td>1,500,000 /s</td><td>150,000,000 /s</td><td>15,000,000,000 /s</td><td>FIPS atitinkančias CPU iškrovimas, bet mažas VRAM reikalavimas</td></tr>
+            <tr><td><strong>bcrypt (Cost 10)</strong></td><td>250,000 /s</td><td>25,000,000 /s</td><td>2,500,000,000 /s</td><td>Patikėtas 4 KB būsenos apsauga; patikimas pagrindas interneto prisijungimams</td></tr>
+            <tr><td><strong>scrypt (N=16384)</strong></td><td>40,000 /s</td><td>4,000,000 /s</td><td>400,000,000 /s</td><td>Atminties kietumo apsauga, apribojanti paralelų GPU eilutes</td></tr>
+            <tr><td><strong>Argon2id (t=3, 64 MiB)</strong></td><td>2,000 /s</td><td>200,000 /s</td><td>20,000,000 /s</td><td>OWASP rekomenduojamas standartas, susiejantis puskanalo ir GPU atsparumą</td></tr>
+            <tr><td><strong>Online Rate-Limited Login</strong></td><td>100 req / hr (0.028 /s)</td><td>Apribotas kiekis vienam paskyrai</td><td>Apribotas kiekis + MFA</td><td>Paskyros užraktinimas ir MFA sustabdo brutforce, jei slaptažodis unikalus</td></tr>
           </tbody>
         </table>
       </div>
 
-      <h3>3. NIST SP 800-63B Password Guidelines Explained</h3>
-      <p>Older corporate policies forced 8-character strings to include one uppercase letter, one number, and one symbol, plus mandatory 90-day rotations. Those rules backfired because users cycled predictable patterns like <code>Spring2026!</code> to <code>Summer2026!</code> and wrote down complex characters on sticky notes. Modern <strong>NIST guidelines passwords</strong> recommendations in Special Publication 800-63B (including updated 2024/2025 Revision 4 digital identity guidance) replace arbitrary complexity tricks with measurable resilience:</p>
+      <h3>3. NIST SP 800-63B slaptažodžių gairės paaiškinimas</h3>
+      <p>Senovės korporatyvės politikos pakartoti 8 simbolių eilutes privalo sudaryti iš didžiosios raidės, skaičių ir simbolių, bei 90 dienų keitimus. Tokios taisyklės grąžino atgal, nes vartotojai ciklo atpažįstamos eilutes kaip Spring2026! į Summer2026!. Moderni NIST SP 800-63B Revision 4 rekomendacijos pakeičia atsitiktinę sudėtingumo strategijas su matuojama įtampa:</p>
       <ul>
-        <li><strong>Enforce an 8-Character Minimum Floor (15+ Recommended):</strong> Single-factor memorized secrets must be at least 8 characters long, while 15 or more characters (or 4+ random words) are strongly encouraged for high-value accounts and admin vaults.</li>
-        <li><strong>Accept 64+ Characters and Full Unicode:</strong> Never silently truncate passwords or block spaces, hyphens, or Unicode characters; passphrases rely on length and spaces for high entropy.</li>
-        <li><strong>Drop Arbitrary Composition &amp; Forced Rotation Rules:</strong> Requiring specific symbol placements lowers user entropy and encourages predictable substitutions. Only require a password change when evidence shows compromise, phishing, or credential reuse.</li>
-        <li><strong>Screen Against Breached &amp; Dictionary Lists:</strong> Every newly created or changed secret should be checked against known leaked corpuses, top common passwords, and contextual terms before acceptance.</li>
+        <li><strong>Nustatykite 8 simbolių minimalią ribą (15+ rekomenduojama):</strong> Vieno veiksnio prisiminami slaptažodžiai turi būti ilgių bent 8 simbolių, o 15 arba daugiau simbolių (arba 4+ atsitiktinių žodžių) stiprinai rekomenduojama aukštos vertybės paskyrams.</li>
+        <li><strong>Priimkite 64+ simbolius ir visą Unicode:</strong> Niekada nebeskleiskite slaptažodžių arba neblokuokite tarpų, brūkšnių arba Unicode simbolių; frazės pasižymi ilgio ir tarpų privalumu, siekiant didelio entropijos.</li>
+        <li><strong>Nustatykite atsitiktinį sudėtį ir privalomą rotacijos taisyklę:</strong> Konkrečių simbolių vietų reikalavimas mažina vartotojo entropiją ir skatina įvairius pakeitimus. Slaptažodį reikia keisti tik tada, kai įvyko sutrikimas.</li>
+        <li><strong>Patikrinkite sutrikimus ir žodyno sąrašus:</strong> Kiekvienas naujai sukurtas slaptažodis turi būti patikrinamas pagal žinomus sutrikimus, populiariausius slaptažodžius ir kontekstinius terminus prieš priimantį.</li>
       </ul>
-      <p>Notice how our NIST SP 800-63B Compliance panel inside the checker above tests these exact criteria automatically in real time. Need a compliant secret right away? Switch to the Passphrase Studio or Random Generator tabs above, or open our standalone <a href="/password-generator/">Random Password &amp; Passphrase Generator</a> powered by browser <code>crypto.getRandomValues()</code> with rejection sampling and an optional 15-second clipboard auto-wipe.</p>
+      <p>Mūsų NIST SP 800-63B skydas automatiškai patikrina šiuos kriterijus realiu laiku, o mūsų atskiras slaptažodžių ir frazės generatorius kuria saugus neįtolinus raktus be tinklo stebėjimo. (<a href="/password-generator/">Generatūros studija</a>)</p>
 
-      <h3>4. How Opt-In SHA-1 K-Anonymity Breach Checking Works</h3>
-      <p>Never paste a real password into a server-side form that sends plaintext over HTTPS to check leaks. Instead, our opt-in <a href="/password-leak-check/">Password Leak Check</a> implements the Have I Been Pwned k-anonymity range model locally in your browser:</p>
+      <h3>4. Kaip veikia pasirinktinio SHA-1 K-Anonimumo sutrikimo tikrinimas</h3>
+      <p>Niekada neįkelkite tikrojo slaptažodžio į nuotolinį serverį, kad patikrintumėte sutrikimus. Vietoj to, mūsų pasirinktinis slaptažodžių sutrikimo tikrinimas realizuoja Have I Been Pwned k-anonimumo modelį jūsų naršyklėje: (<a href="/password-leak-check/">Įsivylimo patikrinimas</a>)</p>
       <ol>
-        <li><strong>Zero Automatic Requests:</strong> Typing into the checker updates your strength score, crack matrix, and NIST audit with <code>0 Network Requests Sent</code>.</li>
-        <li><strong>Local SHA-1 Hashing:</strong> Only when you click the opt-in check button does Web Crypto <code>crypto.subtle.digest("SHA-1", ...)</code> compute the 40-character hexadecimal digest inside browser memory.</li>
-        <li><strong>5-Character Prefix Query:</strong> Only the first 5 characters (for example, <code>5BAA6</code>) are sent to <code>api.pwnedpasswords.com/range/5BAA6</code>. Hundreds of unrelated hash suffixes share that same prefix, preserving anonymity.</li>
-        <li><strong>Local Suffix Comparison:</strong> Your browser matches the remaining 35 characters locally in JavaScript RAM and reports the exact breach exposure count without ever disclosing your password or full hash.</li>
+        <li><strong>Nėra automatinės užklausos:</strong> Įrašant tikriniklio lauką, stiprumo įvertinimas, krauto matrica ir NIST auditas atnaujinami be tinklo užklausų.</li>
+        <li><strong>Lokalus SHA-1 skaičiavimas:</strong> Tik paspaudę patikrinimo mygtuką, Web Crypto skaičiuoja 40 simbolių šeštoliakį SHA-1 skaičiavimą naršyklės atmintyje.</li>
+        <li><strong>5 simbolių prefiksas:</strong> Tik pirmieji 5 simboliai siunčiami į diapazono API, o šiuos prefiksus dalina šimtus nesusijusių skaičiavimų, išlaikydami anonimumą.</li>
+        <li><strong>Lokalus sufixo palyginimas:</strong> Jūsų naršyklė palygina likusias 35 simbolius JavaScript atmintyje ir praneša sutrikimų skaičių, neatskleidžiant pilno skaičiavimo.</li>
       </ol>
-      <p>Combining high effective entropy with k-anonymity leak screening closes the two biggest credential risks: offline GPU cracking after a server breach and automated credential stuffing across reused logins. For maximum account protection, store a unique 16-to-20-character generated password for every service inside a reputable password manager, reserve a 5-word Diceware passphrase for your master vault or device encryption key, and verify multi-factor authentication on email, banking, and cloud admin accounts.</p>
+      <p>Didžios efektyvios entropijos derinys su k-anonimizavimo duomenų perėjimo patikrinimu sustabdo ir neįsijungusio GPU raktų išpirkimą, ir kredencialų apkrovimo ataką. Saugokite unikalus 16–20 simbolių slaptažodžius slaptažodžių tvarkytuvėje, naudokite penkių žodžių Diceware frazę pagrindiniam šifravimui ir įgalinkite daugiažingsnį autentifikaciją visur.</p>
     </article>
 
     <article id="faq" class="faq-card">
@@ -482,7 +482,7 @@
     </article>
 
     <aside class="callout">
-      <strong>Client-Side Privacy Guarantee:</strong> All password entropy math, pattern forensics, Web Crypto generation, and bulk auditing run strictly inside your browser tab. Zero passwords are logged, stored, or transmitted.
+      Kliento pusės privatumo garantija: Visas slaptažodžio entropijos skaičiavimas, modelio analizė, Web Crypto generavimas ir masinis auditas vyksta tik jūsų naršyklės skirtuke. Niekas slaptažodis nėra įrašomas, saugomas arba siunčiamas.
     </aside>
   </main>
   <footer class="footer site-footer">

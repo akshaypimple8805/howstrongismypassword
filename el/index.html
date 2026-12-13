@@ -203,7 +203,7 @@
           <div class="kpi-card">
             <div class="kpi-label">Θεωρητική Πλεονεκτηματική Εντοπία</div>
             <div id="kpi-theo-entropy" class="kpi-val">0 bits</div>
-            <div class="kpi-sub">L * λογ₂(R)</div>
+            <div class="kpi-sub">L * log2(R)</div>
           </div>
           <div class="kpi-card">
             <div class="kpi-label">Ομάδα Χαρακτήρων (R)</div>
@@ -273,10 +273,10 @@
               <div class="ctrl-box">
                 <label for="pp-sep">Διαχωριστικό</label>
                 <select id="pp-sep" class="select-input">
-                  <option value="-">Hyphen (-)</option>
-                  <option value=".">Dot (.)</option>
-                  <option value="_">Underscore (_)</option>
-                  <option value=" ">Space</option>
+                  <option value="-">Λεία (-)</option>
+                  <option value=".">Τελεία (.)</option>
+                  <option value="_">Κάτω παύλα (_)</option>
+                  <option value=" ">Κενό</option>
                 </select>
               </div>
             </div>
@@ -406,67 +406,67 @@
     </section>
 
     <article id="guide" class="eeat-card">
-      <h2>Ολοκληρωμένος Οδηγός για Ισχύ Κωδικού, Μαθηματικά Εντροπίας, Ταχύτητες Καρβών και Ασφάλεια Παραβιάσεων</h2>
-      <p>Asking <strong>how secure is my password</strong> or <strong>how strong is my password</strong> requires looking past surface-level checkboxes. Many legacy meters reward short strings simply because they mix uppercase letters, digits, and punctuation. Real attackers run GPU-accelerated dictionaries, mangling rules, keyboard-walk generators, and leaked-credential wordlists before ever attempting blind brute force. Our <strong>password strength checker</strong> and <strong>password entropy calculator</strong> separates naive character-pool math from realistic pattern resistance so you see exact vulnerabilities before using a credential on an important account.</p>
+      <h2>Πώς να μετράτε την Ισχύ Κωδικού, την Εντροπία και τον Κίνδυνο Βλάβης Ασφαλώς</h2>
+      <p>Ερώτηση πώς είναι ασφαλής η κωδικός μου ή πώς είναι ισχυρός ο κωδικός μου απαιτεί να βλέπετε πέρα από απλές ετικέτες. Πολλές παλιές μετρητές ανταμοιβάς ανταμισθάνονται σύντομες συμβολοσειρές απλώς επειδή μιγάζουν κεφαλαία γράμματα, ψηφία και στίχους. Πραγματικοί επίθετες τρέχουν λεξιλογάρια GPU-ακαθαριστεί, κανόνες μετασχηματισμού, δημιουργείς περιπάτων πληκτρολογίας και λεξιλογάρια δεδομένων που έχουν διαρροφθεί πριν ποτέ να προσπαθήσουν τυποποίηση τυποποιημένα. Ο ελεγκτής δύναμης κωδικού και ο υπολογιστής εντροπίας κωδικού χωρίζει απλή μαθηματική εντοπισμό χαρακτήρων από πραγματική αντίσταση σε μοτίβα ώστε να δείτε ακριβείς αδυναμίες πριν χρησιμοποιήσετε ένα πιστοποιητικό σε σημαντικό λογαριασμό.</p>
 
-      <h3>1. Theoretical Pool Entropy vs. Effective Pattern Entropy (Worked EAVE Math)</h3>
-      <p>Legacy calculators rely exclusively on Shannon character-pool entropy, treating every character as uniformly random and independent. Modern dynamic-programming analyzers instead find the lowest-cost sequence of dictionary tokens, l33t substitutions, keyboard walks, sequences, repeats, and calendar dates inside your input, then compute effective entropy from the resulting guess count.</p>
+      <h3>1. Θεωρητική Εντροπία Πουλ vs. Ενεργή Εντροπία Μοτίβου (Υποδειγματική Υπολογισμός EAVE)</h3>
+      <p>Οι παλιές μηχανές υπολογισμού βασίζονται αποκλειστικά στην Shannon entropy του συνόλου χαρακτήρων, θεωρώντας ότι κάθε χαρακτήρας είναι τυχαίος και ανεξάρτητος. Οι σύγχρονες αναλύσεις δυναμικού προγραμματισμού εντοπίζουν την ακολουθία με το χαμηλότερο κόστος από λέξεις λεξικού, αντικαταστάσεις l33t, διαδρομές πληκτρολογίου, ακολουθίες, επαναλαμβανόμενους χαρακτήρες και ημερομηνίες στην είσοδο σας, και στη συνέχεια υπολογίζουν την αποτελεσματική entropy από τον αριθμό των προσπαθειών.</p>
       <div class="formula-box">
-        <strong>Theoretical Pool Formula:</strong> <code>E_pool = L * log2(R)</code> (where <code>L</code> is character length and <code>R</code> is pool size)<br>
-        <strong>Effective Pattern Formula:</strong> <code>E_eff = log2(G_dp)</code> (where <code>G_dp</code> is minimum dynamic-programming attacker guesses)
+        <code>Θεωρητικός Τύπος Πουλ: E_pool = L * log2(R) (όπου L το μήκος χαρακτήρα και R το μέγεθος του poul)</code><br>
+        <code>Τύπος Ενεργού Μοτίβου: E_eff = log2(G_dp) (όπου G_dp τα ελάχιστες δυναμικές προγραμματιστικές προσδοκίες επιθέσης)</code>
       </div>
-      <p>Notice why pool size <code>R</code> alone never guarantees safety. Standard ASCII passwords draw from four character classes: lowercase letters (<code>26</code>), uppercase letters (<code>26</code>), digits (<code>10</code>), and printable symbols (<code>33</code>), giving a maximum ASCII pool of <code>R = 95</code> (or <code>96</code> extra pool width when Unicode symbols are included). However, human-chosen passwords rarely sample uniformly from those 95 symbols. Attackers organize cracking dictionaries by frequency rank, placing the top 500 common passwords, sports teams, months, first names, and keyboard rows first in line.</p>
-      <p>Compare two presets available directly inside the workbench above to see why character-pool math alone misleads users:</p>
+      <p>Σημειώστε γιατί το μέγεθος του συνόλου R από μόνο του δεν εγγυάται ασφάλεια. Τα κωδικοί πρόσβασης ASCII χρησιμοποιούν τέσσερις κατηγορίες χαρακτήρων: πεζά γράμματα (26), κεφαλαία γράμματα (26), ψηφία (10) και τυπώσιμα σύμβολα (33), προσφέροντας ένα μέγιστο σύνολο ASCII R = 95 (ή 96 πρόσθετο πλάτος συνόλου όταν συμπεριληφθούν σύμβολα Unicode). Ωστόσο, οι κωδικοί που επιλέγονται από ανθρώπους σπάνιος δείγματοληψία ισονομούσα από αυτά τα 95 σύμβολα. Οι επιτιθέμενοι οργανώνουν τα λεξικά κρακαρίσματος κατά βαθμό συχνότητας, τοποθετώντας τα κορυφαία 500 συνηθισμένα κωδικά, ομάδες αθλητισμού, μήνες, πρώτα ονόματα και γραμμές πληκτρολογίου πρώτα στη σειρά.</p>
+      <p>Συγκρίστε δύο προκαθορισμένες ρυθμίσεις που είναι διαθέσιμες απευθείας στην εργαστήριο παραπάνω για να δείτε γιατί η μαθηματική του poul μόνο της παραπλανεί τους χρήστες:</p>
       <ul>
-        <li><strong>Worked Example A: <code>qwerty2024!</code> (11 characters):</strong> Mixing lowercase letters (<code>26</code>), digits (<code>10</code>), and symbols (<code>33</code>) creates a theoretical pool of <code>R = 69</code>. Naive math claims <code>11 * log2(69) = 67.2 bits</code>, suggesting massive strength. However, our dynamic-programming parser spots <code>qwerty</code> (a top-4 keyboard walk and weak password), <code>2024</code> (a 4-digit calendar year with only ~90 likely values), and <code>!</code> (33 symbol guesses). Multiplying segment guesses with permutation ordering yields roughly <code>71,280</code> guesses, giving an effective entropy of <code>log2(71,280) = 16.1 bits</code>. That falls in under <code>1 second</code> on a fast GPU and roughly <code>4 seconds</code> on Argon2id.</li>
-        <li><strong>Worked Example B: <code>correct-horse-battery-staple</code> (28 characters):</strong> This classic 4-word passphrase contains only lowercase letters (<code>26</code>) and hyphens (<code>33</code> symbol pool), giving <code>R = 59</code> and a theoretical ceiling of <code>28 * log2(59) = 164.7 bits</code>. Even after stripping away brute-force optimism and treating each segment as a 7,776-word Diceware entry separated by punctuation, the effective search space reaches <code>94,767,626,766,432,340,000</code> guesses, or <code>66.4 effective bits</code>. On slow memory-hard Argon2id hashing, that pushes <strong>time to crack your password</strong> into <strong>Centuries</strong> while remaining easy for a human to remember.</li>
+        <li><strong>Παράδειγμα Εργασίας Α: qwerty2024! (11 χαρακτήρες):</strong> Η αναμείξη πεζών γραμμάτων (26), ψηφίων (10) και συμβόλων (33) δημιουργεί ένα θεωρητικό σύνολο R = 69. Η απλή μαθηματική υπολογίζει 67,2 bits, υποδηλώνοντας μεγάλη ισχύς. Ωστόσο, ο δυναμικός μας αναλυτής προγραμματισμού εντοπίζει το qwerty (ένα από τα κορυφαία 4 περιπάτημα πληκτρολογίου και αδύναμος κωδικός), το 2024 (ένα χρονολογικό έτος 4 ψηφίων) και το ! (33 προσδοκώμενα προσπάθειες σύμβολο), προσφέροντας περίπου 71.280 προσδοκώμενες προσπάθειες, ή 16,1 αποτελεσματικά bits. Αυτό πέφτει σε λιγότερο από 1 δευτερόλεπτο σε γρήγορη GPU και περίπου 4 δευτερόλεπτα στο Argon2id.</li>
+        <li><strong>Παράδειγμα Εργασίας Β: correct-horse-battery-staple (28 χαρακτήρες):</strong> Αυτή η κλασική 4-συλλαβή φράση περιέχει μικρά γράμματα (26) και παύλες (33 σύμβολο), δίνοντας R = 59 και θεωρητικό όριο 164.7 bits. Εννοιολογώντας κάθε τμήμα ως είσοδο Diceware 7.776 λέξεων, διαχωρισμένο με στίχους, παίρνει 66.4 αποτελεσματικά bits. Στην αργή κρυπτογράφηση Argon2id, αυτό μετατρέπει χρόνο κλάδο σε αιώνες ενώ παραμένει εύκολο για ανθρώπους να μνημονεύουν.</li>
       </ul>
-      <p>Even deceptive substitutions such as <code>P@ssw0rd1!</code> (pool <code>R = 95</code>, theoretical <code>65.7 bits</code>) drop to just <code>31,680</code> effective guesses (<code>15 bits</code>, <code>2 seconds</code> on Argon2id) once automated l33t rules expand <code>@</code> to <code>a</code> and <code>0</code> to <code>o</code>. Similarly, <code>password123</code> (pool <code>R = 36</code>, theoretical <code>56.9 bits</code>) collapses to just <code>240</code> guesses (<code>7.9 effective bits</code>) because both <code>password</code> and <code>123</code> sit near rank 1 of every cracker wordlist. Use our dedicated <a href="/password-entropy-calculator/">Password Entropy Calculator</a> to test custom Argon2id memory and iteration parameters against your own formulas.</p>
+      <p>Εven αμφισβητητέα αντικαταστάσεις όπως το P@ssw0rd1! πέφτουν σε μόλις 15 αποτελεσματικά bits (2 δευτερόλεπτα στο Argon2id) μόλις αυτόματα κανόνες l33t επεκτείνουν το @ σε a και το 0 σε ο. Παρόμοια, το password123 καταρρέα σε 7.9 αποτελεσματικά bits διότι τα δύο λέξεις βρίσκονται κοντά στο βαθμό 1 κάθε κλασικού κλαδοδromos. Ανοίστε Calculator Εντοπισμού Ασφαλείας Password για να δοκιμάσετε προσαρμοσμένες φόρμες μνήμης και επαναλήψεων Argon2id. (<a href="/password-entropy-calculator/">Υπολογιστής Εντοπισμού</a>)</p>
 
-      <h3>2. Hash Algorithm Speed Table: Why KDF Choice Controls Crack Time</h3>
-      <p>Password entropy is only half of the equation; the other half is how fast an attacker can test candidate hashes per second. Unsalted fast digests like MD5 and SHA-1 were built for file checksums and run at tens of billions of hashes per second on consumer GPUs, whereas modern Key Derivation Functions (KDFs) such as bcrypt, scrypt, and Argon2id intentionally consume CPU cycles and gigabytes of VRAM to bottleneck parallel GPU cracking. Because you cannot choose how a third-party website hashes your login in its database, selecting a unique high-entropy password protects you even if that service suffers a database dump using weak legacy hashing.</p>
+      <h3>2. Πίνακας Ταχύτητας Αλγορίθμων Κρυπτογράφησης: Γιατί η Επιλογή KDF Ελέγχει τον Χρόνο Κρακαρίσματος</h3>
+      <p>Το entropy του κωδικού πρόσβασης είναι μόνο το μισό της εξίσωσης; το άλλο μισό είναι πόσο γρήγορα ένας επιτιθέμενος μπορεί να ελέγξει υποψήφιους κατακερματισμούς ανά δευτερόλεπτο. Τα μη αλμυρωμένα ταχεία digest όπως MD5 και SHA-1 τρέχουν σε δεκάσεκα δισεκατομμύρια κατακερματισμούς ανά δευτερόλεπτο σε καταναλωτικά GPU, ενώ σύγχρονες συναρτήσεις παράγωγων κλειδιών (KDFs) όπως bcrypt, scrypt και Argon2id καταναλώνουν επαναλαμβανόμενους κύκλους επεξεργαστή και VRAM για να δημιουργήσουν σωρό στην παράλληλη κρακαρίσμα GPU.</p>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Hashing Algorithm / Defense</th>
-              <th>1 GPU (RTX 5090 Rate)</th>
-              <th>100 GPU Cluster</th>
-              <th>10k Cloud GPUs</th>
-              <th>Security Assessment</th>
+              <th>Αλγόριθμος Κρυπτογράφησης / Άμυνα</th>
+              <th>1 GPU (Ρυθμός RTX 5090)</th>
+              <th>Σύμπλεγμα 100 GPU</th>
+              <th>10.000 GPU Cloud</th>
+              <th>Αξιολόγηση Ασφαλείας</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td><strong>MD5 / SHA-1 (Fast Unsalted)</strong></td><td>50,000,000,000 /s</td><td>5,000,000,000,000 /s</td><td>500,000,000,000,000 /s</td><td>Obsolete for passwords; cracked nearly instantly for short strings</td></tr>
-            <tr><td><strong>SHA-512 (Crypt / Fast)</strong></td><td>3,000,000,000 /s</td><td>300,000,000,000 /s</td><td>30,000,000,000,000 /s</td><td>Too fast on modern GPUs without memory hardness</td></tr>
-            <tr><td><strong>PBKDF2-SHA256 (600k rounds)</strong></td><td>1,500,000 /s</td><td>150,000,000 /s</td><td>15,000,000,000 /s</td><td>FIPS-compliant CPU stretching, but low VRAM requirement</td></tr>
-            <tr><td><strong>bcrypt (Cost 10)</strong></td><td>250,000 /s</td><td>25,000,000 /s</td><td>2,500,000,000 /s</td><td>Proven 4 KB state defense; solid baseline for web logins</td></tr>
-            <tr><td><strong>scrypt (N=16384)</strong></td><td>40,000 /s</td><td>4,000,000 /s</td><td>400,000,000 /s</td><td>Memory-hard protection limiting parallel GPU lanes</td></tr>
-            <tr><td><strong>Argon2id (t=3, 64 MiB)</strong></td><td>2,000 /s</td><td>200,000 /s</td><td>20,000,000 /s</td><td>OWASP recommended standard combining side-channel and GPU resistance</td></tr>
-            <tr><td><strong>Online Rate-Limited Login</strong></td><td>100 req / hr (0.028 /s)</td><td>Rate-limited per account</td><td>Rate-limited + MFA</td><td>Account lockouts and MFA stop brute force if password is unique</td></tr>
+            <tr><td><strong>MD5 / SHA-1 (Γρήγορο Χωρίς Αλατιά)</strong></td><td>50,000,000,000 /s</td><td>5,000,000,000,000 /s</td><td>500,000,000,000,000 /s</td><td>Απωχημένο για κωδικούς πρόσβασης; κρακάρει σχεδόν αμέσως για σύντομες συμβολοσειρές</td></tr>
+            <tr><td><strong>SHA-512 (Κρυπτογράφηση / Ταχύ)</strong></td><td>3,000,000,000 /s</td><td>300,000,000,000 /s</td><td>30,000,000,000,000 /s</td><td>Πολύ γρήγορο σε σύγχρονες GPU χωρίς μνημονική σκληρότητα</td></tr>
+            <tr><td><strong>PBKDF2-SHA256 (600k γύροι)</strong></td><td>1,500,000 /s</td><td>150,000,000 /s</td><td>15,000,000,000 /s</td><td>Συμμόρφωση FIPS με επεξεργαστικό έξομα, αλλά χαμηλή απαιτηση VRAM</td></tr>
+            <tr><td><strong>bcrypt (Cost 10)</strong></td><td>250,000 /s</td><td>25,000,000 /s</td><td>2,500,000,000 /s</td><td>Αποδεδομένη άμυνα κατάστασης 4 KB; σταθερή βάση για σύνδεσμους ιστού</td></tr>
+            <tr><td><strong>scrypt (N=16384)</strong></td><td>40,000 /s</td><td>4,000,000 /s</td><td>400,000,000 /s</td><td>Μνημονικά σκληρή προστασία που περιορίζει τα παράλληλα μονοπάτια GPU</td></tr>
+            <tr><td><strong>Argon2id (t=3, 64 MiB)</strong></td><td>2,000 /s</td><td>200,000 /s</td><td>20,000,000 /s</td><td>Τυπική προτάσεις OWASP που συνδυάζει αντίσταση σε παρεκβολές και GPU</td></tr>
+            <tr><td><strong>Σύνδεση με περιορισμό ρυθμού</strong></td><td>100 αιτήματα / ώρα (0.028 / δευτερόλεπτο)</td><td>Περιορισμός ρυθμού ανά λογαριασμό</td><td>Περιορισμός ρυθμού + MFA</td><td>Οι κλεισίματα λογαριασμού και το MFA σταματούν την βίαιη επίθεση αν ο κωδικός είναι μοναδικός</td></tr>
           </tbody>
         </table>
       </div>
 
-      <h3>3. NIST SP 800-63B Password Guidelines Explained</h3>
-      <p>Older corporate policies forced 8-character strings to include one uppercase letter, one number, and one symbol, plus mandatory 90-day rotations. Those rules backfired because users cycled predictable patterns like <code>Spring2026!</code> to <code>Summer2026!</code> and wrote down complex characters on sticky notes. Modern <strong>NIST guidelines passwords</strong> recommendations in Special Publication 800-63B (including updated 2024/2025 Revision 4 digital identity guidance) replace arbitrary complexity tricks with measurable resilience:</p>
+      <h3>3. Οδηγίες NIST SP 800-63B για κωδικούς πρόσβασης εξηγημένες</h3>
+      <p>Παλαιότερες εταιρικές πολιτικές έβαλαν 8-χαρακτέρες συμβολοσειρές να περιλαμβάνουν κεφαλαία γράμματα, ψηφία, σύμβολα και αναστροφές κάθε 90 ημερών. Αυτοί οι κανόνες αντίτυπαν επειδή οι χρήστες περνούσαν προβλέψιμα συμβολοσειρές όπως Spring2026! σε Summer2026!. Οι σύγχρονες συστάσεις NIST SP 800-63B Revision 4 αντικαθιστούν τα τυχαία κόμβους πολυπλοκότητας με μετρήσιμη αντοχή:</p>
       <ul>
-        <li><strong>Enforce an 8-Character Minimum Floor (15+ Recommended):</strong> Single-factor memorized secrets must be at least 8 characters long, while 15 or more characters (or 4+ random words) are strongly encouraged for high-value accounts and admin vaults.</li>
-        <li><strong>Accept 64+ Characters and Full Unicode:</strong> Never silently truncate passwords or block spaces, hyphens, or Unicode characters; passphrases rely on length and spaces for high entropy.</li>
-        <li><strong>Drop Arbitrary Composition &amp; Forced Rotation Rules:</strong> Requiring specific symbol placements lowers user entropy and encourages predictable substitutions. Only require a password change when evidence shows compromise, phishing, or credential reuse.</li>
-        <li><strong>Screen Against Breached &amp; Dictionary Lists:</strong> Every newly created or changed secret should be checked against known leaked corpuses, top common passwords, and contextual terms before acceptance.</li>
+        <li><strong>Επιβάλλετε ελάχιστο όριο 8 χαρακτήρων (15+ συνιστάται):</strong> Τα μυστικά θυμημένα ενός παραγόντων πρέπει να είναι τουλάχιστον 8 χαρακτήρων, ενώ 15 ή περισσότεροι χαρακτήρες (ή 4+ τυχαίες λέξεις) συνίσταται ενισχυτικά για λογαριασμούς υψηλής αξίας.</li>
+        <li><strong>Αποδέχεστε 64+ χαρακτήρες και πλήρη Unicode:</strong> Πάντα μην καταργείτε ή αποκλεισθείτε κωδικούς ή κενά, παύλες ή Unicode χαρακτήρες; οι passphrases βασίζονται στην μήκος και τα κενά για υψηλή εντροπία.</li>
+        <li><strong>Αφαίρεση Τυχαίων Κανονισμάτων Σύνθεσης &amp; Υποχρεωτικής Αλλαγής:</strong> Η απαιτηση συγκεκριμένης τοποθέτησης συμβόλων μειώνει την εντροπία του χρήστη και ενθαρρύνει προβλέψιμες αντικαταστάσεις. Απαιτήστε αλλαγή κωδικού μόνο σε περίπτωση παραβίασης.</li>
+        <li><strong>Έλεγχος κατά Λιστών Διαρροών &amp; Λεξικών:</strong> Κάθε νέο μυστικό πρέπει να ελεγχθεί κατά γνωστών διαρευμένων συλλογών, των πιο κοινών κωδικών και των πλαίσιων όρων πριν από την αποδοχή.</li>
       </ul>
-      <p>Notice how our NIST SP 800-63B Compliance panel inside the checker above tests these exact criteria automatically in real time. Need a compliant secret right away? Switch to the Passphrase Studio or Random Generator tabs above, or open our standalone <a href="/password-generator/">Random Password &amp; Passphrase Generator</a> powered by browser <code>crypto.getRandomValues()</code> with rejection sampling and an optional 15-second clipboard auto-wipe.</p>
+      <p>Το πάνελ NIST SP 800-63B παραπάνω αυτόματα ελέγχει τα κριτήρια αυτήν την πραγματικότητα, και ο ανεξάρτητος Random Password &amp; Passphrase Generator δημιουργεί ασφαλή απομακρυσμένα μυστέρια χωρίς παρακολούθηση δικτύου. (<a href="/password-generator/">Σταúdio Γεννήτριας</a>)</p>
 
-      <h3>4. How Opt-In SHA-1 K-Anonymity Breach Checking Works</h3>
-      <p>Never paste a real password into a server-side form that sends plaintext over HTTPS to check leaks. Instead, our opt-in <a href="/password-leak-check/">Password Leak Check</a> implements the Have I Been Pwned k-anonymity range model locally in your browser:</p>
+      <h3>4. Πώς Λειτουργεί η Επιλογή SHA-1 K-Anonymity Έλεγχος Διαρροών</h3>
+      <p>Μην επικολλήσετε ποτέ έναν πραγματικό κωδικό σε απομακρυσμένο διακομιστή απλού κειμένου για έλεγχο διαρροών. Αντίθετα, το επιλεγμένο Έλεγχος Διαρροών Κωδικών μας υλοποιεί το μοντέλο k-anonymity εύρους του Have I Been Pwned τοπικά στον περιηγητή σας: (<a href="/password-leak-check/">Ελεγχός Παραβιάσεων</a>)</p>
       <ol>
-        <li><strong>Zero Automatic Requests:</strong> Typing into the checker updates your strength score, crack matrix, and NIST audit with <code>0 Network Requests Sent</code>.</li>
-        <li><strong>Local SHA-1 Hashing:</strong> Only when you click the opt-in check button does Web Crypto <code>crypto.subtle.digest("SHA-1", ...)</code> compute the 40-character hexadecimal digest inside browser memory.</li>
-        <li><strong>5-Character Prefix Query:</strong> Only the first 5 characters (for example, <code>5BAA6</code>) are sent to <code>api.pwnedpasswords.com/range/5BAA6</code>. Hundreds of unrelated hash suffixes share that same prefix, preserving anonymity.</li>
-        <li><strong>Local Suffix Comparison:</strong> Your browser matches the remaining 35 characters locally in JavaScript RAM and reports the exact breach exposure count without ever disclosing your password or full hash.</li>
+        <li><strong>Μη Αυτόματες Αιτήσεις:</strong> Η πληκτρολόγηση στον ελεγχό ενημερώνει την βαθμολογία ισχύος, τον πίνακα κρακαρίσματος και τον NIST έλεγχο με 0 Αιτήσεις Δικτύου Απεσταλμένες.</li>
+        <li><strong>Τοπικό SHA-1 Καρφίωμα:</strong> Μόνο όταν πατήσετε το κουμπί επιλογής ελέγχου, το Web Crypto υπολογίζει το 40-χαρακτέρες εξαδικό SHA-1 διάθεμα μέσα στη μνήμη του περιηγητή.</li>
+        <li><strong>Ερώτημα Προθέματος 5-Χαρακτέρων:</strong> Μόνο τα πρώτα 5 χαρακτήρες αποστέλλονται στο API εύρους, ενώ εκατοντάδες μη σχετικές επιμέρους κωδικοί μοιράζουν αυτό το πρόθεμα για να διατηρήσει την ανωνυμία.</li>
+        <li><strong>Τοπική Σύγκριση Επιμέρους:</strong> Ο περιηγητής σας ταιριάζει τα υπόλοιπα 35 χαρακτήρες τοπικά στη μνήμη RAM JavaScript και αναφορεί μετρήσεις διαρροών χωρίς αποκάλυψη του πλήρους κωδικού.</li>
       </ol>
-      <p>Combining high effective entropy with k-anonymity leak screening closes the two biggest credential risks: offline GPU cracking after a server breach and automated credential stuffing across reused logins. For maximum account protection, store a unique 16-to-20-character generated password for every service inside a reputable password manager, reserve a 5-word Diceware passphrase for your master vault or device encryption key, and verify multi-factor authentication on email, banking, and cloud admin accounts.</p>
+      <p>Η συνδυασμένη χρήση υψηλής αποτελεσματικής εντροπίας με έλεγχο διέλευσης κωδικών με k-anonymity σταματά και την εκτός σύνδεσης κρακαρίσμα με GPU και τις επιθέσεις credential stuffing. Αποθηκεύστε μοναδικούς κωδικούς 16 έως 20 χαρακτήρων σε διαχειριστή κωδικών, χρησιμοποιήστε κωδικό πρόσβασης 5 λέξεων Diceware για κύρια κρυπτογράφηση και ενεργοποιήστε πολλαπλα πιστοποίηση παντού.</p>
     </article>
 
     <article id="faq" class="faq-card">
@@ -482,7 +482,7 @@
     </article>
 
     <aside class="callout">
-      <strong>Client-Side Privacy Guarantee:</strong> All password entropy math, pattern forensics, Web Crypto generation, and bulk auditing run strictly inside your browser tab. Zero passwords are logged, stored, or transmitted.
+      Εγγύηση Απορρήτου Πελάτη-Πλευρά: Όλα τα μαθηματικά εντροπίας κωδικού, ανάλυση μοτίβων, γεννήτρια Web Crypto και μαζικός έλεγχος τρέχουν σωστά μέσα στην καρτέλα του περιηγητή σας. Μηδενικοί κωδικοί καταχωρούνται, αποθηκεύονται ή αποστέλλονται.
     </aside>
   </main>
   <footer class="footer site-footer">

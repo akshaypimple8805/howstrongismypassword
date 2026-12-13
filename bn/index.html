@@ -239,7 +239,7 @@
             <thead>
               <tr>
                 <th>হ্যাশ অ্যালগরিদম</th>
-                <th>১টি GPU (RTX 5090)</th>
+                <th>১ GPU (RTX 5090)</th>
                 <th>১০০টি GPU (ক্লাস্টার)</th>
                 <th>১০ হাজার GPU (ক্লাউড)</th>
                 <th>রাষ্ট্র-স্তর (১ লাখ+)</th>
@@ -273,10 +273,10 @@
               <div class="ctrl-box">
                 <label for="pp-sep">সেপারেটর</label>
                 <select id="pp-sep" class="select-input">
-                  <option value="-">Hyphen (-)</option>
-                  <option value=".">Dot (.)</option>
-                  <option value="_">Underscore (_)</option>
-                  <option value=" ">Space</option>
+                  <option value="-">হাইফেন (-)</option>
+                  <option value=".">ডট (.)</option>
+                  <option value="_">আন্ডারস্কোর (_)</option>
+                  <option value=" ">স্পেস</option>
                 </select>
               </div>
             </div>
@@ -406,67 +406,67 @@
     </section>
 
     <article id="guide" class="eeat-card">
-      <h2>পাসওয়ার্ড শক্তি, এনট্রপি গাণিত, হ্যাশ গতি ও ব্রিচ নিরাপত্তার সম্পূর্ণ গাইড</h2>
-      <p>Asking <strong>how secure is my password</strong> or <strong>how strong is my password</strong> requires looking past surface-level checkboxes. Many legacy meters reward short strings simply because they mix uppercase letters, digits, and punctuation. Real attackers run GPU-accelerated dictionaries, mangling rules, keyboard-walk generators, and leaked-credential wordlists before ever attempting blind brute force. Our <strong>password strength checker</strong> and <strong>password entropy calculator</strong> separates naive character-pool math from realistic pattern resistance so you see exact vulnerabilities before using a credential on an important account.</p>
+      <h2>পাসওয়ার্ডের শক্তি, এনট্রপি ও ব্রিচ ঝুঁকি নিরাপদে কীভাবে পরিমাপ করবেন</h2>
+      <p>আপনার পাসওয়ার্ড কতটা নিরাপদ বা কতটা শক্তিশালী তা জানতে হলে উপরের স্তরের চেকবক্সের চেয়ে গভীরে যেতে হয়। অনেক পুরনো মিটার শুধুমাত্র বড় হাতের অক্ষর, সংখ্যা এবং বিরামচিহ্নের মিশ্রণ থাকায় ছোট স্ট্রিংকে পুরস্কৃত করে। প্রকৃত আক্রমণকারী ব্লাইন্ড ব্রুট ফোর্স চেষ্টা করার আগে জিপিইউ-ত্বরিত ডিকশনারি, ম্যানলিং রুলস, কিবোর্ড-ওয়াক জেনারেটর এবং লিক-ক্রেডেনশিয়াল ওয়ার্ডলিস্ট ব্যবহার করেন। আমাদের পাসওয়ার্ড শক্তি যাচাইকারী এবং পাসওয়ার্ড এনট্রপি ক্যালকুলেটর সাদা ক্যারেক্টার-পুল গণনাকে বাস্তবিক প্যাটার্ন প্রতিরোধ থেকে আলাদা করে, যাতে আপনি একটি গুরুত্বপূর্ণ অ্যাকাউন্টে শংসাপত্র ব্যবহার করার আগে সঠিক দুর্বলতা দেখতে পান।</p>
 
-      <h3>1. Theoretical Pool Entropy vs. Effective Pattern Entropy (Worked EAVE Math)</h3>
-      <p>Legacy calculators rely exclusively on Shannon character-pool entropy, treating every character as uniformly random and independent. Modern dynamic-programming analyzers instead find the lowest-cost sequence of dictionary tokens, l33t substitutions, keyboard walks, sequences, repeats, and calendar dates inside your input, then compute effective entropy from the resulting guess count.</p>
+      <h3>১. তাত্ত্বিক পুল এনট্রপি বনাম কার্যকর প্যাটার্ন এনট্রপি (কার্যকর EAVE গণনা)</h3>
+      <p>পুরনো ক্যালকুলেটর শুধুমাত্র শ্যানন ক্যারেক্টার-পুল এনট্রপির ওপর নির্ভর করে, প্রতিটি ক্যারেক্টিকে সমানভাবে র্যান্ডম এবং স্বাধীন হিসেবে গণ্য করে। আধুনিক ডাইনামিক-প্রোগ্রামিং বিশ্লেষক বরং আপনার ইনপুটের ভেতরে ডিকশনারি টোকেন, লীট সাবস্টিটিউশন, কিবোর্ড ওয়াক, সিকোয়েন্স, রিপিট এবং ক্যালেন্ডার তারিখের সর্বনিম্ন-খরচের অনুক্রম খুঁজে বের করে, তারপর resulting guess count থেকে কার্যকর এনট্রপি গণনা করে।</p>
       <div class="formula-box">
-        <strong>Theoretical Pool Formula:</strong> <code>E_pool = L * log2(R)</code> (where <code>L</code> is character length and <code>R</code> is pool size)<br>
-        <strong>Effective Pattern Formula:</strong> <code>E_eff = log2(G_dp)</code> (where <code>G_dp</code> is minimum dynamic-programming attacker guesses)
+        <code>তাত্ত্বিক পুল সূত্র: E_pool = L * log2(R) (যেখানে L হলো অক্ষরের দৈর্ঘ্য এবং R হলো পুলের আকার)</code><br>
+        <code>কার্যকর প্যাটার্ন সূত্র: E_eff = log2(G_dp) (যেখানে G_dp হলো ন্যূনতম ডাইনামিক-প্রোগ্রামিং আক্রমণকারীর অনুমান)</code>
       </div>
-      <p>Notice why pool size <code>R</code> alone never guarantees safety. Standard ASCII passwords draw from four character classes: lowercase letters (<code>26</code>), uppercase letters (<code>26</code>), digits (<code>10</code>), and printable symbols (<code>33</code>), giving a maximum ASCII pool of <code>R = 95</code> (or <code>96</code> extra pool width when Unicode symbols are included). However, human-chosen passwords rarely sample uniformly from those 95 symbols. Attackers organize cracking dictionaries by frequency rank, placing the top 500 common passwords, sports teams, months, first names, and keyboard rows first in line.</p>
-      <p>Compare two presets available directly inside the workbench above to see why character-pool math alone misleads users:</p>
+      <p>পুল আকার R একলা কখনো নিরাপত্তা নিশ্চিত করে না তা লক্ষ্য করুন। স্ট্যান্ডার্ড ASCII পাসওয়ার্ড চারটি অক্ষর শ্রেণী থেকে তৈরি: ছোট হাতের অক্ষর (২৬), বড় হাতের অক্ষর (২৬), সংখ্যা (১০), এবং প্রিন্টযোগ্য প্রতীক (৩৩), যা সর্বোচ্চ ASCII পুল R = ৯৫ দেয় (বা ইউনিকোড প্রতীক যোগ করলে ৯৬ অতিরিক্ত পুল প্রস্থ)। যাইহোক, মানুষের বেছে নেওয়া পাসওয়ার্ডগুলি সেসব ৯৫টি প্রতীক থেকে সমানভাবে নমুনা নেয় না। আক্রমণকারী ক্র্যাকিং ডিকশনারি বুলেন ফ্রিকোয়েন্সি র‍্যাঙ্ক অনুযায়ী, সর্বোচ্চ ৫০০টি সাধারণ পাসওয়ার্ড, স্পোর্টস দল, মাসের নাম, প্রথম নাম, এবং কীবোর্ড সারি সবচেয়ে আগে রাখেন।</p>
+      <p>উপরোক্ত ওয়ার্কবেঞ্চের ভিতরে সরাসরি উপলব্ধ দুটি প্রিসেট তুলনা করুন যাতে বুঝতে পারেন কেন শুধু ক্যারেক্টার-পুল গণিত ব্যবহারকারীদের ভুল đườngে নিয়ে যায়:</p>
       <ul>
-        <li><strong>Worked Example A: <code>qwerty2024!</code> (11 characters):</strong> Mixing lowercase letters (<code>26</code>), digits (<code>10</code>), and symbols (<code>33</code>) creates a theoretical pool of <code>R = 69</code>. Naive math claims <code>11 * log2(69) = 67.2 bits</code>, suggesting massive strength. However, our dynamic-programming parser spots <code>qwerty</code> (a top-4 keyboard walk and weak password), <code>2024</code> (a 4-digit calendar year with only ~90 likely values), and <code>!</code> (33 symbol guesses). Multiplying segment guesses with permutation ordering yields roughly <code>71,280</code> guesses, giving an effective entropy of <code>log2(71,280) = 16.1 bits</code>. That falls in under <code>1 second</code> on a fast GPU and roughly <code>4 seconds</code> on Argon2id.</li>
-        <li><strong>Worked Example B: <code>correct-horse-battery-staple</code> (28 characters):</strong> This classic 4-word passphrase contains only lowercase letters (<code>26</code>) and hyphens (<code>33</code> symbol pool), giving <code>R = 59</code> and a theoretical ceiling of <code>28 * log2(59) = 164.7 bits</code>. Even after stripping away brute-force optimism and treating each segment as a 7,776-word Diceware entry separated by punctuation, the effective search space reaches <code>94,767,626,766,432,340,000</code> guesses, or <code>66.4 effective bits</code>. On slow memory-hard Argon2id hashing, that pushes <strong>time to crack your password</strong> into <strong>Centuries</strong> while remaining easy for a human to remember.</li>
+        <li><strong>কার্যকর উদাহরণ A: qwerty2024! (১১ অক্ষর):</strong> ছোট হাতের অক্ষর (২৬), সংখ্যা (১০), এবং প্রতীক (৩৩) মিশালে তাত্ত্বিক পুল R = ৬৯ তৈরি হয়। সাধারণ গণনা ৬৭.২ বিট বলে, যা বিশাল শক্তি ইঙ্গিত দেয়। যাইহোক, আমাদের ডাইনামিক-প্রোগ্রামিং পার্সার qwerty (একটি শীর্ষ-৪ কীবোর্ড ওয়াক এবং দুর্বল পাসওয়ার্ড), ২০২৪ (একটি ৪-অঙ্কের ক্যালেন্ডার বছর), এবং ! (৩৩টি প্রতীক অনুমান) চিহ্নিত করে, যা প্রায় ৭১,২৮০ অনুমান বা ১৬.১ কার্যকর বিট দেয়। এটি দ্রুত GPU-তে ১ সেকেন্ডের নিচে এবং Argon2id-এ প্রায় ৪ সেকেন্ডে পড়ে।</li>
+        <li><strong>কাজের উদাহরণ B: correct-horse-battery-staple (২৮ অক্ষর):</strong> এই ক্লাসিক ৪-শব্দের পাসফ্রেজে ছোট হরফ (২৬) এবং হাইফেন (৩৩ সিম্বল পুল) রয়েছে, যা R = ৫৯ এবং তাত্ত্বিক সীমা ১৬৪.৭ বিট প্রদান করে। প্রতিটি সেগমেন্টকে বিরামচিহ্ন দ্বারা পৃথক ৭,৭৭৬ শব্দের ডাইসওয়্যার এন্ট্রি হিসেবে বিবেচনা করলেও ৬৬.৪ কার্যকর বিট পাওয়া যায়। ধীর মেমোরি-হার্ড আর্গন২আইডি হ্যাশিংয়ে এটি ক্র্যাক করার সময় শতাব্দীতে পৌঁছায়, আর মানুষের জন্য মনে রাখাও সহজ।</li>
       </ul>
-      <p>Even deceptive substitutions such as <code>P@ssw0rd1!</code> (pool <code>R = 95</code>, theoretical <code>65.7 bits</code>) drop to just <code>31,680</code> effective guesses (<code>15 bits</code>, <code>2 seconds</code> on Argon2id) once automated l33t rules expand <code>@</code> to <code>a</code> and <code>0</code> to <code>o</code>. Similarly, <code>password123</code> (pool <code>R = 36</code>, theoretical <code>56.9 bits</code>) collapses to just <code>240</code> guesses (<code>7.9 effective bits</code>) because both <code>password</code> and <code>123</code> sit near rank 1 of every cracker wordlist. Use our dedicated <a href="/password-entropy-calculator/">Password Entropy Calculator</a> to test custom Argon2id memory and iteration parameters against your own formulas.</p>
+      <p>এমনকি প্রতারণক প্রতিস্থাপন যেমন P@ssw0rd1! অটোমেটেড লীট রুলস @ কে a এবং 0 কে o-তে রূপান্তর করলে মাত্র ১৫ কার্যকর বিটে নেমে আসে (আর্গন২আইডিতে ২ সেকেন্ড)। একইভাবে password123 ৭.৯ কার্যকর বিটে পতিত হয় কারণ উভয় শব্দই প্রতিটি ক্র্যাকার ওয়ার্ডলিস্টে র‍্যাঙ্ক ১-এর কাছাকাছি থাকে। কাস্টম আর্গন২আইডি মেমোরি এবং ইটারেশন ফর্মুলা পরীক্ষা করতে পাসওয়ার্ড এনট্রপি ক্যালকুলেটর খুলুন। (<a href="/password-entropy-calculator/">এনট্রপি ক্যালকুলেটর</a>)</p>
 
-      <h3>2. Hash Algorithm Speed Table: Why KDF Choice Controls Crack Time</h3>
-      <p>Password entropy is only half of the equation; the other half is how fast an attacker can test candidate hashes per second. Unsalted fast digests like MD5 and SHA-1 were built for file checksums and run at tens of billions of hashes per second on consumer GPUs, whereas modern Key Derivation Functions (KDFs) such as bcrypt, scrypt, and Argon2id intentionally consume CPU cycles and gigabytes of VRAM to bottleneck parallel GPU cracking. Because you cannot choose how a third-party website hashes your login in its database, selecting a unique high-entropy password protects you even if that service suffers a database dump using weak legacy hashing.</p>
+      <h3>2. হ্যাশ অ্যালগরিদম গতি টেবিল: কেন KDF নির্বাচন ক্র্যাক সময় নিয়ন্ত্রণ করে</h3>
+      <p>পাসওয়ার্ড এনট্রপি সমীকরণের শুধু অর্ধেক অংশ; বাকি অর্ধেক হলো একজন আক্রমণকারী প্রতি সেকেন্ডে কত দ্রুত প্রার্থী হ্যাশ পরীক্ষা করতে পারে। আনস্যাল্টেড দ্রুত ডাইজেস্ট যেমন MD5 এবং SHA-1 কনজিউমার GPU-তে প্রতি সেকেন্ডে দশকোটি হ্যাশের গতিতে চলে, যেখানে আধুনিক কী ডেরিভেশন ফাংশন (KDF) যেমন bcrypt, scrypt, এবং Argon2id সándহানে CPU সাইকেল এবং VRAM ব্যবহার করে সমান্তরাল GPU ক্র্যাকিংকে বাধা দেয়।</p>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Hashing Algorithm / Defense</th>
-              <th>1 GPU (RTX 5090 Rate)</th>
-              <th>100 GPU Cluster</th>
-              <th>10k Cloud GPUs</th>
-              <th>Security Assessment</th>
+              <th>হ্যাশিং অ্যালগরিদম / রক্ষণাবেক্ষণ</th>
+              <th>1 GPU (RTX 5090 হার)</th>
+              <th>100 GPU ক্লাস্টার</th>
+              <th>10k ক্লাউড GPU</th>
+              <th>নিরাপত্তা মূল্যায়ন</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td><strong>MD5 / SHA-1 (Fast Unsalted)</strong></td><td>50,000,000,000 /s</td><td>5,000,000,000,000 /s</td><td>500,000,000,000,000 /s</td><td>Obsolete for passwords; cracked nearly instantly for short strings</td></tr>
-            <tr><td><strong>SHA-512 (Crypt / Fast)</strong></td><td>3,000,000,000 /s</td><td>300,000,000,000 /s</td><td>30,000,000,000,000 /s</td><td>Too fast on modern GPUs without memory hardness</td></tr>
-            <tr><td><strong>PBKDF2-SHA256 (600k rounds)</strong></td><td>1,500,000 /s</td><td>150,000,000 /s</td><td>15,000,000,000 /s</td><td>FIPS-compliant CPU stretching, but low VRAM requirement</td></tr>
-            <tr><td><strong>bcrypt (Cost 10)</strong></td><td>250,000 /s</td><td>25,000,000 /s</td><td>2,500,000,000 /s</td><td>Proven 4 KB state defense; solid baseline for web logins</td></tr>
-            <tr><td><strong>scrypt (N=16384)</strong></td><td>40,000 /s</td><td>4,000,000 /s</td><td>400,000,000 /s</td><td>Memory-hard protection limiting parallel GPU lanes</td></tr>
-            <tr><td><strong>Argon2id (t=3, 64 MiB)</strong></td><td>2,000 /s</td><td>200,000 /s</td><td>20,000,000 /s</td><td>OWASP recommended standard combining side-channel and GPU resistance</td></tr>
-            <tr><td><strong>Online Rate-Limited Login</strong></td><td>100 req / hr (0.028 /s)</td><td>Rate-limited per account</td><td>Rate-limited + MFA</td><td>Account lockouts and MFA stop brute force if password is unique</td></tr>
+            <tr><td><strong>MD5 / SHA-1 (দ্রুত অল্টসাল্টেড)</strong></td><td>50,000,000,000 /s</td><td>5,000,000,000,000 /s</td><td>500,000,000,000,000 /s</td><td>পাসওয়ার্ডের জন্য অচল; ছোট স্ট্রিংয়ের জন্য প্রায় তাৎক্ষণিকভাবে ক্র্যাক করা যায়</td></tr>
+            <tr><td><strong>SHA-512 (Crypt / দ্রুত)</strong></td><td>3,000,000,000 /s</td><td>300,000,000,000 /s</td><td>30,000,000,000,000 /s</td><td>মেমোরি হার্ডনেস ছাড়াই আধুনিক GPU-তে খুব দ্রুত</td></tr>
+            <tr><td><strong>PBKDF2-SHA256 (600k রাউন্ড)</strong></td><td>1,500,000 /s</td><td>150,000,000 /s</td><td>15,000,000,000 /s</td><td>FIPS-সঙ্গত CPU স্ট্রেচিং, কিন্তু কম VRAM প্রয়োজন</td></tr>
+            <tr><td><strong>bcrypt (কস্ট ১০)</strong></td><td>250,000 /s</td><td>25,000,000 /s</td><td>2,500,000,000 /s</td><td>প্রমাণিত ৪ KB স্টেট প্রতিরক্ষা; ওয়েব লগইনের জন্য সুনির্দিষ্ট বেসলাইন</td></tr>
+            <tr><td><strong>scrypt (N=16384)</strong></td><td>40,000 /s</td><td>4,000,000 /s</td><td>400,000,000 /s</td><td>মেমরি-হার্ড সুরক্ষা সমান্তরাল GPU লেন সীমিত করে</td></tr>
+            <tr><td><strong>Argon2id (t=3, 64 MiB)</strong></td><td>2,000 /s</td><td>200,000 /s</td><td>20,000,000 /s</td><td>OWASP প্রস্তাবিত মানদণ্ড পার্শ্ব-চ্যানেল এবং GPU প্রতিরোধ একত্রিত করে</td></tr>
+            <tr><td><strong>অনলাইন রেট-লিমিটেড লগইন</strong></td><td>১০০ রিকোয়েস্ট / ঘণ্টা (০.০২৮ /সেক)</td><td>প্রতি অ্যাকাউন্ট রেট-লিমিটেড</td><td>রেট-লিমিটেড + MFA</td><td>অ্যাকাউন্ট লকআউট এবং MFA ব্রুট ফোর্স বন্ধ করে যদি পাসওয়ার্ড অনন্য হয়</td></tr>
           </tbody>
         </table>
       </div>
 
-      <h3>3. NIST SP 800-63B Password Guidelines Explained</h3>
-      <p>Older corporate policies forced 8-character strings to include one uppercase letter, one number, and one symbol, plus mandatory 90-day rotations. Those rules backfired because users cycled predictable patterns like <code>Spring2026!</code> to <code>Summer2026!</code> and wrote down complex characters on sticky notes. Modern <strong>NIST guidelines passwords</strong> recommendations in Special Publication 800-63B (including updated 2024/2025 Revision 4 digital identity guidance) replace arbitrary complexity tricks with measurable resilience:</p>
+      <h3>3. NIST SP 800-63B পাসওয়ার্ড গাইডলাইন ব্যাখ্যা</h3>
+      <p>পুরনো কর্পোরেট নীতিগুলি ৮ অক্ষরের স্ট্রিংকে বড় হাতের অক্ষর, সংখ্যা, প্রতীক এবং ৯০ দিনের রোটেশন অন্তর্ভুক্ত করতে বাধ্য করত। এই নিয়মগুলো ব্যর্থ হয় কারণ ব্যবহারকারীরা Spring2026! থেকে Summer2026! এর মতো অনুমানযোগ্য স্ট্রিং সাইকেল করত। আধুনিক NIST SP 800-63B রিভিশন 4 সুপারিশগুলি যেকোনো জটিলতা কৌশলের পরিবর্তে পরিমাপযোগ্য স্থিতিস্থাপকতা প্রদান করে:</p>
       <ul>
-        <li><strong>Enforce an 8-Character Minimum Floor (15+ Recommended):</strong> Single-factor memorized secrets must be at least 8 characters long, while 15 or more characters (or 4+ random words) are strongly encouraged for high-value accounts and admin vaults.</li>
-        <li><strong>Accept 64+ Characters and Full Unicode:</strong> Never silently truncate passwords or block spaces, hyphens, or Unicode characters; passphrases rely on length and spaces for high entropy.</li>
-        <li><strong>Drop Arbitrary Composition &amp; Forced Rotation Rules:</strong> Requiring specific symbol placements lowers user entropy and encourages predictable substitutions. Only require a password change when evidence shows compromise, phishing, or credential reuse.</li>
-        <li><strong>Screen Against Breached &amp; Dictionary Lists:</strong> Every newly created or changed secret should be checked against known leaked corpuses, top common passwords, and contextual terms before acceptance.</li>
+        <li><strong>৮ অক্ষরের ন্যূনতম সীমা প্রয়োগ করুন (১৫+ সুপারিশ করা):</strong> একক-কারক মনে রাখার গোপন কোড কমপক্ষে ৮ অক্ষরের হতে হবে, আর উচ্চ-মূল্যের অ্যাকাউন্টের জন্য ১৫ বা তার বেশি অক্ষর (অথবা ৪+ র‍্যান্ডম শব্দ) দৃঢ়ভাবে সুপারিশ করা হয়।</li>
+        <li><strong>৬৪+ অক্ষর এবং পূর্ণ ইউনিকোড গ্রহণ করুন:</strong> কখনো নীরবে পাসওয়ার্ড কাটা কিংবা স্পেস, হাইফেন বা ইউনিকোড অক্ষর ব্লক করবেন না; পাসফ্রেজ দৈর্ঘ্য এবং স্পেসের ওপর নির্ভর করে উচ্চ এনট্রপির জন্য।</li>
+        <li><strong>যেকোনো রচনা ও বাধ্যতামূলক ঘূর্ণন নিয়ম বাদ দিন:</strong> নির্দিষ্ট সিম্বল স্থাপন প্রয়োজনীয় করা ব্যবহারকারীর এনট্রপি কমায় এবং পূর্বাভাসযোগ্য প্রতিস্থাপনকে উৎসাহিত করে। শুধুমাত্র আপসের সময় পাসওয়ার্ড পরিবর্তন করুন।</li>
+        <li><strong>ভাঙা ও ডিকশনারি তালিকা স্ক্রিন করুন:</strong> প্রতিটি নতুন গোপন কোড গ্রহণের আগে জানা লিক করা কর্পাস, শীর্ষ সাধারণ পাসওয়ার্ড এবং প্রসঙ্গগত শব্দের বিরুদ্ধে পরীক্ষা করা উচিত।</li>
       </ul>
-      <p>Notice how our NIST SP 800-63B Compliance panel inside the checker above tests these exact criteria automatically in real time. Need a compliant secret right away? Switch to the Passphrase Studio or Random Generator tabs above, or open our standalone <a href="/password-generator/">Random Password &amp; Passphrase Generator</a> powered by browser <code>crypto.getRandomValues()</code> with rejection sampling and an optional 15-second clipboard auto-wipe.</p>
+      <p>আমাদের NIST SP 800-63B প্যানেল উপরে এই মানদণ্ডগুলি স্বয়ংক্রিয়ভাবে রিয়েল টাইমে পরীক্ষা করে, এবং আমাদের স্ট্যান্ডঅ্যালন র‍্যান্ডম পাসওয়ার্ড ও পাসফ্রেজ জেনারেটর নিরাপদ অফলাইন গোপন কোড তৈরি করে জিরো নেটওয়ার্ক ট্র্যাকিং সহ। (<a href="/password-generator/">জেনারেটর স্টুডিও</a>)</p>
 
-      <h3>4. How Opt-In SHA-1 K-Anonymity Breach Checking Works</h3>
-      <p>Never paste a real password into a server-side form that sends plaintext over HTTPS to check leaks. Instead, our opt-in <a href="/password-leak-check/">Password Leak Check</a> implements the Have I Been Pwned k-anonymity range model locally in your browser:</p>
+      <h3>4. অপ্ট-ইন SHA-1 কি-অ্যানোনিমিটি ভাঙা পরীক্ষা কীভাবে কাজ করে</h3>
+      <p>লিক পরীক্ষা করার জন্য কখনো একটি রিমোট প্লেইনটেক্সট সার্ভারে আসল পাসওয়ার্ড পেস্ট করবেন না। পরিবর্তে, আমাদের অপ্ট-ইন পাসওয়ার্ড লিক চেক আপনার ব্রাউজারে লোকালি Have I Been Pwned কি-অ্যানোনিমিটি রেঞ্জ মডেল বাস্তবায়ন করে: (<a href="/password-leak-check/">ব্রিচ চেক</a>)</p>
       <ol>
-        <li><strong>Zero Automatic Requests:</strong> Typing into the checker updates your strength score, crack matrix, and NIST audit with <code>0 Network Requests Sent</code>.</li>
-        <li><strong>Local SHA-1 Hashing:</strong> Only when you click the opt-in check button does Web Crypto <code>crypto.subtle.digest("SHA-1", ...)</code> compute the 40-character hexadecimal digest inside browser memory.</li>
-        <li><strong>5-Character Prefix Query:</strong> Only the first 5 characters (for example, <code>5BAA6</code>) are sent to <code>api.pwnedpasswords.com/range/5BAA6</code>. Hundreds of unrelated hash suffixes share that same prefix, preserving anonymity.</li>
-        <li><strong>Local Suffix Comparison:</strong> Your browser matches the remaining 35 characters locally in JavaScript RAM and reports the exact breach exposure count without ever disclosing your password or full hash.</li>
+        <li><strong>শূন্য স্বয়ংক্রিয় অনুরোধ:</strong> চেকারে টাইপ করলে আপনার শক্তির স্কোর, ক্র্যাক ম্যাট্রিক্স এবং NIST অডিট আপডেট হয়, ০ নেটওয়ার্ক অনুরোধ পাঠানো হয় না।</li>
+        <li><strong>স্থানীয় SHA-1 হ্যাশিং:</strong> শুধুমাত্র আপনি অপ্ট-ইন চেক বাটনে ক্লিক করলে ওয়েব ক্রিপ্টো ব্রাউজার মেমোরির ভেতর ৪০-ক্যারেক্টরের হেক্সাডেসিমেল SHA-1 ডাইজেস্ট গণনা করে।</li>
+        <li><strong>৫-ক্যারেক্টর প্রিফিক্স কুয়েরি:</strong> শুধুমাত্র প্রথম ৫টি ক্যারেক্টর রেঞ্জ এপিআইয়ে পাঠানো হয়, গোপনীয়তা বজায় রাখতে সেই প্রিফিক্স শেয়ার করে শত শত অসম্পৃক্ত হ্যাশ সাফিক্স।</li>
+        <li><strong>স্থানীয় সাফিক্স তুলনা:</strong> আপনার ব্রাউজার জাভাস্ক্রিপ্ট র্যামের ভেতর বাকি ৩৫টি ক্যারেক্টর স্থানীয়ভাবে মিলিয়ে পূর্ণ হ্যাশ প্রকাশ না করে ব্রিচ কাউন্ট রিপোর্ট করে।</li>
       </ol>
-      <p>Combining high effective entropy with k-anonymity leak screening closes the two biggest credential risks: offline GPU cracking after a server breach and automated credential stuffing across reused logins. For maximum account protection, store a unique 16-to-20-character generated password for every service inside a reputable password manager, reserve a 5-word Diceware passphrase for your master vault or device encryption key, and verify multi-factor authentication on email, banking, and cloud admin accounts.</p>
+      <p>উচ্চ কার্যকরী এনট্রপি এবং k-অ্যানোনিমিটি লিক স্ক্রিনিংয়ের সংমিশ্রণ অফলাইন জিপিইউ ক্র্যাকিং এবং ক্রেডেনশিয়াল স্টাফিং উভয়কেই রোধ করে। পাসওয়ার্ড ম্যানেজারে অনন্য ১৬-থেকে-২০ অক্ষরের পাসওয়ার্ড সংরক্ষণ করুন, মাস্টার এনক্রিপশনের জন্য ৫-শব্দের ডাইসওয়্যার পাসফ্রেজ ব্যবহার করুন এবং সর্বত্র মাল্টি-ফ্যাক্টর অথেন্টিকেশন সক্রিয় করুন।</p>
     </article>
 
     <article id="faq" class="faq-card">
@@ -482,7 +482,7 @@
     </article>
 
     <aside class="callout">
-      <strong>Client-Side Privacy Guarantee:</strong> All password entropy math, pattern forensics, Web Crypto generation, and bulk auditing run strictly inside your browser tab. Zero passwords are logged, stored, or transmitted.
+      ক্লায়েন্ট-সাইড গোপনীয়তা গ্যারান্টি: সমস্ত পাসওয়ার্ড এনট্রপি গণনা, প্যাটার্ন ফরেনসিক, ওয়েব ক্রিপ্টো জেনারেশন এবং বাল্ক অডিটিং কঠোরভাবে আপনার ব্রাউজার ট্যাবের ভেতর চলে। শূন্য পাসওয়ার্ড লগ করা, সংরক্ষিত বা প্রেরিত হয় না।
     </aside>
   </main>
   <footer class="footer site-footer">

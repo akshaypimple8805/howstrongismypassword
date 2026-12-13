@@ -273,10 +273,10 @@
               <div class="ctrl-box">
                 <label for="pp-sep">Separator</label>
                 <select id="pp-sep" class="select-input">
-                  <option value="-">Hyphen (-)</option>
-                  <option value=".">Dot (.)</option>
-                  <option value="_">Underscore (_)</option>
-                  <option value=" ">Space</option>
+                  <option value="-">Bindestrek (-)</option>
+                  <option value=".">Punktum (.)</option>
+                  <option value="_">Understrek (_)</option>
+                  <option value=" ">Mellomrom</option>
                 </select>
               </div>
             </div>
@@ -406,67 +406,67 @@
     </section>
 
     <article id="guide" class="eeat-card">
-      <h2>Fullstendig guide til passordstyrke, entropimatte, hash-hastigheter og bruddsikkerhet</h2>
-      <p>Asking <strong>how secure is my password</strong> or <strong>how strong is my password</strong> requires looking past surface-level checkboxes. Many legacy meters reward short strings simply because they mix uppercase letters, digits, and punctuation. Real attackers run GPU-accelerated dictionaries, mangling rules, keyboard-walk generators, and leaked-credential wordlists before ever attempting blind brute force. Our <strong>password strength checker</strong> and <strong>password entropy calculator</strong> separates naive character-pool math from realistic pattern resistance so you see exact vulnerabilities before using a credential on an important account.</p>
+      <h2>Slik måler du passordstyrke, entropi og brisiko sikkert</h2>
+      <p>Spør hvordan sikkert er mitt passord eller hvordan sterk er mitt passord krever å se bortover overfladiske avkrysningsbokser. Mange arvelige metere gir kort strenger poeng bare fordi de blandet store bokstaver, sifre og tegn. Sannsynlige angripere kjører GPU-akceluerte ordbøker, mangling-regler, tastatur-gåggere og lekket-legitimasjonsordbøker før de ever forsøker blind brute force. Vår passordstyrkejekker og passordentropi-kalkulator skiller naive karakter-pool-beregninger fra realistisk mønstermotstand slik at du ser eksakte sårbarheder før du bruker et legitim på et viktig konto.</p>
 
-      <h3>1. Theoretical Pool Entropy vs. Effective Pattern Entropy (Worked EAVE Math)</h3>
-      <p>Legacy calculators rely exclusively on Shannon character-pool entropy, treating every character as uniformly random and independent. Modern dynamic-programming analyzers instead find the lowest-cost sequence of dictionary tokens, l33t substitutions, keyboard walks, sequences, repeats, and calendar dates inside your input, then compute effective entropy from the resulting guess count.</p>
+      <h3>1. Teoretisk pool-entropi vs. effektiv mønster-entropi (arbeidet EAVE-matte)</h3>
+      <p>Arvelige kalkulatorer bygger utelukkende på Shannon karakter-pool entropi, behandler hver karakter som uniformert tilfeldig og uavhengig. Moderne dynamisk-programmerings-analysere finner derimot den lavest-kostnadssekvensen av ordbøketokener, l33t-substitusjoner, tastatur-gåggere, sekvenser, gjentakelser og kalenderdatoer i innsatsen din, og beregner effektiv entropi fra resulterende gjett-telling.</p>
       <div class="formula-box">
-        <strong>Theoretical Pool Formula:</strong> <code>E_pool = L * log2(R)</code> (where <code>L</code> is character length and <code>R</code> is pool size)<br>
-        <strong>Effective Pattern Formula:</strong> <code>E_eff = log2(G_dp)</code> (where <code>G_dp</code> is minimum dynamic-programming attacker guesses)
+        <code>Teoretisk pool-formel: E_pool = L * log2(R) (der L er tegnlengde og R er pool-størrelse)</code><br>
+        <code>Effektiv mønster-formel: E_eff = log2(G_dp) (der G_dp er minimum dynamisk-programmering angripergjett)</code>
       </div>
-      <p>Notice why pool size <code>R</code> alone never guarantees safety. Standard ASCII passwords draw from four character classes: lowercase letters (<code>26</code>), uppercase letters (<code>26</code>), digits (<code>10</code>), and printable symbols (<code>33</code>), giving a maximum ASCII pool of <code>R = 95</code> (or <code>96</code> extra pool width when Unicode symbols are included). However, human-chosen passwords rarely sample uniformly from those 95 symbols. Attackers organize cracking dictionaries by frequency rank, placing the top 500 common passwords, sports teams, months, first names, and keyboard rows first in line.</p>
-      <p>Compare two presets available directly inside the workbench above to see why character-pool math alone misleads users:</p>
+      <p>Merk hvorfor pool-størrelse R alene aldri garanterer sikkerhet. Standard ASCII-passord henter fra fire tegnklasser: små bokstaver (26), store bokstaver (26), siffer (10) og utskrivbare symboler (33), noe som gir en maksimal ASCII-pool på R = 95 (eller 96 ekstra pool-bredde når Unicode-symboler inkluderes). Imidlertid sjelden menneskelige passord jent fordelt over disse 95 symbolene. Angripere organiserer knakingsordbøker etter frekvensrang, og plasserer de 500 vanligste passordene, sportsholdene, månedene, fornavnene og tastaturradene først i køen.</p>
+      <p>Sammenlign to forhåndsinnstillinger direkte i arbeidsbunken over for å se hvorfor tegnpool-matte alene viltre brukere:</p>
       <ul>
-        <li><strong>Worked Example A: <code>qwerty2024!</code> (11 characters):</strong> Mixing lowercase letters (<code>26</code>), digits (<code>10</code>), and symbols (<code>33</code>) creates a theoretical pool of <code>R = 69</code>. Naive math claims <code>11 * log2(69) = 67.2 bits</code>, suggesting massive strength. However, our dynamic-programming parser spots <code>qwerty</code> (a top-4 keyboard walk and weak password), <code>2024</code> (a 4-digit calendar year with only ~90 likely values), and <code>!</code> (33 symbol guesses). Multiplying segment guesses with permutation ordering yields roughly <code>71,280</code> guesses, giving an effective entropy of <code>log2(71,280) = 16.1 bits</code>. That falls in under <code>1 second</code> on a fast GPU and roughly <code>4 seconds</code> on Argon2id.</li>
-        <li><strong>Worked Example B: <code>correct-horse-battery-staple</code> (28 characters):</strong> This classic 4-word passphrase contains only lowercase letters (<code>26</code>) and hyphens (<code>33</code> symbol pool), giving <code>R = 59</code> and a theoretical ceiling of <code>28 * log2(59) = 164.7 bits</code>. Even after stripping away brute-force optimism and treating each segment as a 7,776-word Diceware entry separated by punctuation, the effective search space reaches <code>94,767,626,766,432,340,000</code> guesses, or <code>66.4 effective bits</code>. On slow memory-hard Argon2id hashing, that pushes <strong>time to crack your password</strong> into <strong>Centuries</strong> while remaining easy for a human to remember.</li>
+        <li><strong>Arbeidet eksempel A: qwerty2024! (11 tegn):</strong> Blanding av små bokstaver (26), siffer (10) og symboler (33) skaper en teoretisk pool på R = 69. Naiv matematikk hevder 67,2 biter, noe som antyder enorm styrke. Imidlertid oppdager vår dynamiske programmeringsparser qwerty (en topp-4 tastaturgang og et svakt passord), 2024 (et 4-sifret kalenderår) og ! (33 symbolgjett), noe som gir omtrent 71 280 gjett, eller 16,1 effektive biter. Det tar under 1 sekund på et raskt GPU og omtrent 4 sekunder på Argon2id.</li>
+        <li><strong>Arbeidet eksempel B: correct-horse-battery-staple (28 tegn):</strong> Dette klassiske 4-ord-passphrase inneholder små bokstaver (26) og bindestreker (33 symbol-pool), gir R = 59 og et teoretisk tak på 164.7 bits. Behandling av hver segment som et 7 776-ord Diceware-innlegg separert med tegn gir fortsatt 66.4 effektive bits. På langsomt minnekrevende Argon2id-hashing, tvinger dette krass-tidspunktet inn i århundrene, samtidig som det er enkelt for et menneske å huske på.</li>
       </ul>
-      <p>Even deceptive substitutions such as <code>P@ssw0rd1!</code> (pool <code>R = 95</code>, theoretical <code>65.7 bits</code>) drop to just <code>31,680</code> effective guesses (<code>15 bits</code>, <code>2 seconds</code> on Argon2id) once automated l33t rules expand <code>@</code> to <code>a</code> and <code>0</code> to <code>o</code>. Similarly, <code>password123</code> (pool <code>R = 36</code>, theoretical <code>56.9 bits</code>) collapses to just <code>240</code> guesses (<code>7.9 effective bits</code>) because both <code>password</code> and <code>123</code> sit near rank 1 of every cracker wordlist. Use our dedicated <a href="/password-entropy-calculator/">Password Entropy Calculator</a> to test custom Argon2id memory and iteration parameters against your own formulas.</p>
+      <p>Selv forvirrende substitusjoner som P@ssw0rd1! faller ned til bare 15 effektive bits (2 sekunder på Argon2id) når automatiserte l33t-regler utvider @ til a og 0 til o. Ligeledes kollapser password123 til 7.9 effektive bits fordi begge ordene befinner seg nær rang 1 for hver krasser ordliste. Åpne Passord-Entropikalkulator for å teste tilpassede Argon2id-hukommelse og iterasjonsformler. (<a href="/password-entropy-calculator/">Entropikalkulator</a>)</p>
 
-      <h3>2. Hash Algorithm Speed Table: Why KDF Choice Controls Crack Time</h3>
-      <p>Password entropy is only half of the equation; the other half is how fast an attacker can test candidate hashes per second. Unsalted fast digests like MD5 and SHA-1 were built for file checksums and run at tens of billions of hashes per second on consumer GPUs, whereas modern Key Derivation Functions (KDFs) such as bcrypt, scrypt, and Argon2id intentionally consume CPU cycles and gigabytes of VRAM to bottleneck parallel GPU cracking. Because you cannot choose how a third-party website hashes your login in its database, selecting a unique high-entropy password protects you even if that service suffers a database dump using weak legacy hashing.</p>
+      <h3>2. Hash-algoritme-hastighetstabell: Hvorfor KDF-valg styrer knekingstid</h3>
+      <p>Passord-entropi er bare halden av ligningen; den andre halden er hvor raskt en angriper kan teste kandidathash per sekund. Usaltede hurtige oppsummeringer som MD5 og SHA-1 kjører på tiere av milliarder hash per sekund på forbruker-GPUer, mens moderne nøkkellederingsfunksjoner (KDF) som bcrypt, scrypt og Argon2id bevisst bruker CPU-sykluser og VRAM for å flaskehals parallell GPU-krakking.</p>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Hashing Algorithm / Defense</th>
-              <th>1 GPU (RTX 5090 Rate)</th>
-              <th>100 GPU Cluster</th>
-              <th>10k Cloud GPUs</th>
-              <th>Security Assessment</th>
+              <th>Hash-algoritme / Forsvar</th>
+              <th>1 GPU (RTX 5090-hastighet)</th>
+              <th>100 GPU-kluster</th>
+              <th>10 000 sky-GPUer</th>
+              <th>Sikkerhetsvurdering</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td><strong>MD5 / SHA-1 (Fast Unsalted)</strong></td><td>50,000,000,000 /s</td><td>5,000,000,000,000 /s</td><td>500,000,000,000,000 /s</td><td>Obsolete for passwords; cracked nearly instantly for short strings</td></tr>
-            <tr><td><strong>SHA-512 (Crypt / Fast)</strong></td><td>3,000,000,000 /s</td><td>300,000,000,000 /s</td><td>30,000,000,000,000 /s</td><td>Too fast on modern GPUs without memory hardness</td></tr>
-            <tr><td><strong>PBKDF2-SHA256 (600k rounds)</strong></td><td>1,500,000 /s</td><td>150,000,000 /s</td><td>15,000,000,000 /s</td><td>FIPS-compliant CPU stretching, but low VRAM requirement</td></tr>
-            <tr><td><strong>bcrypt (Cost 10)</strong></td><td>250,000 /s</td><td>25,000,000 /s</td><td>2,500,000,000 /s</td><td>Proven 4 KB state defense; solid baseline for web logins</td></tr>
-            <tr><td><strong>scrypt (N=16384)</strong></td><td>40,000 /s</td><td>4,000,000 /s</td><td>400,000,000 /s</td><td>Memory-hard protection limiting parallel GPU lanes</td></tr>
-            <tr><td><strong>Argon2id (t=3, 64 MiB)</strong></td><td>2,000 /s</td><td>200,000 /s</td><td>20,000,000 /s</td><td>OWASP recommended standard combining side-channel and GPU resistance</td></tr>
-            <tr><td><strong>Online Rate-Limited Login</strong></td><td>100 req / hr (0.028 /s)</td><td>Rate-limited per account</td><td>Rate-limited + MFA</td><td>Account lockouts and MFA stop brute force if password is unique</td></tr>
+            <tr><td><strong>MD5 / SHA-1 (Rask usaltet)</strong></td><td>50,000,000,000 /s</td><td>5,000,000,000,000 /s</td><td>500,000,000,000,000 /s</td><td>Foråldet for passord; knust nesten øyeblikkelig for korte strenger</td></tr>
+            <tr><td><strong>SHA-512 (Krypt / rask)</strong></td><td>3,000,000,000 /s</td><td>300,000,000,000 /s</td><td>30,000,000,000,000 /s</td><td>For rask på moderne GPUer uten minnehardhet</td></tr>
+            <tr><td><strong>PBKDF2-SHA256 (600k runder)</strong></td><td>1,500,000 /s</td><td>150,000,000 /s</td><td>15,000,000,000 /s</td><td>FIPS-kompliant CPU-strekning, men lav VRAM-behov</td></tr>
+            <tr><td><strong>bcrypt (Kost 10)</strong></td><td>250,000 /s</td><td>25,000,000 /s</td><td>2,500,000,000 /s</td><td>Bevisst 4 KB tilstandsverte; solid baseline for web-login</td></tr>
+            <tr><td><strong>scrypt (N=16384)</strong></td><td>40,000 /s</td><td>4,000,000 /s</td><td>400,000,000 /s</td><td>Minnehard beskyttelse som begrenser parallell GPU-lan</td></tr>
+            <tr><td><strong>Argon2id (t=3, 64 MiB)</strong></td><td>2,000 /s</td><td>200,000 /s</td><td>20,000,000 /s</td><td>OWASP anbefalt standard som kombinerer side-kanal- og GPU-motstand</td></tr>
+            <tr><td><strong>Online Rate-Limited Login</strong></td><td>100 req / hr (0.028 /s)</td><td>Rate-begrenset per konto</td><td>Rate-begrenset + MFA</td><td>Kontooppuss og MFA stopper brute force hvis passordet er unikt</td></tr>
           </tbody>
         </table>
       </div>
 
-      <h3>3. NIST SP 800-63B Password Guidelines Explained</h3>
-      <p>Older corporate policies forced 8-character strings to include one uppercase letter, one number, and one symbol, plus mandatory 90-day rotations. Those rules backfired because users cycled predictable patterns like <code>Spring2026!</code> to <code>Summer2026!</code> and wrote down complex characters on sticky notes. Modern <strong>NIST guidelines passwords</strong> recommendations in Special Publication 800-63B (including updated 2024/2025 Revision 4 digital identity guidance) replace arbitrary complexity tricks with measurable resilience:</p>
+      <h3>3. NIST SP 800-63B Passordretningslinjer Forklart</h3>
+      <p>Eldre bedriftspolicyer tvingte 8-tegns strenger til å inkludere store bokstaver, siffer, symboler og 90-dagers rotasjoner. Disse reglene slo baklengs fordi brukerne syklet forutsigbare strenger som Spring2026! til Summer2026!. Moderne NIST SP 800-63B Rev. 4-anbefalinger erstatter vilkårlige kompleksitetstricks med målbart motstandskraft:</p>
       <ul>
-        <li><strong>Enforce an 8-Character Minimum Floor (15+ Recommended):</strong> Single-factor memorized secrets must be at least 8 characters long, while 15 or more characters (or 4+ random words) are strongly encouraged for high-value accounts and admin vaults.</li>
-        <li><strong>Accept 64+ Characters and Full Unicode:</strong> Never silently truncate passwords or block spaces, hyphens, or Unicode characters; passphrases rely on length and spaces for high entropy.</li>
-        <li><strong>Drop Arbitrary Composition &amp; Forced Rotation Rules:</strong> Requiring specific symbol placements lowers user entropy and encourages predictable substitutions. Only require a password change when evidence shows compromise, phishing, or credential reuse.</li>
-        <li><strong>Screen Against Breached &amp; Dictionary Lists:</strong> Every newly created or changed secret should be checked against known leaked corpuses, top common passwords, and contextual terms before acceptance.</li>
+        <li><strong>Opprett en 8-tegns minimumsgrense (15+ anbefalt):</strong> Enkelfaktor minnet hemmelighet må være minst 8 tegn lang, mens 15 eller flere tegn (eller 4+ tilfeldige ord) anbefales sterkt for høververdi-kontoer.</li>
+        <li><strong>Aksepter 64+ tegn og full Unicode:</strong> Aldri trunker passord tyst eller blokker mellomrom, bindestreker eller Unicode-tegn; passfrase stoler på lengde og mellomrom for høy entropi.</li>
+        <li><strong>Fjern vilkårlige sammensetnings- og obligatoriske rotasjonsregler:</strong> Krav om spesielle plasseringer av symboler reduserer brukerens entropi og oppfordrer til forutsigbare substitusjoner. Krev kun passordendring ved mistanke om kompromittering.</li>
+        <li><strong>Skann mot brutt og ordliste:</strong> Hvert nytt hemmelighetskode bør sjekkes mot kjente lekkasjer, de mest vanlige passordene og kontekstuelle termer før godkjenning.</li>
       </ul>
-      <p>Notice how our NIST SP 800-63B Compliance panel inside the checker above tests these exact criteria automatically in real time. Need a compliant secret right away? Switch to the Passphrase Studio or Random Generator tabs above, or open our standalone <a href="/password-generator/">Random Password &amp; Passphrase Generator</a> powered by browser <code>crypto.getRandomValues()</code> with rejection sampling and an optional 15-second clipboard auto-wipe.</p>
+      <p>Vår NIST SP 800-63B-panel ovenfor tester disse kriteriene automatisk i sanntid, og vår fristående Random Password &amp; Passphrase Generator bygger sikre offline-hemmeligheter med null nettverkssporing. (<a href="/password-generator/">Generator Studio</a>)</p>
 
-      <h3>4. How Opt-In SHA-1 K-Anonymity Breach Checking Works</h3>
-      <p>Never paste a real password into a server-side form that sends plaintext over HTTPS to check leaks. Instead, our opt-in <a href="/password-leak-check/">Password Leak Check</a> implements the Have I Been Pwned k-anonymity range model locally in your browser:</p>
+      <h3>4. Hvordan valgfri SHA-1 K-anonymitet bruddssjekking fungerer</h3>
+      <p>Lim aldri inn et ekte passord i en ekstern klartekstserver for å sjekke lekkasjer. I stedet implementerer vår valgfrie Passordlekkasjekk Have I Been Pwned k-anonymitetsmodell lokalt i nettleseren din: (<a href="/password-leak-check/">Bruddsjekk</a>)</p>
       <ol>
-        <li><strong>Zero Automatic Requests:</strong> Typing into the checker updates your strength score, crack matrix, and NIST audit with <code>0 Network Requests Sent</code>.</li>
-        <li><strong>Local SHA-1 Hashing:</strong> Only when you click the opt-in check button does Web Crypto <code>crypto.subtle.digest("SHA-1", ...)</code> compute the 40-character hexadecimal digest inside browser memory.</li>
-        <li><strong>5-Character Prefix Query:</strong> Only the first 5 characters (for example, <code>5BAA6</code>) are sent to <code>api.pwnedpasswords.com/range/5BAA6</code>. Hundreds of unrelated hash suffixes share that same prefix, preserving anonymity.</li>
-        <li><strong>Local Suffix Comparison:</strong> Your browser matches the remaining 35 characters locally in JavaScript RAM and reports the exact breach exposure count without ever disclosing your password or full hash.</li>
+        <li><strong>Ingen automatiske forespørsler:</strong> Skriving i sjekkeren oppdaterer styrkescoren, knakkematrisen og NIST-revisjonen med 0 nettverksforespørsler sendt.</li>
+        <li><strong>Lokal SHA-1-hashing:</strong> Bare når du klikker på valgfri sjekkknapp beregner Web Crypto den 40-tegns heksadesimale SHA-1-digessten i nettleserminnet.</li>
+        <li><strong>5-tegn prefiksforespørsel:</strong> Bare de første 5 tegnene sendes til range-APIet, mens hundrevis av urelaterte hash-suffix deler prefikset for å bevare anonymitet.</li>
+        <li><strong>Lokal suffixsammenligning:</strong> Nettleseren matcher de resterende 35 tegnene lokalt i JavaScript-RAM og rapporterer bruddstall uten å avsløre hele hashen.</li>
       </ol>
-      <p>Combining high effective entropy with k-anonymity leak screening closes the two biggest credential risks: offline GPU cracking after a server breach and automated credential stuffing across reused logins. For maximum account protection, store a unique 16-to-20-character generated password for every service inside a reputable password manager, reserve a 5-word Diceware passphrase for your master vault or device encryption key, and verify multi-factor authentication on email, banking, and cloud admin accounts.</p>
+      <p>Kombinert høy effektiv entropi med k-anonymitet lekkasjekk stopper både offline GPU-kryptering og innlogging med stjålet passord. Lagre unike 16-20 tegn lange passord i et passordstyringsprogram, bruk et 5-ord Diceware-passord for master-kryptering, og aktiver flerfaktorautentisering overalt.</p>
     </article>
 
     <article id="faq" class="faq-card">
@@ -482,7 +482,7 @@
     </article>
 
     <aside class="callout">
-      <strong>Client-Side Privacy Guarantee:</strong> All password entropy math, pattern forensics, Web Crypto generation, and bulk auditing run strictly inside your browser tab. Zero passwords are logged, stored, or transmitted.
+      Klientside personvernsgaranti: All passordentropi-matematikk, mønsterforensikk, Web Crypto-generering og masseauditering kjører strengt inne i nettleserfanen din. Null passord logres, lagres eller overføres.
     </aside>
   </main>
   <footer class="footer site-footer">

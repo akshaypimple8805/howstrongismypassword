@@ -203,7 +203,7 @@
           <div class="kpi-card">
             <div class="kpi-label">စਿ਒ရီယာ ပူလ်း အနံပျူလာ</div>
             <div id="kpi-theo-entropy" class="kpi-val">0 bits</div>
-            <div class="kpi-sub">L * log2(R)</div>
+            <div class="kpi-sub">L × log₂(R)</div>
           </div>
           <div class="kpi-card">
             <div class="kpi-label">စာလုံးအရေအတွက် (R)</div>
@@ -239,7 +239,7 @@
             <thead>
               <tr>
                 <th>ဟက်ရှ်အယ်လ်ဂိုရစ်မ်</th>
-                <th>၁ GPU (RTX 5090)</th>
+                <th>1 GPU (RTX 5090)</th>
                 <th>၁၀၀ GPUs (ကလပ်စတာ)</th>
                 <th>၁၀k GPUs (Cloud)</th>
                 <th>အမျိုးသားနိုင်ငံ (၁၀၀k+)</th>
@@ -273,10 +273,10 @@
               <div class="ctrl-box">
                 <label for="pp-sep">ခြားချမှတ်လမ်း</label>
                 <select id="pp-sep" class="select-input">
-                  <option value="-">Hyphen (-)</option>
-                  <option value=".">Dot (.)</option>
-                  <option value="_">Underscore (_)</option>
-                  <option value=" ">Space</option>
+                  <option value="-">-（လှမ်းစဉ်）</option>
+                  <option value=".">နှိတ် (.)</option>
+                  <option value="_">လက်နက်ပျက် (_)</option>
+                  <option value=" ">အကာစ်</option>
                 </select>
               </div>
             </div>
@@ -406,67 +406,67 @@
     </section>
 
     <article id="guide" class="eeat-card">
-      <h2>စကားဝှက်နည်းနဲ့ အင်တရောပီ ဂဏန်းသမားတတ်နှင့် ဟက်ရှ်စက်ကိရိယာနှင့် လျှောက်ထားမှုအာဏာပိုင်း၏ ပြည့်စုံစာအုပ်</h2>
-      <p>Asking <strong>how secure is my password</strong> or <strong>how strong is my password</strong> requires looking past surface-level checkboxes. Many legacy meters reward short strings simply because they mix uppercase letters, digits, and punctuation. Real attackers run GPU-accelerated dictionaries, mangling rules, keyboard-walk generators, and leaked-credential wordlists before ever attempting blind brute force. Our <strong>password strength checker</strong> and <strong>password entropy calculator</strong> separates naive character-pool math from realistic pattern resistance so you see exact vulnerabilities before using a credential on an important account.</p>
+      <h2>စကားဝှက်နည်းလမ်းအရင်းအမြစ်ကို လုံခြုံစွာ အလိုအလျောက်တင်ဖို့ဘယ်လိုလုပ်ရမလဲ</h2>
+      <p>သင့်စကားဝှက်အား မည်လိုခက်တတ်သလဲ သို့မဟုတ် မည်လိုပြင်းထန်သလဲ ဆိုတာ ကိုယ်တိုင်စစ်ဆေးထားသော စစ်ဆေးစစ်ဆေးချက်များထက်ပိုပြီး ညှိနှိုင်းဖတ်ရှုရန်လိုအပ်သည်။ အများဆုံးအဟောင်းမီတာများသည် အထူးအက္ခရာများ၊ နံပါတ်များနှင့် ပါရိယနှင့် အများစုပြီး ရေးထားသော အကျဉ်းချုပ်စာလုံးများကို ပိုမိုစိတ်ဝင်စားဖို့အတွက် ပိုမိုအထူးသဖြင့် အသုံးပြုထားသည်။ အသုံးပြုနေသူများ GPU-accelerated dictionaries, mangling rules, keyboard-walk generators, leaked-credential wordlists တွေကို အသုံးပြုပြီး blind brute force ကိုမဝင်အထိ စမ်းကြိုးရန် စဉ်းစားကြသည်။ ကျွန်ုပ်တို့၏ ပတ်ဝန်းကျင်စစ်ဆေးသူနှင့် ပတ်ဝန်းကျင်အန္တရာယ်ကျသင်စက်သည် နာမည်ခံစားသော လက်လှမ်းစုစုပေါင်းဂဏန်းမှ ရိုးရာပုံစံတန်ဖိုးများကိုပယ်ဖျက်ပေးလိုက် သင်သည် အရေးကြီးကောင့်များတွင် အထောက်အကူစကားကို အသုံးပြုခင်မီ အမှန်တကယ် အန္တရာယ်များကို ကြည့်ရှုနိုင်ပါသည်။</p>
 
-      <h3>1. Theoretical Pool Entropy vs. Effective Pattern Entropy (Worked EAVE Math)</h3>
-      <p>Legacy calculators rely exclusively on Shannon character-pool entropy, treating every character as uniformly random and independent. Modern dynamic-programming analyzers instead find the lowest-cost sequence of dictionary tokens, l33t substitutions, keyboard walks, sequences, repeats, and calendar dates inside your input, then compute effective entropy from the resulting guess count.</p>
+      <h3>1. သဘာဝအခြေခံ ပူးလှမ်းထွက်သက်မှတ်သံဃန်းဆိုင်ရာ Entropy နှင့် အသုံးပြုချက်အရ အကောင်းဆုံးအနံပုံစံ အနံစိတ် (Worked EAVE Math)</h3>
+      <p>ရိုးရိုးရာရာတဲ့ calculator တွေက Shannon character-pool entropy ကိုပဲ အလုံးစလုံးအသုံးပြုပြီး၊ အက္ခရာတိုင်းကို uniformly random နဲ့ independent ဖြစ်လို့ သတ်မှတ်ပါတယ်။ အထူးသဖြင့် dynamic-programming analyzers က dictionary tokens, l33t substitutions, keyboard walks, sequences, repeats, နဲ့ calendar dates တွေကို သင့် input ထဲမှာ ရှိလာတဲ့အခါ lowest-cost sequence ကို ရှာပြီး၊ guess count ရလာတဲ့ effective entropy ကို စက်ရင်လုပ်ပါတယ်။</p>
       <div class="formula-box">
-        <strong>Theoretical Pool Formula:</strong> <code>E_pool = L * log2(R)</code> (where <code>L</code> is character length and <code>R</code> is pool size)<br>
-        <strong>Effective Pattern Formula:</strong> <code>E_eff = log2(G_dp)</code> (where <code>G_dp</code> is minimum dynamic-programming attacker guesses)
+        <code>သဘာဝစာတမ်း ပုံစံ: E_pool = L * log2(R) (မှာ L သည် လက်ရာအနက်အကွက်နှင့် R သည် pool size ဖြစ်သည်)</code><br>
+        <code>အလုပ်လုပ်နိုင်သောပုံစံစကားလုံးစုစနစ်အချက်အလက်များ: E_eff = log2(G_dp) (သို့မဟုတ် G_dp သည် အနည်းဆုံး dynamic-programming attacker guesses ဖြစ်သည်)</code>
       </div>
-      <p>Notice why pool size <code>R</code> alone never guarantees safety. Standard ASCII passwords draw from four character classes: lowercase letters (<code>26</code>), uppercase letters (<code>26</code>), digits (<code>10</code>), and printable symbols (<code>33</code>), giving a maximum ASCII pool of <code>R = 95</code> (or <code>96</code> extra pool width when Unicode symbols are included). However, human-chosen passwords rarely sample uniformly from those 95 symbols. Attackers organize cracking dictionaries by frequency rank, placing the top 500 common passwords, sports teams, months, first names, and keyboard rows first in line.</p>
-      <p>Compare two presets available directly inside the workbench above to see why character-pool math alone misleads users:</p>
+      <p>ဘာကြောင့် pool size R တစ်ခုတည်းက လုံခြုံမှုကို အထူးသဖြင့် ထိန်းသိမ်းလို့ မရတာကို နားလည်ပါ။ Standard ASCII passwords သည် လက်ရာအက္ခရာတန်းငါးမျိုးမှ ရရှိသည်: lowercase letters (၂၆), uppercase letters (၂၆), digits (၁၀), နှင့် printable symbols (၃၃)၊ အလွန်ဆုံး ASCII pool သည် R = ၉၅ ဖြစ်သည် (သို့မဟုတ် Unicode symbols ကို ပါဝင်စေရင် ၉၆ extra pool width ဖြစ်သည်)။ သို့သော်၊ လူတွေက ရွေးချယ်ထားသော passwords များသည် အမေရိကန်နိုင်ငံ၏ ၉၅ symbols များမှ အတူတူစေမွတ်လို့ ရွေးချယ်ထားခြင်းမဟုတ်ပါ။ Attackers များသည် cracking dictionaries များကို frequency rank အရ အစီအစဉ်ထားသည်၊ top 500 common passwords, sports teams, months, first names, နှင့် keyboard rows များကို ပထမဆုံးတွင် ထားထားသည်။</p>
+      <p>ဝါက်ဘင့်ခွဲမှာရှိနေတဲ့ နှစ်ခုလုံးရဲ့ preset များကို တူညီမှု စစ်ဆေးပြီး character-pool math တစ်ခုသာ အသုံးပြုလို့ user များက ဘာကြောင့် မှားယွင်းနိုင်လဲဆိုတာကို ကြည့်ပါ။</p>
       <ul>
-        <li><strong>Worked Example A: <code>qwerty2024!</code> (11 characters):</strong> Mixing lowercase letters (<code>26</code>), digits (<code>10</code>), and symbols (<code>33</code>) creates a theoretical pool of <code>R = 69</code>. Naive math claims <code>11 * log2(69) = 67.2 bits</code>, suggesting massive strength. However, our dynamic-programming parser spots <code>qwerty</code> (a top-4 keyboard walk and weak password), <code>2024</code> (a 4-digit calendar year with only ~90 likely values), and <code>!</code> (33 symbol guesses). Multiplying segment guesses with permutation ordering yields roughly <code>71,280</code> guesses, giving an effective entropy of <code>log2(71,280) = 16.1 bits</code>. That falls in under <code>1 second</code> on a fast GPU and roughly <code>4 seconds</code> on Argon2id.</li>
-        <li><strong>Worked Example B: <code>correct-horse-battery-staple</code> (28 characters):</strong> This classic 4-word passphrase contains only lowercase letters (<code>26</code>) and hyphens (<code>33</code> symbol pool), giving <code>R = 59</code> and a theoretical ceiling of <code>28 * log2(59) = 164.7 bits</code>. Even after stripping away brute-force optimism and treating each segment as a 7,776-word Diceware entry separated by punctuation, the effective search space reaches <code>94,767,626,766,432,340,000</code> guesses, or <code>66.4 effective bits</code>. On slow memory-hard Argon2id hashing, that pushes <strong>time to crack your password</strong> into <strong>Centuries</strong> while remaining easy for a human to remember.</li>
+        <li><strong>ဥပမာ A: qwerty2024! (၁၁ လက်နက်စာ):</strong> နိမ့်ဆုံးအက္ခရာ (26), ဂဏန့် (10), ချင်းစဉ် (33) များ ကိုအတူပါစေရင် R = 69 အတွက် တိကျစနစ်တစ်ခုကို တည်ဆောက်ရပါသည်. ပထမဆုံးစနစ်က 67.2 bits တွက် အနည်းဆုံးအသုံးဝင်ခွင့်ကို ပြသကြောင်း မှတ်သားနိုင်ပါသည်. ဒီဇင်အကွက်က dynamic-programming parser သည် qwerty (top-4 keyboard walk နှင့် weak password), 2024 (4-digit calendar year), နှင့် ! (33 symbol guesses) များကို ရှာဖွေပြီး 71,280 guesses နှင့် 16.1 effective bits တွက် ရရှိလာပါသည်. ဤစနစ်က fast GPU မှာ 1 second နှင့်အထိ နှင့် Argon2id မှာ 4 seconds နှင့်အထိ ရရှိလာပါသည်.</li>
+        <li><strong>လုပ်ဆောင်ထားသော ဥပမာ B: correct-horse-battery-staple (28 လက်ရာများ):</strong> ဒီ ကလာဆစ် ၄-စကား passphrase က ဂဏန်းသီးသန့် (26) နှင့် hyphens (33 symbol pool) များကို ပါဝင်ထားပြီး၊ R = 59 ဖြစ်ပြီး 164.7 bits အထိ ရရှိနိုင်သည့် သီအိုရီ ceiling ရှိသည်။ ဖစ္စီးချင်းစားကို ၇,၇၇၆ စာလုံးရှိသော Diceware အနေဖြင့်ပြီး၊ ပါရိယနှင့်အတူ ခွဲခြားထားခြင်းသည် ၆၆.၄ အထိရွက်သော အရည်အသွေးဘစ်များ (effective bits) ကိုပေးပို့သည်။ နေနေစားစားနေတဲ့ Argon2id မှာစားစားနေတဲ့ hashed မှာစားစားနေတဲ့ crack time မှာ centuries မှာစားစားနေတဲ့ human မှာစားစားနေတဲ့ remember မှာစားစားနေတဲ့ easy မှာစားစားနေတဲ့.</li>
       </ul>
-      <p>Even deceptive substitutions such as <code>P@ssw0rd1!</code> (pool <code>R = 95</code>, theoretical <code>65.7 bits</code>) drop to just <code>31,680</code> effective guesses (<code>15 bits</code>, <code>2 seconds</code> on Argon2id) once automated l33t rules expand <code>@</code> to <code>a</code> and <code>0</code> to <code>o</code>. Similarly, <code>password123</code> (pool <code>R = 36</code>, theoretical <code>56.9 bits</code>) collapses to just <code>240</code> guesses (<code>7.9 effective bits</code>) because both <code>password</code> and <code>123</code> sit near rank 1 of every cracker wordlist. Use our dedicated <a href="/password-entropy-calculator/">Password Entropy Calculator</a> to test custom Argon2id memory and iteration parameters against your own formulas.</p>
+      <p>P@ssw0rd1! အစသည့် လျှောက်လှောက်သော အစားထိုးများသည် @ ကို a အဖြစ် 0 ကို o အဖြစ် လက်လှမ်းလမ်းညွှန်များဖြင့် ချက်ချင်းလျှောက်လှောက်လိုက်လျှင် ၁၅ အရည်အသွေးဘစ်ထက်ပိုတက်သွားပြီး Argon2id မှာ ၂စက္ကန့် ဖြစ်သည်။ အစသည့် password123 ကိုယ်တိုင်လည်း ၇.၉ အရည်အသွေးဘစ်ထက်ပိုတက်သွားသည် အကြောင်းအရာလူနာများနှင့် ၁၂၃ ကိုယ်တိုင်လည်း အစိတ်အပိုင်းစာရင်းများတွင် ရဂါန်းလမ်းညွှန်များနဲ့ အနီးဆုံးရှိနေသောကြောင့် ဖြစ်သည်။ Open Password Entropy Calculator ကို ဖွင့်ပြီး ကastom Argon2id မီမိုရီနှင့် အနည်းငယ်ဖော်ပြချက်များကို စစ်ဆေးပါ။ (<a href="/password-entropy-calculator/">အန္တရိုပီ ကယ်န်ကျူလေးတာ</a>)</p>
 
-      <h3>2. Hash Algorithm Speed Table: Why KDF Choice Controls Crack Time</h3>
-      <p>Password entropy is only half of the equation; the other half is how fast an attacker can test candidate hashes per second. Unsalted fast digests like MD5 and SHA-1 were built for file checksums and run at tens of billions of hashes per second on consumer GPUs, whereas modern Key Derivation Functions (KDFs) such as bcrypt, scrypt, and Argon2id intentionally consume CPU cycles and gigabytes of VRAM to bottleneck parallel GPU cracking. Because you cannot choose how a third-party website hashes your login in its database, selecting a unique high-entropy password protects you even if that service suffers a database dump using weak legacy hashing.</p>
+      <h3>2. ဟက်ရှင်အလ်ဂိုရစ်သံမ်း အစီအစဉ်ဇယား: အဘယ်ကြောင့် KDF ရွေးချယ်မှု ကန့်တိုက်ချိန်ကို ထိန်းချုပ်လာသည်</h3>
+      <p>စကားဝှက်အနံပūra ချိန်ကိုပဲ မဟုတ်ဘူး၊ ခြားဘက်ကတော့ တိုက်ခိုကသူက ချက်ချင်းစက္ကန့်(ဟက်ရှ)တစ်ခုစီကို တစ်မိနစ်တွင် ဘယ်လိုစီးစဉ်စမ်းသပ်နိုင်သည်ဟု ဆိုသည်ဖြစ်သည်။ စိတ်ပျက်စရာမရှိတဲ့ MD5 နဲ့ SHA-1 နဲ့လိုမျိုး unsalted fast digests တွေက consumer GPUs တွေပေါ်မှာ တစ်လက်နက်မှာ တစ်ထပ်ဘီလီယံ hash တွေကို စက်လုပ်နိုင်တာဖြစ်ပါတယ်၊ modern Key Derivation Functions (KDFs) တွေလည်း bcrypt, scrypt, နဲ့ Argon2id နဲ့လိုမျိုး CPU cycles နဲ့ VRAM ကို အရည်အသွေးထုတ်သင့်တဲ့အတွက် parallel GPU cracking ကို bottleneck လုပ်ပေးပါတယ်။</p>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Hashing Algorithm / Defense</th>
-              <th>1 GPU (RTX 5090 Rate)</th>
-              <th>100 GPU Cluster</th>
-              <th>10k Cloud GPUs</th>
-              <th>Security Assessment</th>
+              <th>ဟက်ရှင်အလ်ဂိုရစ်သံမ်း / ကာကွယ်မှု</th>
+              <th>1 GPU (RTX 5090 အရာအတွက်)</th>
+              <th>100 GPU ကလပ်စတာ</th>
+              <th>10k မေဂျာကလပ်တာ</th>
+              <th>လုံခြုံရေးစစ်ဆေးမှု</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td><strong>MD5 / SHA-1 (Fast Unsalted)</strong></td><td>50,000,000,000 /s</td><td>5,000,000,000,000 /s</td><td>500,000,000,000,000 /s</td><td>Obsolete for passwords; cracked nearly instantly for short strings</td></tr>
-            <tr><td><strong>SHA-512 (Crypt / Fast)</strong></td><td>3,000,000,000 /s</td><td>300,000,000,000 /s</td><td>30,000,000,000,000 /s</td><td>Too fast on modern GPUs without memory hardness</td></tr>
-            <tr><td><strong>PBKDF2-SHA256 (600k rounds)</strong></td><td>1,500,000 /s</td><td>150,000,000 /s</td><td>15,000,000,000 /s</td><td>FIPS-compliant CPU stretching, but low VRAM requirement</td></tr>
-            <tr><td><strong>bcrypt (Cost 10)</strong></td><td>250,000 /s</td><td>25,000,000 /s</td><td>2,500,000,000 /s</td><td>Proven 4 KB state defense; solid baseline for web logins</td></tr>
-            <tr><td><strong>scrypt (N=16384)</strong></td><td>40,000 /s</td><td>4,000,000 /s</td><td>400,000,000 /s</td><td>Memory-hard protection limiting parallel GPU lanes</td></tr>
-            <tr><td><strong>Argon2id (t=3, 64 MiB)</strong></td><td>2,000 /s</td><td>200,000 /s</td><td>20,000,000 /s</td><td>OWASP recommended standard combining side-channel and GPU resistance</td></tr>
-            <tr><td><strong>Online Rate-Limited Login</strong></td><td>100 req / hr (0.028 /s)</td><td>Rate-limited per account</td><td>Rate-limited + MFA</td><td>Account lockouts and MFA stop brute force if password is unique</td></tr>
+            <tr><td><strong>MD5 / SHA-1 (မြန်မြန် Unsalted)</strong></td><td>50,000,000,000 /s</td><td>5,000,000,000,000 /s</td><td>500,000,000,000,000 /s</td><td>စကားဝှက်များအတွက် အဟောင်းပြီး လျှင်မြန်စွာ ကန့်တိုက်နိုင်သည်</td></tr>
+            <tr><td><strong>SHA-512 (Crypt / မြန်မြန်)</strong></td><td>3,000,000,000 /s</td><td>300,000,000,000 /s</td><td>30,000,000,000,000 /s</td><td>မေမော်ရီ ခန့်မှန်းချက်မရှိဘဲ အဆင်ပြေသောအခါ GPU များတွင် မြန်မြန်လုပ်ဆောင်သည်</td></tr>
+            <tr><td><strong>PBKDF2-SHA256 (600k လုပ်ဆောင်ချက်များ)</strong></td><td>1,500,000 /s</td><td>150,000,000 /s</td><td>15,000,000,000 /s</td><td>FIPS-တည်ဆောက်သော CPU stretching, သို့သော် VRAM လိုအပ်မှုအနည်းငယ်</td></tr>
+            <tr><td><strong>bcrypt (Cost 10)</strong></td><td>250,000 /s</td><td>25,000,000 /s</td><td>2,500,000,000 /s</td><td>4 KB ကိုယ်ပိုင်အာဏာပိုင်ဆိုင်ရာ စနစ်တိုက်ကိုယ်စားပြုခွင့်ပြုထားခြင်း။ ဝက်ဘ် လော့ဂ်အင်များအတွက် ကောင်းမွန်သော အခြေခံပုံစံ</td></tr>
+            <tr><td><strong>scrypt (N=16384)</strong></td><td>40,000 /s</td><td>4,000,000 /s</td><td>400,000,000 /s</td><td>GPU လိန်းစာများ၏ parallel ကိုအကုန်ပြုစေဖို့ memory-hard protection</td></tr>
+            <tr><td><strong>Argon2id (t=3, 64 MiB)</strong></td><td>2,000 /s</td><td>200,000 /s</td><td>20,000,000 /s</td><td>OWASP ကိုယ်စားလှယ်အချက်အလက်အနားအစားအရာနှင့် GPU ကိုယ်စားလှယ်အနားအစားအရာကို ပူးပေါင်းဆောင်ရွက်ရန် အကြံပေးထားသောအချက်အလက်များ</td></tr>
+            <tr><td><strong>အွန်လိုင်းအရင်းအနှီးရှိစေမှုပေးထားသော လော့ဂင်းအင်း</strong></td><td>100 req / hr (0.028 /s)</td><td>ကောင်စီစဉ် အနည်းငယ်ချိန်အတွက် အကွက်လှည် (Rate-limited)</td><td>စီမံချိန်ပြုပြီး MFA</td><td>အကောင့်ကို လက်လှမ်းချပါခြင်း (Account lockouts) နှင့် MFA သည် ပတ်ဝန်းကျင်မဲ့စကားဝှက်ကို (unique password) အသုံးပြုလျှင် brute force ကိုကာကွယ်နိုင်သည်။</td></tr>
           </tbody>
         </table>
       </div>
 
-      <h3>3. NIST SP 800-63B Password Guidelines Explained</h3>
-      <p>Older corporate policies forced 8-character strings to include one uppercase letter, one number, and one symbol, plus mandatory 90-day rotations. Those rules backfired because users cycled predictable patterns like <code>Spring2026!</code> to <code>Summer2026!</code> and wrote down complex characters on sticky notes. Modern <strong>NIST guidelines passwords</strong> recommendations in Special Publication 800-63B (including updated 2024/2025 Revision 4 digital identity guidance) replace arbitrary complexity tricks with measurable resilience:</p>
+      <h3>၃. NIST SP 800-63B ပSSWORD ဂိုင်လိုင်း ဖြေရှင်းချက်</h3>
+      <p>စာမေးပုံများတွင် ၈ လုံးစာလုံးများကို အကြီးစာလုံးများ၊ နံပါတ်များ၊ အထူးအရေအတွက်များနှင့် ၉၀ ရက်စဉ်ပြောင်းလဲမှုများဖြင့် ပိုမိုအန္တရာယ်ရှိအောင် လုပ်ဆောင်ထားသည်။ အဲဒီ စည်းကမ်းများ မှားယွင်းခဲ့ပါတယ်။ အကြောင်းကြောင်းမှာ အသုံးပြုသူများက Spring2026! လိုမျိုး နောက်ထပ်ဖော်ပြနိုင်သော စာလုံးများကို ပြန်လည်ပြန်လည်သုံးခဲ့ကြသည့်အတွက်ပါ။ Summer2026! ပစ္စည်းအချက်အလက်များ (NIST SP 800-63B Revision 4) များ အနည်းအကွာအနေဖြင့် အလိုအစားအချက်များကို အကွာအဝေးအဖြစ် အလုပ်လုပ်နိုင်ရန် ပြောင်းလဲခဲ့သည်:</p>
       <ul>
-        <li><strong>Enforce an 8-Character Minimum Floor (15+ Recommended):</strong> Single-factor memorized secrets must be at least 8 characters long, while 15 or more characters (or 4+ random words) are strongly encouraged for high-value accounts and admin vaults.</li>
-        <li><strong>Accept 64+ Characters and Full Unicode:</strong> Never silently truncate passwords or block spaces, hyphens, or Unicode characters; passphrases rely on length and spaces for high entropy.</li>
-        <li><strong>Drop Arbitrary Composition &amp; Forced Rotation Rules:</strong> Requiring specific symbol placements lowers user entropy and encourages predictable substitutions. Only require a password change when evidence shows compromise, phishing, or credential reuse.</li>
-        <li><strong>Screen Against Breached &amp; Dictionary Lists:</strong> Every newly created or changed secret should be checked against known leaked corpuses, top common passwords, and contextual terms before acceptance.</li>
+        <li><strong>8-လက်နက်အနည်းဆုံးကိုအလုပ်လုပ်ပါ (15+လက်နက်ကိုအဓိကပေးပါ):</strong> တစ်ခုတည်းသော မှတ်မိစေသော လျှို့ဝှက်ကုဒ်များသည် အနည်းဆုံး ၈ လက်ရာများဖြင့် ရရှိရန်လိုအပ်သည်၊ အထက်တန်းအကောင့်များအတွက် ၁၅ လက်ရာများထက်ပိုတာများ (သို့မဟုတ် ၄ ခုထက်ပိုသော ရန်လျှင်လက်ရာများ) ကိုအရမ်းထင်ရှားစွာ အကြံပြုသည်။</li>
+        <li><strong>64+ လက်နက်နှင့် ပုံမဟာစနစ်ကို ရုံးဝင်ပါသည်:</strong> စကားဝှက်များကို မဝင်စာအနေဖြင့် ကွက်လိုက်ဖို့မရဘူး၊ အကွာအဝေးများ၊ နှီးနားများ၊ Unicode လက်ဖက်များကို အကူအညီပေးဖို့မရဘူး။ ပါက်ဖရေစ်များသည် အနည်းငယ်နှင့် အကွက်များဖြင့် အမြင့်သော အန္တာပီရှိနိုင်သည်။</li>
+        <li><strong>ချိုအချက်အလက်များ နှင့် လိုအပ်သောပြောင်းလဲချက်များ ပယ်စားပါ:</strong> နှISTINCT ကိုယ်ပိုင်အချက်အလက်များ လိုအပ်ရင် အသုံးပြုသူ၏ entropy ကိုနည်းပင်နေပြီး အနည်းဆုံးပြောင်းလဲချက်များကို လှမ်းစားရန် လှေခ်စ်ပေးပါသည်။ စကားဝှက်ကို ပျက်စီးမှာဖြစ်ရင် တစ်ခါလိုအပ်ရပါသည်။</li>
+        <li><strong>ဘောက်လစ်ဆက်ထားသော စာရင်းများနှင့် အဘိဓာန် စာရင်းများနှင့် စစ်ဆေးပါ:</strong> စကားဝှက်အသစ်အလိုအပ်ချိန်အစားအစာ အသုံးပြုနိုင်ရန် ရင်စalja အစကားဝှက်များ၊ အနည်းဆုံးအစကားဝှက်များ၊ စနစ်တိုက်စကားဝှက်များ နှင့် စစ်ဆေးရန် လိုအပ်ပါသည်။</li>
       </ul>
-      <p>Notice how our NIST SP 800-63B Compliance panel inside the checker above tests these exact criteria automatically in real time. Need a compliant secret right away? Switch to the Passphrase Studio or Random Generator tabs above, or open our standalone <a href="/password-generator/">Random Password &amp; Passphrase Generator</a> powered by browser <code>crypto.getRandomValues()</code> with rejection sampling and an optional 15-second clipboard auto-wipe.</p>
+      <p>ကျွန်ုပ်တို့၏ NIST SP 800-63B ပန်းကန်သည် ဤစတန်းများကို ရိုးရာချိန်တွင် အလိုအလျောက်စစ်ဆေးပေးနေပြီး၊ ကျွန်ုပ်တို့၏ ထပ်မံလက်ထပ်မဲ့ Random Password &amp; Passphrase Generator သည် နက်ဝါက်စစ်ဆေးမှု မရှိဘဲ လုံခြုံသော offline secrets များကို ဖန်တီးပေးနေသည်။ (<a href="/password-generator/">ဂျင်နေရေးတာ Studio</a>)</p>
 
-      <h3>4. How Opt-In SHA-1 K-Anonymity Breach Checking Works</h3>
-      <p>Never paste a real password into a server-side form that sends plaintext over HTTPS to check leaks. Instead, our opt-in <a href="/password-leak-check/">Password Leak Check</a> implements the Have I Been Pwned k-anonymity range model locally in your browser:</p>
+      <h3>၄. Opt-In SHA-1 K-Anonymity Breach Checking ဘယ်လိုအလုပ်လုပ်သလဲ</h3>
+      <p>ကျွန်တော်တို့၏ အောက်ထွက်ရွေးချယ်လက်ခံရသော Password Leak Check (စကားဝှက်ရိုဟ်စစ်ဆေးမှု) သည် Have I Been Pwned k-အမည်မဟုတ်ဘာသာစကား (k-anonymity) မော်ဒယ်ကို သင့်ဘရောက်ဇာတွင် ညားဘက်တွင် (locally) အလုပ်လုပ်ပေးသည်။ အရင်းအမြစ်ဆုံးသော ပတ်ဝန်းကျင်ကို ရေမော့သောပစ္စည်းအချက်အလက်စာပိုဒ်တွင် (remote plaintext server) ထည့်သွင်းစစ်ဆေးရန် မလုပ်သင့်ပါ။ (<a href="/password-leak-check/">ဘရိတ်ချက် စစ်ဆေးမှု</a>)</p>
       <ol>
-        <li><strong>Zero Automatic Requests:</strong> Typing into the checker updates your strength score, crack matrix, and NIST audit with <code>0 Network Requests Sent</code>.</li>
-        <li><strong>Local SHA-1 Hashing:</strong> Only when you click the opt-in check button does Web Crypto <code>crypto.subtle.digest("SHA-1", ...)</code> compute the 40-character hexadecimal digest inside browser memory.</li>
-        <li><strong>5-Character Prefix Query:</strong> Only the first 5 characters (for example, <code>5BAA6</code>) are sent to <code>api.pwnedpasswords.com/range/5BAA6</code>. Hundreds of unrelated hash suffixes share that same prefix, preserving anonymity.</li>
-        <li><strong>Local Suffix Comparison:</strong> Your browser matches the remaining 35 characters locally in JavaScript RAM and reports the exact breach exposure count without ever disclosing your password or full hash.</li>
+        <li><strong>၀ အလိုအလျောက် ရန်ဖိုးများ:</strong> စစ်ဆေးရန်အတွက် ရိုက်ထည့်ခြင်းသည် သင့်ရဲ့ အင်္ဂါရက်စုစုပေါင်းမှု၊ ကလပ်စ်မက်တရစ်နှင့် NIST စစ်ဆေးမှုကို ၀ နက်ဝက်ရန်ဖိုးများဖြင့် အလိုအလျောက် ပြင်ဆင်ပေးသည်။</li>
+        <li><strong>လိုကယ်ရှား SHA-1 ဟက်ရှင်း:</strong> သင်သည် opt-in စစ်ဆေးရန်နေရာကို နှိပ်လိုက်တဲ့အခါမှ Web Crypto သည် ၄၀ လက်လှမ်းထိုးကိုယ်တိုင်ရဲ့ SHA-1 digest ကို ဘရောက်ဇာတွင် ကွန်ပျူတာမှန်တွင်းတွင် ရရှိလိုက်သည်။</li>
+        <li><strong>၅ လက်လှမ်းထိုးကိုယ်တိုင်ရဲ့ Prefix Query:</strong> ပစ္စည်း 5 လက်သုံးသာပဲ ရေသုံးစာဖက်အပိုင်း API ကို ပို့ပါသည်၊ လက်ရာအနားနဲ့မဆိုင်ရာ ပစ္စည်းဆိုင်း hash suffixes များကိုအတူပဲ prefix ကိုအသုံးပြုပြီး အလှန်အဝေးကိုကာကွယ်ပါသည်။</li>
+        <li><strong>လိုကယ်ရှား Suffix Comparison:</strong> မေးခွန်းလက်ရာအနားကို JavaScript RAM မှာ လိုကိုချိန်ပြီး breach counts ကိုပြသပြီး full hash ကိုပြသမည့်မဟုတ်ပါ။</li>
       </ol>
-      <p>Combining high effective entropy with k-anonymity leak screening closes the two biggest credential risks: offline GPU cracking after a server breach and automated credential stuffing across reused logins. For maximum account protection, store a unique 16-to-20-character generated password for every service inside a reputable password manager, reserve a 5-word Diceware passphrase for your master vault or device encryption key, and verify multi-factor authentication on email, banking, and cloud admin accounts.</p>
+      <p>အထူးသဖြင့် အထိရောက်သော အန္တရောပီနှင့် k-အမည်မသိမှု ရောဂါစစ်ဆေးမှုသည် အလိုင်း GPU ကရက်န်း နှင့် ကရက်နက်ရှင်းထုတ်မှုနှစ်ခုလုံးကို ရပ်တတ်စေသည်။ စကားဝှက်အလုပ်ထွက်ကိုအသုံးပြုပြီး 16 မှ 20 လုံးအချိန်အနားနဲ့ တွေ့မယ့် စကားဝှက်များကို သိမ်းဆည်းပါ၊ စက်ကာလအသုံးပြုအတွက် 5 စကားနဲ့ Diceware စကားဝှက်ကို အသုံးပြုပါ၊ အစားအစာအနားနဲ့ multi-factor authentication ကိုအသုံးပြုပါ။</p>
     </article>
 
     <article id="faq" class="faq-card">
@@ -482,7 +482,7 @@
     </article>
 
     <aside class="callout">
-      <strong>Client-Side Privacy Guarantee:</strong> All password entropy math, pattern forensics, Web Crypto generation, and bulk auditing run strictly inside your browser tab. Zero passwords are logged, stored, or transmitted.
+      Client-Side Privacy Guarantee: အားလုံးသော ပါက်ဝါတ်အင်္ဂါရက်စုစုပေါင်းမှု၊ ပတ်တာန်ဖော်ရွင်မှုများ၊ Web Crypto ထုတ်လုပ်မှု၊ နှင့် အများစုစစ်ဆေးမှုများသည် သင့်ဘရောက်ဇာထဲမှာ ထက်တက်ထိန်းသိမ်းထားသည်။ ပါက်ဝါတ်များအရေအတွက် ၀ ကို log, store, သို့မဟုတ် transmit လုပ်ထားခြင်းမရှိပါ။
     </aside>
   </main>
   <footer class="footer site-footer">
