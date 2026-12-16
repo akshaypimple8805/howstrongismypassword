@@ -9,5 +9,5 @@
 
 ## Architecture & Policies
 - Static HTML5, CSS3, and Vanilla JavaScript executing locally in the user's browser.
-- Contact: marathijosh143@gmail.com
+- Contact: kpimple234+pwd@gmail.com
 - Legal pages: /about/, /contact/, /privacy-policy/, /disclaimer/, /terms/
